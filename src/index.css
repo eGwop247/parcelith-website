@@ -405,12 +405,9 @@ footer .logo img { height: 55px; width: 60px; }
   }
 }
 
-/* Keep Weglot floating switcher clickable above page animations */
-.weglot-container,
-.wg-drop.country-selector {
-  position: fixed !important;
+.weglot-container {
   z-index: 2147483647 !important;
-  pointer-events: auto !important;
 }
+
 
 
