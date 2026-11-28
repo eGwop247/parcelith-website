@@ -115,7 +115,7 @@ export default function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow"><span /> One firm, two clear paths</p>
-              <h2>Where do you<br /><em>fit in?</em></h2>
+              <h2><span className="fit-in-w" data-wg-notranslate="">W</span>here do you<br /><em>fit in?</em></h2>
             </div>
             <p>Whether you own an underused parcel or need your next build site, our team helps move land from possibility to a clear next step.</p>
           </div>
