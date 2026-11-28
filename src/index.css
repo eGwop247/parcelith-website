@@ -422,4 +422,27 @@ aside.weglot-container,
   --wg-border-radius: 6px !important;
 }
 
+.builder-form-copy h2 em {
+  display: inline-block;
+  animation: smoothRiseSettle 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes smoothRiseSettle {
+  0% {
+    transform: translateY(0) scale(1);
+    text-shadow: 0 0 0 rgba(52, 168, 83, 0);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.03);
+    text-shadow: 0 6px 18px rgba(52, 168, 83, 0.25);
+  }
+  65% {
+    transform: translateY(-3px) scale(1.015);
+    text-shadow: 0 4px 12px rgba(52, 168, 83, 0.15);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    text-shadow: 0 0 0 rgba(52, 168, 83, 0);
+  }
+}
 
