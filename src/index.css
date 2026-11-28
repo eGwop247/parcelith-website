@@ -346,3 +346,9 @@ footer .logo img { height: 55px; width: 60px; }
   padding-top: 190px;
   padding-bottom: 190px;
 }
+
+#offer form {
+  background: var(--white, #ffffff);
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+  padding: clamp(28px, 3.5vw, 48px);
+}
