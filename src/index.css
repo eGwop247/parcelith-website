@@ -363,7 +363,6 @@ footer .logo img { height: 55px; width: 60px; }
   animation: wLookToFit 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-
 @keyframes wLookToFit {
   0% {
     opacity: 0;
@@ -405,5 +404,6 @@ footer .logo img { height: 55px; width: 60px; }
     transform: translate(0, 0) rotate(0deg) scale(1);
   }
 }
+
 
 
