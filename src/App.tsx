@@ -173,7 +173,7 @@ useEffect(() => {
                 <li>Standard closing costs covered</li>
                 <li>One point of contact</li>
               </ul>
-              <a href="#offer">Request an evaluation <Arrow /></a>
+              <a href="#offer">Get A Cash Offer <Arrow /></a>
             </article>
             <article className="path-card builder-card" id="builders">
               <div className="card-number">02</div>
