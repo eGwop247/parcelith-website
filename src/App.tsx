@@ -107,7 +107,7 @@ export default function App() {
         <section className="trust-bar" aria-label="Service highlights">
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions</span></div>
-          <div><strong>Direct</strong><span>Principal acquisition</span></div>
+          <div><strong>Direct</strong><span>N0 brokerage fees</span></div>
           <div><strong>Off-Market</strong><span>Pre-vetted deal flow</span></div>
         </section>
 
