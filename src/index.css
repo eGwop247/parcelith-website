@@ -355,9 +355,14 @@ footer .logo img { height: 55px; width: 60px; }
 
 .fit-in-w {
   display: inline-block;
+  opacity: 0;
   transform-origin: center bottom;
+}
+
+.fit-in-w.is-active {
   animation: wLookToFit 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
 
 @keyframes wLookToFit {
   0% {
