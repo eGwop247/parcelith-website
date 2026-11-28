@@ -101,7 +101,7 @@ export default function App() {
             </div>
             <p className="hero-note">No seller commissions · No obligation · Direct communication</p>
           </div>
-          <div className="hero-index" aria-hidden="true">UNITED STATES<br />ACQUISITION DESK</div>
+          
         </section>
 
         <section className="trust-bar" aria-label="Service highlights">
