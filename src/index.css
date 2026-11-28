@@ -222,7 +222,7 @@ html { scroll-behavior: smooth; }
 footer { background: #061f27; color: white; padding: 55px clamp(24px, 7vw, 108px) 30px; }
 footer .logo img { height: 55px; width: 60px; }
 .footer-top { align-items: center; border-bottom: 1px solid rgba(255,255,255,.14); display: grid; grid-template-columns: 1fr 1fr 1fr; padding-bottom: 48px; }
-.footer-top > p { font-family: 'Instrument Serif', serif; font-size: 29px; margin: 0; text-align: center; }
+.footer-top > p { font-family: 'Instrument Serif', serif; font-size: 33px; margin: 0; text-align: center; }
 .footer-top > a { align-items: center; display: flex; font-size: 9px; gap: 12px; justify-self: end; letter-spacing: .15em; text-transform: uppercase; }
 .footer-top > a svg { transform: rotate(180deg); }
 .footer-grid { display: grid; gap: 30px; grid-template-columns: 1fr 1fr 1fr; padding: 52px 0; }
