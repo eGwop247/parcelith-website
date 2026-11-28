@@ -183,7 +183,7 @@ useEffect(() => {
               <p>Share your buy box and receive relevant off-market opportunities screened against practical development criteria.</p>
               <ul>
                 <li>Buy-box matched deal flow</li>
-                <li>Initial zoning and utility screen</li>
+                <li>Pre-screened for buildability and utility access</li>
                 <li>Clear disposition terms</li>
               </ul>
               <a href="#builder-form">Submit your buy box <Arrow /></a>
