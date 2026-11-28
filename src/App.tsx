@@ -138,7 +138,7 @@ useEffect(() => {
             <p className="hero-copy">We purchase land directly from owners and connect initially vetted development sites with qualified residential builders.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#offer">Get a cash offer <Arrow /></a>
-              <a className="button button-ghost" href="#builders">Join the Buyers List <Arrow /></a>
+              <a className="button button-ghost" href="#builder-form">Join the Buyers List <Arrow /></a>
             </div>
             <p className="hero-note">No seller commissions · No obligation · Direct communication</p>
           </div>
