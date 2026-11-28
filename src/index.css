@@ -339,3 +339,10 @@ footer .logo img { height: 55px; width: 60px; }
   min-height: 440px;
   padding: clamp(24px, 3vw, 40px);
 }
+
+.process {
+  min-height: 100vh;
+  align-content: center;
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
