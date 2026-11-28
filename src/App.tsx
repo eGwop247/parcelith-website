@@ -53,6 +53,23 @@ useEffect(() => {
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
   const [activeSlide, setActiveSlide] = useState(0)
+    const [lang, setLang] = useState<'en' | 'es'>('en');
+
+useEffect(() => {
+  const w = (window as any).Weglot;
+  if (!w) return;
+
+  const syncLang = (newLang?: string) => {
+    const current = newLang || (typeof w.getCurrentLang === 'function' ? w.getCurrentLang() : 'en');
+    setLang(current === 'es' ? 'es' : 'en');
+  };
+
+  syncLang();
+  if (typeof w.on === 'function') {
+    w.on('languageChanged', syncLang);
+  }
+}, []);
+
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -124,7 +141,18 @@ useEffect(() => {
           <div className="section-heading">
             <div>
               <p className="eyebrow"><span /> One firm, two clear paths</p>
-              <h2><span className={`fit-in-w${animateW ? ' is-active' : ''}`} data-wg-notranslate="">W</span>here do you<br /><em>fit in?</em></h2>
+              {lang === 'es' ? (
+  <h2 data-wg-notranslate="">
+    ¿<span className={`fit-in-w${animateW ? ' is-active' : ''}`}>D</span>ónde{' '}
+    <em>encajas?</em>
+  </h2>
+) : (
+  <h2 data-wg-notranslate="">
+    <span className={`fit-in-w${animateW ? ' is-active' : ''}`}>W</span>here do you{' '}
+    <em>fit in?</em>
+  </h2>
+)}
+
             </div>
             <p>Whether you own an underused parcel or need your next build site, our team helps move land from possibility to a clear next step.</p>
           </div>
