@@ -98,7 +98,7 @@ html { scroll-behavior: smooth; }
 
 .section-pad { padding: 110px clamp(24px, 7vw, 108px); }
 .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 54px; }
-.section-heading h2, .process h2, .focus h2, .about h2, .offer h2 { font-size: clamp(48px, 5vw, 72px); line-height: .95; margin: 0; }
+.section-heading h2, .process h2, .focus h2, .about h2, .offer h2 { font-size: clamp(48px, 5vw, 72px); line-height: .95; margin: 0 0 20px; }
 .section-heading > p { color: #5d6d70; line-height: 1.7; margin: 0; max-width: 460px; }
 .path-grid { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
 .path-card { min-height: 555px; overflow: hidden; padding: clamp(32px, 4vw, 60px); position: relative; }
