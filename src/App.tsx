@@ -114,7 +114,7 @@ useEffect(() => {
           <a href="#landowners" onClick={() => setMenuOpen(false)}>For Landowners</a>
           <a href="#landowners" onClick={() => setMenuOpen(false)}>For Builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Request an offer <Arrow /></a>
+          <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Get A Cash Offer <Arrow /></a>
           
         </nav>
         <button
