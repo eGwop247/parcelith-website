@@ -331,3 +331,11 @@ footer .logo img { height: 55px; width: 60px; }
   scroll-margin-top: -98px;
 }
 
+#landowners .section-heading {
+  margin-bottom: 20px;
+}
+
+#landowners .path-card {
+  min-height: 440px;
+  padding: clamp(24px, 3vw, 40px);
+}
