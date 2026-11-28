@@ -74,7 +74,7 @@ export default function App() {
           <a href="#builders" onClick={() => setMenuOpen(false)}>For builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Request an offer <Arrow /></a>
-          <a className="language-switch" href="https://es.parcelithcapitalgroup.com" aria-label="Ver el sitio en español">ES</a>
+          <button type="button" className="language-switch" onClick={() => { const w = (window as any).Weglot; if (w) w.switchTo(w.getCurrentLang() === 'es' ? 'en' : 'es'); }}>ES</button>
         </nav>
         <button
           className={menuOpen ? 'menu-button active' : 'menu-button'}
