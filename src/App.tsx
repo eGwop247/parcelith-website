@@ -40,7 +40,16 @@ const Logo = () => (
 )
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
+
+useEffect(() => {
+  const el = document.getElementById('landowners');
+  if (!el) return;
+  const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAnimateW(true); obs.disconnect(); } }, { threshold: 0.2 });
+  obs.observe(el);
+  return () => obs.disconnect();
+}, []);
+
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
   const [activeSlide, setActiveSlide] = useState(0)
@@ -115,7 +124,7 @@ export default function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow"><span /> One firm, two clear paths</p>
-              <h2><span className="fit-in-w" data-wg-notranslate="">W</span>here do you<br /><em>fit in?</em></h2>
+              <h2><span className={`fit-in-w${animateW ? ' is-active' : ''}`} data-wg-notranslate="">W</span>here do you<br /><em>fit in?</em></h2>
             </div>
             <p>Whether you own an underused parcel or need your next build site, our team helps move land from possibility to a clear next step.</p>
           </div>
