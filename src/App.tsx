@@ -108,7 +108,7 @@ export default function App() {
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions</span></div>
           <div><strong>Direct</strong><span>Principal acquisition</span></div>
-          <div><strong>National</strong><span>coverage</span></div>
+          <div><strong>Off-Market</strong><span>Pre-vetted deal flow</span></div>
         </section>
 
         <section className="pathways section-pad" id="landowners">
