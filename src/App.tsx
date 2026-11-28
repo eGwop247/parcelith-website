@@ -281,8 +281,8 @@ export default function App() {
             <p>Parcelith Capital Group is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and capital partners to create a more disciplined path from off-market parcel to development opportunity.</p>
             <a href="mailto:info@parcelithcapitalgroup.com">Start a conversation <Arrow /></a>
           </div>
-          <blockquote>
-            <img className="quote-logo" src={parcelithMark} alt="Parcelith Capital Group brand mark" />
+         <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
+            
             <p>“Clear terms. Careful review. Direct communication.”</p>
             <span>Our operating standard</span>
           </blockquote>
