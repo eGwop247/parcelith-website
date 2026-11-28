@@ -67,14 +67,14 @@ export default function App() {
   return (
     <div id="top">
       <header className="site-header">
-        <Logo />
+        <div data-wg-notranslate=""><Logo /></div>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
           <a href="#process" onClick={() => setMenuOpen(false)}>How it works</a>
           <a href="#landowners" onClick={() => setMenuOpen(false)}>For landowners</a>
           <a href="#builders" onClick={() => setMenuOpen(false)}>For builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Request an offer <Arrow /></a>
-          <button type="button" className="language-switch" onClick={() => { const w = (window as any).Weglot; if (w) w.switchTo(w.getCurrentLang() === 'es' ? 'en' : 'es'); }}>ES</button>
+          <button type="button" data-wg-notranslate=" className="language-switch" onClick={() => { const w = (window as any).Weglot; if (w) w.switchTo(w.getCurrentLang() === 'es' ? 'en' : 'es'); }}>ES</button>
         </nav>
         <button
           className={menuOpen ? 'menu-button active' : 'menu-button'}
@@ -349,7 +349,7 @@ export default function App() {
 
       <footer>
         <div className="footer-top">
-          <Logo />
+          <div data-wg-notranslate=""><Logo /></div>
           <p>We find the land.<br />Builders create the future.</p>
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
@@ -365,7 +365,7 @@ export default function App() {
           <p><strong>Wire-Fraud Notice:</strong> Parcelith will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
         </div>
         <div className="footer-bottom">
-          <span>Parcelith Capital Group, LLC ℠ · All rights reserved.</span>
+          <span><span data-wg-notranslate="">Parcelith Capital Group, LLC SM</span> · All rights reserved.</span>
         </div>
       </footer>
     </div>
