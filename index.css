@@ -326,3 +326,16 @@ footer .logo img { height: 55px; width: 60px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Override Weglot Shadow DOM switcher colors to match website palette */
+:root,
+aside.weglot-container,
+#weglot-switcher {
+  --wg-active-background-color: #11382f !important;
+  --wg-active-text-color: #ffffff !important;
+  --wg-background-color: rgba(255, 255, 255, 0.9) !important;
+  --wg-text-color: #11382f !important;
+  --wg-hover-background-color: #184e42 !important;
+  --wg-hover-text-color: #ffffff !important;
+  --wg-border-radius: 6px !important;
+}
