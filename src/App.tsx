@@ -83,7 +83,7 @@ useEffect(() => {
           <a href="#landowners" onClick={() => setMenuOpen(false)}>For builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Request an offer <Arrow /></a>
-          <button type="button" data-wg-notranslate="" className="language-switch" onClick={() => { const w = (window as any).Weglot; if (w) w.switchTo(w.getCurrentLang() === 'es' ? 'en' : 'es'); }}>ES</button>
+          
         </nav>
         <button
           className={menuOpen ? 'menu-button active' : 'menu-button'}
