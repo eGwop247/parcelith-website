@@ -422,10 +422,7 @@ aside.weglot-container,
   --wg-border-radius: 6px !important;
 }
 
-.builder-form-copy h2 em {
-  display: inline-block;
-  animation: smoothRiseSettle 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+
 
 .builder-form-copy h2 em {
   display: inline-block;
