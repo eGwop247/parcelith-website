@@ -1,0 +1,11 @@
+{
+  "title": "Parcelith Capital Group | Nationwide Land Acquisition",
+  "description": "Sell land directly or access initially vetted off-market development sites throughout the United States with Parcelith Capital Group.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

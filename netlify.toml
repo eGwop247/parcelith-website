@@ -1,0 +1,15 @@
+[build]
+  # Install first so the build also works when dependencies were not
+  # pre-installed (e.g. CLI deploys); a no-op when they already are.
+  command = "pnpm install --frozen-lockfile && pnpm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node 20.19+ / 22.12+; matches .mise.toml.
+  NODE_VERSION = "22"
+
+# Long-lived caching for Vite's fingerprinted build assets.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,373 @@
+import { FormEvent, useEffect, useState } from 'react'
+import parcelithMark from './assets/parcelith-mark.webp'
+import processLand from './assets/process-01-land.webp'
+import processReview from './assets/process-02-review.webp'
+import processBuild from './assets/process-03-build.webp'
+import processFinish from './assets/process-04-finish.webp'
+
+const processSlides = [
+  { image: processLand, stage: '01', label: 'The opportunity', title: 'Infill land' },
+  { image: processReview, stage: '02', label: 'The review', title: 'Site diligence' },
+  { image: processBuild, stage: '03', label: 'The work', title: 'Construction' },
+  { image: processFinish, stage: '04', label: 'The outcome', title: 'A finished community' },
+]
+
+const Arrow = ({ down = false }: { down?: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d={down ? 'M6 9l6 6 6-6' : 'M5 12h14m-5-5 5 5-5 5'} />
+  </svg>
+)
+
+const MiniIcon = ({ type }: { type: 'owner' | 'builder' | 'review' | 'offer' | 'close' }) => {
+  const paths = {
+    owner: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" /><path d="M9 3v15M15 6v15" /><circle cx="15" cy="10" r="2" /></>,
+    builder: <><path d="m3 11 9-7 9 7" /><path d="M5 10v10h14V10M9 20v-6h6v6" /></>,
+    review: <><circle cx="11" cy="11" r="7" /><path d="m16 16 5 5M8 11l2 2 4-5" /></>,
+    offer: <><path d="M3 7h18v12H3z" /><path d="M7 11h.01M17 15h.01M12 9c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3Z" /></>,
+    close: <><path d="M5 4h14v16H5z" /><path d="M8 9h8M8 13h5M9 4V2M15 4V2" /></>,
+  }
+  return <svg className="mini-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[type]}</svg>
+}
+
+const Logo = () => (
+  <a className="logo" href="#top" aria-label="Parcelith Capital Group home">
+    <img src={parcelithMark} alt="" />
+    <span className="logo-text">
+      <strong>PARCELITH CAPITAL GROUP<sup>℠</sup></strong>
+      <small>WE FIND THE LAND. BUILDERS CREATE THE FUTURE.</small>
+    </span>
+  </a>
+)
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [landownerSubmitted, setLandownerSubmitted] = useState(false)
+  const [builderSubmitted, setBuilderSubmitted] = useState(false)
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(
+      () => setActiveSlide((current) => (current + 1) % processSlides.length),
+      4800,
+    )
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const submitLandowner = (event: FormEvent) => {
+    event.preventDefault()
+    setLandownerSubmitted(true)
+  }
+
+  const submitBuilder = (event: FormEvent) => {
+    event.preventDefault()
+    setBuilderSubmitted(true)
+  }
+
+  return (
+    <div id="top">
+      <header className="site-header">
+        <Logo />
+        <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
+          <a href="#process" onClick={() => setMenuOpen(false)}>How it works</a>
+          <a href="#landowners" onClick={() => setMenuOpen(false)}>For landowners</a>
+          <a href="#builders" onClick={() => setMenuOpen(false)}>For builders</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Request an offer <Arrow /></a>
+          <a className="language-switch" href="https://es.parcelithcapitalgroup.com" aria-label="Ver el sitio en español">ES</a>
+        </nav>
+        <button
+          className={menuOpen ? 'menu-button active' : 'menu-button'}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
+          <span /><span />
+        </button>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-image" />
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="survey-shape" aria-hidden="true"><i /><i /><i /><i /></div>
+          <div className="hero-content">
+            <p className="eyebrow light"><span /> Nationwide land acquisition</p>
+            <h1>Off-market land,<br /><em>prepared for what’s next.</em></h1>
+            <p className="hero-copy">We purchase land directly from owners and connect initially vetted development sites with qualified residential builders.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#offer">Get a cash offer <Arrow /></a>
+              <a className="button button-ghost" href="#builders">I acquire land <Arrow /></a>
+            </div>
+            <p className="hero-note">No seller commissions · No obligation · Direct communication</p>
+          </div>
+          <div className="hero-index" aria-hidden="true">UNITED STATES<br />ACQUISITION DESK</div>
+        </section>
+
+        <section className="trust-bar" aria-label="Service highlights">
+          <div><strong>48 hr</strong><span>Initial desktop review</span></div>
+          <div><strong>$0</strong><span>Seller commissions</span></div>
+          <div><strong>Direct</strong><span>Principal acquisition</span></div>
+          <div><strong>National</strong><span>United States coverage</span></div>
+        </section>
+
+        <section className="pathways section-pad" id="landowners">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow"><span /> One firm, two clear paths</p>
+              <h2>Where do you<br /><em>fit in?</em></h2>
+            </div>
+            <p>Whether you own an underused parcel or need your next build site, our team helps move land from possibility to a clear next step.</p>
+          </div>
+          <div className="path-grid">
+            <article className="path-card owner-card">
+              <div className="card-number">01</div>
+              <MiniIcon type="owner" />
+              <p className="card-kicker">For property owners</p>
+              <h3>Turn your land into a straightforward sale.</h3>
+              <p>Receive a direct, no-obligation evaluation without listing delays, open houses, or broker commissions.</p>
+              <ul>
+                <li>Flexible closing timelines</li>
+                <li>Standard closing costs covered</li>
+                <li>One point of contact</li>
+              </ul>
+              <a href="#offer">Request an evaluation <Arrow /></a>
+            </article>
+            <article className="path-card builder-card" id="builders">
+              <div className="card-number">02</div>
+              <MiniIcon type="builder" />
+              <p className="card-kicker">For builders & capital partners</p>
+              <h3>Access sites that match how you build.</h3>
+              <p>Share your buy box and receive relevant off-market opportunities screened against practical development criteria.</p>
+              <ul>
+                <li>Buy-box matched deal flow</li>
+                <li>Initial zoning and utility screen</li>
+                <li>Clear disposition terms</li>
+              </ul>
+              <a href="#builder-form">Submit your buy box <Arrow /></a>
+            </article>
+          </div>
+        </section>
+
+        <section className="process section-pad" id="process">
+          <div className="process-intro">
+            <p className="eyebrow light"><span /> A clear route to closing</p>
+            <h2>From parcel to<br /><em>possibility.</em></h2>
+            <p>Our process is designed to surface important questions early and keep every party informed.</p>
+          </div>
+          <div className="process-steps">
+            {[
+              ['01', 'review', 'Share the parcel', 'Send the property address or folio number. We review location, access, zoning, utilities, flood data, and recent sales.'],
+              ['02', 'offer', 'Review clear terms', 'If the property fits our criteria, we provide a written offer with the proposed price, timeline, and next steps.'],
+              ['03', 'close', 'Choose your timeline', 'We coordinate with the title company and work toward a closing schedule that fits your needs.'],
+            ].map(([number, icon, title, text]) => (
+              <article className="process-step" key={number}>
+                <span className="step-number">{number}</span>
+                <MiniIcon type={icon as 'review' | 'offer' | 'close'} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="focus section-pad">
+          <div className="focus-visual">
+            <div className="process-collage">
+              <div className="collage-main">
+                <img key={`main-${activeSlide}`} src={processSlides[activeSlide].image} alt={`${processSlides[activeSlide].title} stage of land acquisition`} />
+              </div>
+              <div className="collage-small collage-top">
+                <img key={`top-${activeSlide}`} src={processSlides[(activeSlide + 1) % processSlides.length].image} alt="" />
+              </div>
+              <div className="collage-small collage-bottom">
+                <img key={`bottom-${activeSlide}`} src={processSlides[(activeSlide + 2) % processSlides.length].image} alt="" />
+              </div>
+              <div className="collage-caption">
+                <span>{processSlides[activeSlide].stage} / 04 · {processSlides[activeSlide].label}</span>
+                <strong>{processSlides[activeSlide].title}</strong>
+              </div>
+              <div className="collage-controls" aria-label="Land acquisition process gallery">
+                {processSlides.map((slide, index) => (
+                  <button
+                    className={index === activeSlide ? 'active' : ''}
+                    key={slide.stage}
+                    onClick={() => setActiveSlide(index)}
+                    aria-label={`Show ${slide.title}`}
+                    aria-pressed={index === activeSlide}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="focus-copy">
+            <p className="eyebrow"><span /> National reach, site-specific review</p>
+            <h2>Opportunity exists<br /><em>across the map.</em></h2>
+            <p>Parcelith evaluates land opportunities throughout the United States, applying a disciplined review to each property’s market, municipality, access, and development context.</p>
+            <div className="focus-list">
+              <div><span>01</span><p><strong>Infill residential lots</strong>Single-family and small-scale residential sites.</p></div>
+              <div><span>02</span><p><strong>Teardown opportunities</strong>Properties where the land may hold the greater value.</p></div>
+              <div><span>03</span><p><strong>Acreage & assemblages</strong>Larger tracts and adjacent parcels with development potential.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="diligence section-pad">
+          <div className="section-heading compact">
+            <div>
+              <p className="eyebrow"><span /> Initial site intelligence</p>
+              <h2>Every site starts<br />with <em>better questions.</em></h2>
+            </div>
+            <p>Our early review helps identify material issues before a site moves deeper into diligence. Final feasibility remains subject to buyer verification and municipal approval.</p>
+          </div>
+          <div className="diligence-grid">
+            {[
+              ['01', 'Zoning & yield', 'Use, setbacks, density, and lot coverage'],
+              ['02', 'Access & frontage', 'Recorded access and right-of-way context'],
+              ['03', 'Flood & environment', 'FEMA mapping and initial environmental screen'],
+              ['04', 'Utility proximity', 'Available water, sewer, and power indicators'],
+              ['05', 'Title & liens', 'Ownership, encumbrance, and municipal search'],
+              ['06', 'Market context', 'Nearby land and new-construction activity'],
+            ].map(([n, title, body]) => (
+              <article key={n}><span>{n}</span><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </section>
+
+        <section className="builder-form-section section-pad" id="builder-form">
+          <div className="builder-form-copy">
+            <p className="eyebrow"><span /> Builder & buyer onboarding</p>
+            <h2>Tell us what<br />you’re <em>looking for.</em></h2>
+            <p>Share your acquisition criteria or upload an existing buy box. We’ll use it to identify relevant off-market opportunities before they are broadly marketed.</p>
+            <div className="builder-points">
+              <span>Buy-box matched opportunities</span>
+              <span>Direct disposition communication</span>
+              <span>No broker markups</span>
+            </div>
+          </div>
+          {builderSubmitted ? (
+            <div className="success-card builder-success">
+              <span>Buy box prepared</span>
+              <h3>Your acquisition criteria are ready.</h3>
+              <p>This prototype does not transmit files yet. Email your buy box to our disposition desk for immediate onboarding.</p>
+              <a className="button button-dark" href="mailto:dispo@parcelithcapitalgroup.com?subject=Builder%20Buy%20Box">Email disposition desk <Arrow /></a>
+            </div>
+          ) : (
+            <form className="builder-form" onSubmit={submitBuilder}>
+              <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
+              <div className="field"><label htmlFor="firm">Builder / investment firm *</label><input id="firm" required placeholder="Company name" /></div>
+              <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
+              <div className="field"><label htmlFor="builder-phone">Direct phone</label><input id="builder-phone" type="tel" placeholder="(000) 000-0000" /></div>
+              <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
+              <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
+              <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
+              <div className="field full upload-field">
+                <label htmlFor="buy-box">Upload your buy box</label>
+                <div className="upload-control"><strong>Choose your buy box document</strong><span>or drag a file here</span><input id="buy-box" type="file" accept=".pdf,.doc,.docx" /></div>
+                <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
+              </div>
+              <div className="form-footer">
+                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group regarding matching land opportunities and disposition updates. Message and data rates may apply. Consent is not a condition of purchase.</p>
+                <button className="button button-dark" type="submit">Submit buy box <Arrow /></button>
+              </div>
+            </form>
+          )}
+        </section>
+
+        <section className="about section-pad" id="about">
+          <div className="about-copy">
+            <p className="eyebrow light"><span /> About Parcelith</p>
+            <h2>Built around the<br /><em>land itself.</em></h2>
+            <p>Parcelith Capital Group is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and capital partners to create a more disciplined path from off-market parcel to development opportunity.</p>
+            <a href="mailto:info@parcelithcapitalgroup.com">Start a conversation <Arrow /></a>
+          </div>
+          <blockquote>
+            <img className="quote-logo" src={parcelithMark} alt="Parcelith Capital Group brand mark" />
+            <p>“Clear terms. Careful review. Direct communication.”</p>
+            <span>Our operating standard</span>
+          </blockquote>
+        </section>
+
+        <section className="faq section-pad" id="faq">
+          <div className="faq-heading">
+            <p className="eyebrow"><span /> Frequently asked questions</p>
+            <h2>Useful answers,<br /><em>before we begin.</em></h2>
+            <p>Have a question that is not covered here? Contact our acquisitions or disposition desk directly.</p>
+          </div>
+          <div className="faq-list">
+            {[
+              ['Where does Parcelith acquire land?', 'We evaluate land opportunities throughout the United States. Acquisition interest depends on property type, market fundamentals, access, utilities, zoning context, and current buyer demand.'],
+              ['What types of property do you consider?', 'We consider infill residential lots, teardown properties, acreage, assemblages, and other sites with residential or development potential.'],
+              ['Do landowners pay commissions or fees?', 'Parcelith acts as a principal buyer for its own account, not as a real estate broker. A direct sale to Parcelith does not include a brokerage commission. Any transaction-specific costs are stated in the written agreement.'],
+              ['How quickly will I receive an offer?', 'We target an initial desktop review within 48 hours after receiving sufficient property information. More complex sites may require additional research before terms can be provided.'],
+              ['What should builders include in a buy box?', 'Include target markets, product type, lot dimensions, zoning preferences, price range, annual volume, utility requirements, and any underwriting thresholds that determine fit.'],
+              ['Does an initial site review guarantee development approval?', 'No. Our review is preliminary and informational. Buyers must conduct independent due diligence and confirm zoning, utilities, environmental conditions, title, access, and development feasibility with qualified professionals and governing authorities.'],
+            ].map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}<span>+</span></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="offer section-pad" id="offer">
+          <div className="offer-copy">
+            <p className="eyebrow"><span /> Confidential parcel review</p>
+            <h2>Let’s take a look<br />at your <em>land.</em></h2>
+            <p>Start with the property address or folio number. Our acquisitions team will complete an initial desktop review and follow up directly.</p>
+            <div className="contact-details">
+              <a href="tel:+19545462467">(954) 546-2467</a>
+              <a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
+            </div>
+          </div>
+          {landownerSubmitted ? (
+            <div className="success-card">
+              <span>Submission prepared</span>
+              <h3>Thank you for sharing your parcel.</h3>
+              <p>This prototype does not send form data yet. For an immediate review, email the acquisitions team directly.</p>
+              <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
+            </div>
+          ) : (
+            <form onSubmit={submitLandowner}>
+              <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
+              <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
+              <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
+              <div className="field"><label htmlFor="phone">Phone number *</label><input id="phone" type="tel" required placeholder="(000) 000-0000" /></div>
+              <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
+              <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
+              <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
+              <div className="form-footer">
+                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group regarding your property. Message and data rates may apply. Consent is not a condition of any transaction.</p>
+                <button className="button button-dark" type="submit">Request review <Arrow /></button>
+              </div>
+            </form>
+          )}
+        </section>
+
+      </main>
+
+      <footer>
+        <div className="footer-top">
+          <Logo />
+          <p>We find the land.<br />Builders create the future.</p>
+          <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
+        </div>
+        <div className="footer-grid">
+          <div><span>Office</span><p>300 SE 2nd Street, Suite 600<br />Fort Lauderdale, FL 33301</p></div>
+          <div><span>Contact</span><a href="tel:+19545462467">(954) 546-2467</a><a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a></div>
+          <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#builders">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
+        </div>
+        <div className="footer-disclosures" id="legal">
+          <p><strong>Principal Buyer & Non-Brokerage Disclosure:</strong> Parcelith Capital Group, LLC is a real estate investment and land acquisition firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
+          <p><strong>Due Diligence Notice:</strong> Property information and initial site reviews are preliminary and do not guarantee zoning, utility availability, environmental condition, title status, development feasibility, or governmental approval. Each party should perform independent due diligence with qualified professionals.</p>
+          <p><strong>Communications Consent:</strong> Where consent is provided, Parcelith may contact you by email, SMS/text message, or phone call regarding your inquiry. Message and data rates may apply. Consent is not a condition of any purchase or transaction.</p>
+          <p><strong>Wire-Fraud Notice:</strong> Parcelith will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
+        </div>
+        <div className="footer-bottom">
+          <span>Parcelith Capital Group, LLC ℠ · All rights reserved.</span>
+        </div>
+      </footer>
+    </div>
+  )
+}
