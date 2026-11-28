@@ -356,7 +356,7 @@ export default function App() {
         <div className="footer-grid">
           <div><span>Office</span><p>300 SE 2nd Street, Suite 600<br />Fort Lauderdale, FL 33301</p></div>
           <div><span>Contact</span><a href="tel:+19545462467">(954) 546-2467</a><a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a></div>
-          <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#builders">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
+          <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#landowners">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
         </div>
         <div className="footer-disclosures" id="legal">
           <p><strong>Principal Buyer & Non-Brokerage Disclosure:</strong> Parcelith Capital Group, LLC is a real estate investment and land acquisition firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
