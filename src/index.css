@@ -175,7 +175,9 @@ html { scroll-behavior: smooth; }
 .builder-form .form-footer p { color: #758184; }
 .builder-success { align-self: start; }
 
-.about { background: #087872; color: white; display: grid; gap: 12%; grid-template-columns: 1.2fr .8fr; }
+#about { scroll-margin-top: 0; }
+.about { background: #007072; color: white; display: grid; align-items: center; min-height: 100vh; box-sizing: border-box; gap: 12%; grid-template-columns: 1.2fr .8fr; }
+
 .about-copy > p:not(.eyebrow) { color: rgba(255,255,255,.74); font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.55; max-width: 650px; }
 .about-copy > a { margin-top: 25px; }
 .about blockquote { align-self: center; border-left: 1px solid rgba(255,255,255,.3); margin: 0; padding: 40px 0 40px 13%; }
