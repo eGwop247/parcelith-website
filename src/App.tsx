@@ -33,7 +33,7 @@ const Logo = () => (
   <a className="logo" href="#top" aria-label="Parcelith Capital Group home">
     <img src={parcelithMark} alt="" />
     <span className="logo-text">
-      <strong data-wg-notranslate="" translate="no">PARCELITH CAPITAL GROUP<sup>℠</sup></strong>
+      <strong>PARCELITH CAPITAL GROUP<sup>℠</sup></strong>
       <small>WE FIND THE LAND. BUILDERS CREATE THE FUTURE.</small>
     </span>
   </a>
