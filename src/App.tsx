@@ -246,7 +246,7 @@ useEffect(() => {
             <p>Parcelith evaluates land opportunities throughout the United States, applying a disciplined review to each property’s market, municipality, access, and development context.</p>
             <div className="focus-list">
               <div><span>01</span><p><strong>Infill residential lots</strong>Single-family and small-scale residential sites.</p></div>
-              <div><span>02</span><p><strong>Teardown opportunities</strong>Properties where the land may hold the greater value.</p></div>
+              <div><span>02</span><p><strong>Redeveloopment parcels</strong>Properties where the land may hold the greater value.</p></div>
               <div><span>03</span><p><strong>Acreage & assemblages</strong>Larger tracts and adjacent parcels with development potential.</p></div>
             </div>
           </div>
