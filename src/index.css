@@ -113,7 +113,7 @@ html { scroll-behavior: smooth; }
 .path-card > p:not(.card-kicker) { color: #657377; line-height: 1.7; max-width: 530px; }
 .builder-card > p:not(.card-kicker) { color: rgba(255,255,255,.65); }
 .path-card ul { list-style: none; margin: 28px 0 40px; padding: 0; }
-.path-card li { border-top: 1px solid var(--line); font-size: 12px; padding: 16px 0; }
+.path-card li { border-top: 1px solid var(--line); font-size: 16px; padding: 13px 0; }
 .builder-card li { border-color: rgba(255,255,255,.14); }
 .path-card li::before { color: var(--teal); content: '—'; margin-right: 12px; }
 .builder-card li::before { color: var(--mint); }
