@@ -83,6 +83,7 @@ useEffect(() => {
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
   const [builderSubmitting, setBuilderSubmitting] = useState(false)
+  const [buyBoxFileName, setBuyBoxFileName] = useState<string>('')
   const [activeSlide, setActiveSlide] = useState(0)
 
   useEffect(() => {
@@ -355,11 +356,40 @@ setBuilderSubmitting(true)
               <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
               <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
               <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
-              <div className="field full upload-field">
-                <label htmlFor="buy-box">Upload your buy box</label>
-                <div className="upload-control"><strong>Choose your buy box document</strong><span>or drag a file here</span><input id="buy-box" type="file" accept=".pdf,.doc,.docx" /></div>
-                <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
-              </div>
+                              <div className="field full upload-field">
+                  <label htmlFor="buy-box">Upload your buy box</label>
+                  <div className="upload-control">
+                    <strong>{buyBoxFileName ? `Selected: ${buyBoxFileName}` : 'Choose your buy box document'}</strong>
+                    <span>{buyBoxFileName ? 'Click to replace file or drag a new file here' : 'or drag a file here'}</span>
+                    <input
+                      id="buy-box"
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      onChange={(e) => {
+                        const f = e.target.files ? e.target.files : undefined
+                        setBuyBoxFileName(f ? f.name : '')
+                      }}
+                    />
+                    <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
+                  </div>
+                  {buyBoxFileName && (
+                    <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.875rem' }}>
+                      <span>Attached: <strong>{buyBoxFileName}</strong></span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBuyBoxFileName('')
+                          const input = document.getElementById('buy-box') as HTMLInputElement | null
+                          if (input) input.value = ''
+                        }}
+                        style={{ background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', color: 'inherit' }}
+                      >
+                        Remove file
+                      </button>
+                    </div>
+                  )}
+                </div>
+
               <div className="form-footer">
               <p>
   By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group LLC regarding matching land opportunities. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
