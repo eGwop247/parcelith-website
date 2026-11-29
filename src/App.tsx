@@ -443,7 +443,7 @@ useEffect(() => {
           </div>
       <div className="footer-bottom">
         <span data-wg-notranslate="">Parcelith Capital Group, LLC · All rights reserved.</span>
-        <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem" }}>
+        <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem", marginleft: "0.75rem" }}>
           <button
             type="button"
             onClick={() => setLegalModal("privacy")}
