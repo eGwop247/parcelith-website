@@ -98,10 +98,57 @@ useEffect(() => {
     setLandownerSubmitted(true)
   }
 
-  const submitBuilder = (event: FormEvent) => {
+   const submitBuilder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setBuilderSubmitted(true)
+    const form = event.currentTarget
+
+    const getVal = (id: string) =>
+      (form.querySelector(`#${id}`) as HTMLInputElement | HTMLSelectElement | null)?.value || ''
+
+    const fileInput = form.querySelector('#buy-box') as HTMLInputElement | null
+    const file = fileInput?.files?[0]
+
+    let fileBase64 = ''
+    let fileName = ''
+    let fileMimeType = ''
+
+    if (file) {
+      fileBase64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader()
+        reader.readAsDataURL(file)
+        reader.onload = () => resolve((reader.result as string).split(',')[1])
+        reader.onerror = (err) => reject(err)
+      })
+      fileName = `${getVal('firm') || 'Builder'}_${file.name}`
+      fileMimeType = file.type
+    }
+
+    const payload = {
+      companyName: getVal('firm'),
+      contactName: getVal('builder-name'),
+      workEmail: getVal('builder-email'),
+      directPhone: getVal('builder-phone'),
+      targetMarkets: getVal('markets'),
+      productType: getVal('product'),
+      priceAndVolume: getVal('volume'),
+      fileBase64,
+      fileName,
+      fileMimeType,
+    }
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      setBuilderSubmitted(true)
+    } catch (error) {
+      console.error('Builder form submission error:', error)
+    }
   }
+
 
   return (
     <div id="top">
@@ -288,8 +335,9 @@ useEffect(() => {
           {builderSubmitted ? (
             <div className="success-card builder-success">
               <span>Buy box prepared</span>
-              <h3>Your acquisition criteria are ready.</h3>
-              <p>This prototype does not transmit files yet. Email your buy box to our disposition desk for immediate onboarding.</p>
+              <h3>Your acquisition criteria have been received.</h3>
+<p>Thank you. Your buy box details and document have been logged with our acquisitions team for review.</p>
+
               <a className="button button-dark" href="mailto:dispo@parcelithcapitalgroup.com?subject=Builder%20Buy%20Box">Email disposition desk <Arrow /></a>
             </div>
           ) : (
