@@ -308,7 +308,7 @@ useEffect(() => {
               </div>
               <div className="form-footer">
               <p>
-  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group, LLC regarding matching land opportunities. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
+  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group LLC regarding matching land opportunities. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
   <button
     type="button"
     onClick={() => setLegalModal("privacy")}
@@ -398,7 +398,7 @@ useEffect(() => {
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer">
                 <p>
-  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group, LLC regarding your property inquiry. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
+  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group LLC regarding your property inquiry. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
   <button
     type="button"
     onClick={() => setLegalModal("privacy")}
@@ -510,10 +510,10 @@ useEffect(() => {
 
       {legalModal === "privacy" ? (
         <div>
-          <h2>Privacy Policy — Parcelith Capital Group, LLC</h2>
+          <h2>Privacy Policy — Parcelith Capital Group LLC</h2>
           <p><strong>Effective Date:</strong> November 2026</p>
           <p>
-            Parcelith Capital Group, LLC (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information submitted through our website.
+            Parcelith Capital Group LLC (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information submitted through our website.
           </p>
           <h4>1. Information We Collect</h4>
           <p>
@@ -535,31 +535,31 @@ useEffect(() => {
           </p>
           <h4>5. Contact Us</h4>
           <p>
-            Parcelith Capital Group, LLC · 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301 · <strong>acquisitions@parcelithcapitalgroup.com</strong>
+            Parcelith Capital Group LLC · 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301 · <strong>acquisitions@parcelithcapitalgroup.com</strong>
           </p>
         </div>
       ) : (
         <div>
-          <h2>Terms of Service — Parcelith Capital Group, LLC</h2>
+          <h2>Terms of Service — Parcelith Capital Group LLC</h2>
           <p><strong>Effective Date:</strong> November 2026</p>
           <p>
-            By accessing or using the Parcelith Capital Group, LLC website, you agree to these Terms of Service.
+            By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service.
           </p>
           <h4>1. Principal Buyer &amp; Informational Purpose</h4>
           <p>
-            Parcelith Capital Group, LLC is a real estate investment and land acquisition firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
+            Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
           <p>
-            By submitting your phone number and submitting our forms, you consent to receive transactional and opportunity-related calls, emails, and SMS/text messages from Parcelith Capital Group, LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to cancel or <strong>HELP</strong> for support.
+            By submitting your phone number and submitting our forms, you consent to receive transactional and opportunity-related calls, emails, and SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to cancel or <strong>HELP</strong> for support.
           </p>
           <h4>3. Intellectual Property &amp; Governing Law</h4>
           <p>
-            All trademarks, logos, text, and website materials belong to Parcelith Capital Group, LLC and may not be reproduced without written permission. These Terms are governed by the laws of the State of Florida.
+            All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and may not be reproduced without written permission. These Terms are governed by the laws of the State of Florida.
           </p>
           <h4>4. Limitation of Liability</h4>
           <p>
-            Parcelith Capital Group, LLC provides this website on an &ldquo;as-is&rdquo; basis and is not liable for any indirect or consequential damages arising from site use.
+            Parcelith Capital Group LLC provides this website on an &ldquo;as-is&rdquo; basis and is not liable for any indirect or consequential damages arising from site use.
           </p>
         </div>
       )}
