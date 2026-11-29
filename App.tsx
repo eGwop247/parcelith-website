@@ -338,7 +338,7 @@ export default function App() {
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer">
-                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group regarding your property. Message and data rates may apply. Consent is not a condition of any transaction.</p>
+                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group LLC regarding your property. Message and data rates may apply. Consent is not a condition of any transaction.</p>
                 <button className="button button-dark" type="submit">Request review <Arrow /></button>
               </div>
             </form>
@@ -359,13 +359,13 @@ export default function App() {
           <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#builders">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
         </div>
         <div className="footer-disclosures" id="legal">
-          <p><strong>Principal Buyer & Non-Brokerage Disclosure:</strong> Parcelith Capital Group, LLC is a real estate investment and land acquisition firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
+          <p><strong>Principal Buyer & Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
           <p><strong>Due Diligence Notice:</strong> Property information and initial site reviews are preliminary and do not guarantee zoning, utility availability, environmental condition, title status, development feasibility, or governmental approval. Each party should perform independent due diligence with qualified professionals.</p>
           <p><strong>Communications Consent:</strong> Where consent is provided, Parcelith may contact you by email, SMS/text message, or phone call regarding your inquiry. Message and data rates may apply. Consent is not a condition of any purchase or transaction.</p>
           <p><strong>Wire-Fraud Notice:</strong> Parcelith will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
         </div>
         <div className="footer-bottom">
-          <span>Parcelith Capital Group, LLC ℠ · All rights reserved.</span>
+          <span>Parcelith Capital Group LLC ℠ · All rights reserved.</span>
         </div>
       </footer>
     </div>
