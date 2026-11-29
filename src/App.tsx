@@ -6,7 +6,7 @@ import processBuild from './assets/process-03-build.webp'
 import processFinish from './assets/process-04-finish.webp'
 
 const processSlides = [
-  { image: processLand, stage: '01', label: 'The opportunity', title: 'Infill land' },
+  { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
   { image: processReview, stage: '02', label: 'The review', title: 'Site diligence' },
   { image: processBuild, stage: '03', label: 'The work', title: 'Construction' },
   { image: processFinish, stage: '04', label: 'The outcome', title: 'A finished community' },
