@@ -407,7 +407,7 @@ useEffect(() => {
           <p><strong>Wire-Fraud Notice:</strong> Parcelith will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
         </div>
         <div className="footer-bottom">
-          <span><span data-wg-notranslate="">Parcelith Capital Group LLC · All rights reserved.</span>
+          <span data-wg-notranslate="">Parcelith Capital Group LLC · All rights reserved.</span>
         </div>
       </footer>
     </div>
