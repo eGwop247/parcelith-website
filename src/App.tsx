@@ -366,7 +366,7 @@ setBuilderSubmitting(true)
                       type="file"
                       accept=".pdf,.doc,.docx"
                       onChange={(e) => {
-                        const f = e.target.files ? e.target.files : undefined
+                        const f = e.target.files?.item(0)
                         setBuyBoxFileName(f ? f.name : '')
                       }}
                     />
