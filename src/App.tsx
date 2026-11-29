@@ -82,6 +82,7 @@ useEffect(() => {
 
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
+  const [builderSubmitting, setBuilderSubmitting] = useState(false)
   const [activeSlide, setActiveSlide] = useState(0)
 
   useEffect(() => {
@@ -100,6 +101,9 @@ useEffect(() => {
 
    const submitBuilder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (builderSubmitting) return
+setBuilderSubmitting(true)
+ 
     const form = event.currentTarget
 
     const getVal = (id: string) =>
@@ -147,6 +151,7 @@ useEffect(() => {
       setBuilderSubmitted(true)
     } catch (error) {
       console.error('Builder form submission error:', error)
+      setBuilderSubmitting(false)
     }
   }
 
@@ -376,7 +381,10 @@ useEffect(() => {
 </p>
   
 
-                <button className="button button-dark" type="submit">Submit buy box <Arrow /></button>
+                <button className="button button-dark" type="submit" disabled={builderSubmitting}>
+  {builderSubmitting ? 'Submitting...' : <>Submit buy box <Arrow /></>}
+</button>
+
               </div>
             </form>
           )}
