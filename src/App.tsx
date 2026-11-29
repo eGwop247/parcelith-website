@@ -106,11 +106,12 @@ useEffect(() => {
       (form.querySelector(`#${id}`) as HTMLInputElement | HTMLSelectElement | null)?.value || ''
 
     const fileInput = form.querySelector('#buy-box') as HTMLInputElement | null
-    const file = fileInput?.files?[0]
+    const file = fileInput?.files ? fileInput.files[0] : undefined
 
     let fileBase64 = ''
     let fileName = ''
     let fileMimeType = ''
+
 
     if (file) {
       fileBase64 = await new Promise<string>((resolve, reject) => {
