@@ -81,6 +81,7 @@ useEffect(() => {
 }, []);
 
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
+  const [landownerSubmitting, setLandownerSubmitting] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
   const [builderSubmitting, setBuilderSubmitting] = useState(false)
   const [buyBoxFileName, setBuyBoxFileName] = useState<string>('')
@@ -95,10 +96,40 @@ useEffect(() => {
     return () => window.clearInterval(timer)
   }, [])
 
-  const submitLandowner = (event: FormEvent) => {
+    const submitLandowner = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setLandownerSubmitted(true)
+    if (landownerSubmitting) return
+    setLandownerSubmitting(true)
+
+    const form = event.currentTarget
+    const getVal = (id: string) =>
+      (form.querySelector(`#${id}`) as HTMLInputElement | HTMLTextAreaElement | null)?.value || ''
+
+    const payload = {
+      formType: 'landowner',
+      firstName: getVal('first-name'),
+      lastName: getVal('last-name'),
+      email: getVal('email'),
+      phone: getVal('phone'),
+      property: getVal('property'),
+      market: getVal('market'),
+      details: getVal('details'),
+    }
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      setLandownerSubmitted(true)
+    } catch (error) {
+      console.error('Landowner form submission error:', error)
+      setLandownerSubmitting(false)
+    }
   }
+
 
    const submitBuilder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -471,7 +502,7 @@ setBuilderSubmitting(true)
             <div className="success-card">
               <span>Submission prepared</span>
               <h3>Thank you for sharing your parcel.</h3>
-              <p>This prototype does not send form data yet. For an immediate review, email the acquisitions team directly.</p>
+              <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
               <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
             </div>
           ) : (
@@ -503,7 +534,10 @@ setBuilderSubmitting(true)
   </button>.
 </p>
 
-                <button className="button button-dark" type="submit">Request review <Arrow /></button>
+                <button className="button button-dark" type="submit" disabled={landownerSubmitting}>
+  {landownerSubmitting ? 'Submitting...' : <>Request review <Arrow /></>}
+</button>
+
               </div>
             </form>
           )}
