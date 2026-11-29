@@ -441,9 +441,10 @@ useEffect(() => {
           <p><strong>Communications Consent:</strong> Where consent is provided, Parcelith may contact you by email, SMS/text message, or phone call regarding your inquiry. Message and data rates may apply. Consent is not a condition of any purchase or transaction.</p>
           <p><strong>Wire-Fraud Notice:</strong> Parcelith will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
           </div>
-      <div className="footer-bottom">
-        <span data-wg-notranslate="">Parcelith Capital Group, LLC · All rights reserved.</span>
-        <div style={{ display: "flex", gap: "1.5rem", marginTop: "0.5rem", paddingleft: "3rem" }}>
+        <div className="footer-bottom" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+          <span data-wg-notranslate="">Parcelith Capital Group LLC · All rights reserved.</span>
+          <div style={{ display: "flex", gap: "1.5rem" }}>
+
           <button
             type="button"
             onClick={() => setLegalModal("privacy")}
