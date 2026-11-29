@@ -71,7 +71,7 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
-
+const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(null);
 useEffect(() => {
   const el = document.getElementById('landowners');
   if (!el) return;
@@ -83,8 +83,6 @@ useEffect(() => {
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
   const [activeSlide, setActiveSlide] = useState(0)
-  
-
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -309,7 +307,26 @@ useEffect(() => {
                 <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
               </div>
               <div className="form-footer">
-                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group regarding matching land opportunities and disposition updates. Message and data rates may apply. Consent is not a condition of purchase.</p>
+              <p>
+  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group, LLC regarding matching land opportunities. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
+  <button
+    type="button"
+    onClick={() => setLegalModal("privacy")}
+    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
+  >
+    Privacy Policy
+  </button>{" "}
+  and{" "}
+  <button
+    type="button"
+    onClick={() => setLegalModal("terms")}
+    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
+  >
+    Terms of Service
+  </button>.
+</p>
+  
+
                 <button className="button button-dark" type="submit">Submit buy box <Arrow /></button>
               </div>
             </form>
@@ -380,7 +397,25 @@ useEffect(() => {
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer">
-                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group LLC regarding your property. Message and data rates may apply. Consent is not a condition of any transaction.</p>
+                <p>
+  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group, LLC regarding your property inquiry. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
+  <button
+    type="button"
+    onClick={() => setLegalModal("privacy")}
+    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
+  >
+    Privacy Policy
+  </button>{" "}
+  and{" "}
+  <button
+    type="button"
+    onClick={() => setLegalModal("terms")}
+    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
+  >
+    Terms of Service
+  </button>.
+</p>
+
                 <button className="button button-dark" type="submit">Request review <Arrow /></button>
               </div>
             </form>
@@ -405,11 +440,131 @@ useEffect(() => {
           <p><strong>Due Diligence Notice:</strong> Property information and initial site reviews are preliminary and do not guarantee zoning, utility availability, environmental condition, title status, development feasibility, or governmental approval. Each party should perform independent due diligence with qualified professionals.</p>
           <p><strong>Communications Consent:</strong> Where consent is provided, Parcelith may contact you by email, SMS/text message, or phone call regarding your inquiry. Message and data rates may apply. Consent is not a condition of any purchase or transaction.</p>
           <p><strong>Wire-Fraud Notice:</strong> Parcelith will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
+          </div>
+      <div className="footer-bottom">
+        <span data-wg-notranslate="">Parcelith Capital Group, LLC · All rights reserved.</span>
+        <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem" }}>
+          <button
+            type="button"
+            onClick={() => setLegalModal("privacy")}
+            style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
+          >
+            Privacy Policy
+          </button>
+          <button
+            type="button"
+            onClick={() => setLegalModal("terms")}
+            style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
+          >
+            Terms of Service
+          </button>
         </div>
-        <div className="footer-bottom">
-          <span data-wg-notranslate="">Parcelith Capital Group LLC · All rights reserved.</span>
+      </div>
+    </footer>
+
+    {legalModal && (
+  <div
+    style={{
+      position: "fixed",
+      inset: 0,
+      backgroundColor: "rgba(0, 0, 0, 0.75)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "1.5rem",
+      zIndex: 9999,
+    }}
+    onClick={() => setLegalModal(null)}
+  >
+    <div
+      style={{
+        backgroundColor: "#ffffff",
+        color: "#111827",
+        maxWidth: "680px",
+        width: "100%",
+        maxHeight: "80vh",
+        overflowY: "auto",
+        borderRadius: "12px",
+        padding: "2rem",
+        position: "relative",
+      }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        type="button"
+        onClick={() => setLegalModal(null)}
+        style={{
+          position: "absolute",
+          top: "1rem",
+          right: "1rem",
+          background: "none",
+          border: "none",
+          fontSize: "1.5rem",
+          cursor: "pointer",
+        }}
+        aria-label="Close legal modal"
+      >
+        &times;
+      </button>
+
+      {legalModal === "privacy" ? (
+        <div>
+          <h2>Privacy Policy — Parcelith Capital Group, LLC</h2>
+          <p><strong>Effective Date:</strong> November 2026</p>
+          <p>
+            Parcelith Capital Group, LLC (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information submitted through our website.
+          </p>
+          <h4>1. Information We Collect</h4>
+          <p>
+            We collect contact and property information you voluntarily provide through our forms, including your name, company name, email address, phone number, property address or parcel folio ID, and acquisition criteria (&ldquo;buy box&rdquo;).
+          </p>
+          <h4>2. How We Use Your Information</h4>
+          <p>
+            We use your information to evaluate land and real estate opportunities, match acquisition criteria with available properties, and communicate with you via email, phone, or SMS/text messages.
+          </p>
+          <h4>3. Mobile Information &amp; SMS Non-Sharing Policy</h4>
+          <p>
+            <strong>
+              No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+            </strong>
+          </p>
+          <h4>4. Opt-Out &amp; Your Choices</h4>
+          <p>
+            You may opt out of SMS messages at any time by replying <strong>STOP</strong> to any message, or reply <strong>HELP</strong> for assistance. To unsubscribe from emails, use the unsubscribe link or contact us directly.
+          </p>
+          <h4>5. Contact Us</h4>
+          <p>
+            Parcelith Capital Group, LLC · 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301 · <strong>acquisitions@parcelithcapitalgroup.com</strong>
+          </p>
         </div>
-      </footer>
+      ) : (
+        <div>
+          <h2>Terms of Service — Parcelith Capital Group, LLC</h2>
+          <p><strong>Effective Date:</strong> November 2026</p>
+          <p>
+            By accessing or using the Parcelith Capital Group, LLC website, you agree to these Terms of Service.
+          </p>
+          <h4>1. Principal Buyer &amp; Informational Purpose</h4>
+          <p>
+            Parcelith Capital Group, LLC is a real estate investment and land acquisition firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
+          </p>
+          <h4>2. SMS &amp; Electronic Communications</h4>
+          <p>
+            By submitting your phone number and submitting our forms, you consent to receive transactional and opportunity-related calls, emails, and SMS/text messages from Parcelith Capital Group, LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to cancel or <strong>HELP</strong> for support.
+          </p>
+          <h4>3. Intellectual Property &amp; Governing Law</h4>
+          <p>
+            All trademarks, logos, text, and website materials belong to Parcelith Capital Group, LLC and may not be reproduced without written permission. These Terms are governed by the laws of the State of Florida.
+          </p>
+          <h4>4. Limitation of Liability</h4>
+          <p>
+            Parcelith Capital Group, LLC provides this website on an &ldquo;as-is&rdquo; basis and is not liable for any indirect or consequential damages arising from site use.
+          </p>
+        </div>
+      )}
     </div>
-  )
-}
+  </div>
+)}
+
+
+  </div>
