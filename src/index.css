@@ -424,3 +424,24 @@ aside.weglot-container,
   --wg-border-radius: 6px !important;
 }
 
+@keyframes randomLetterSettle {
+  0% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 0.7));
+  }
+  70% {
+    opacity: 1;
+    transform: translate(calc(var(--tx, 0px) * -0.08), calc(var(--ty, 0px) * -0.08)) rotate(calc(var(--rot, 0deg) * -0.15)) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.fit-in-char {
+  display: inline-block;
+  opacity: 0;
+  animation: randomLetterSettle var(--dur, 0.9s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+  will-change: transform, opacity;
+}
