@@ -124,6 +124,13 @@ useEffect(() => {
         body: JSON.stringify(payload),
       })
       setLandownerSubmitted(true)
+            if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'generate_lead', {
+          event_category: 'form',
+          event_label: 'landowner_inquiry'
+        })
+      }
+
     } catch (error) {
       console.error('Landowner form submission error:', error)
       setLandownerSubmitting(false)
