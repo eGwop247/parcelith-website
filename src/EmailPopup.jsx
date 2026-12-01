@@ -16,7 +16,7 @@ export default function EmailPopup({ isOpen, onClose }) {
     formData.append("from_name", "Parcelith Capital Group Website");
 
     try {
-      const res = await fetch("https://web3forms.com", {
+     const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: formData,
       });
