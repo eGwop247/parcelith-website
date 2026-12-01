@@ -90,14 +90,6 @@ useEffect(() => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   useEffect(() => {
-    const popupTimer = setTimeout(() => {
-      setIsPopupOpen(true);
-    }, 5000);
-
-    return () => clearTimeout(popupTimer);
-  }, []);
-
-  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = window.setInterval(
       () => setActiveSlide((current) => (current + 1) % processSlides.length),
@@ -480,7 +472,7 @@ setBuilderSubmitting(true)
             <p className="eyebrow light"><span /> About Parcelith</p>
             <h2>Built around the<br /><em>land itself.</em></h2>
             <p>Parcelith Capital Group is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and capital partners to create a more disciplined path from off-market parcel to development opportunity.</p>
-            <a href="mailto:info@parcelithcapitalgroup.com">Start a conversation <Arrow /></a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
           </div>
          <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
             
