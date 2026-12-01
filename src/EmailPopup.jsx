@@ -50,6 +50,7 @@ export default function EmailPopup({ isOpen, onClose }) {
         </div>
 
         <form onSubmit={handleSubmit} style={styles.form}>
+          <input type="checkbox" name="botcheck" style={{ display: "none" }} />
           <div style={styles.fieldRow}>
             <span style={styles.label}>To:</span>
             <span style={styles.recipientChip}>Parcelith Capital Group</span>
