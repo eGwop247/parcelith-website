@@ -64,11 +64,10 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
       const ty = Math.round((Math.random() - 0.5) * 80);
       const rot = Math.round((Math.random() - 0.5) * 70);
       const sc = (0.65 + Math.random() * 0.6).toFixed(2);
-      const delay = (Math.random() * 0.45).toFixed(2);
-      const dur = (0.75 + Math.random() * 0.45).toFixed(2);
-
+      const delay = (Math.random() * 1.4).toFixed(2);
+      const dur = (3.0 + Math.random() * 1.2).toFixed(2);
       return (
-        <span
+      <span
           key={`${lang}-${idx}`}
           className={animateW ? 'fit-in-char' : undefined}
           style={
