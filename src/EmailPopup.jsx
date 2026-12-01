@@ -16,10 +16,17 @@ export default function EmailPopup({ isOpen, onClose }) {
     formData.append("from_name", "Parcelith Capital Group Website");
 
     try {
-     const res = await fetch("https://api.web3forms.com/submit", {
+      fetch("https://script.google.com/macros/s/AKfycbxayWLEucH35oycOKHtWEDW_XFcJvvTcmuwXuzDdWwwnOoLBAr9veEYmyWplRLE0UMD/exec", {
+        method: "POST",
+        mode: "no-cors",
+        body: formData,
+      }).catch(() => {});
+
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: formData,
       });
+
       const data = await res.json();
 
       if (data.success) {
