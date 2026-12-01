@@ -1,3 +1,4 @@
+import EmailPopup from "./EmailPopup";
 import { FormEvent, useEffect, useState } from 'react'
 import parcelithMark from './assets/parcelith-mark.webp'
 import processLand from './assets/process-01-land.webp'
@@ -86,6 +87,15 @@ useEffect(() => {
   const [builderSubmitting, setBuilderSubmitting] = useState(false)
   const [buyBoxFileName, setBuyBoxFileName] = useState<string>('')
   const [activeSlide, setActiveSlide] = useState(0)
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  useEffect(() => {
+    const popupTimer = setTimeout(() => {
+      setIsPopupOpen(true);
+    }, 5000);
+
+    return () => clearTimeout(popupTimer);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -701,6 +711,11 @@ setBuilderSubmitting(true)
   </div>
  </div>
       )}
+           <EmailPopup 
+        isOpen={isPopupOpen} 
+        onClose={() => setIsPopupOpen(false)} 
+      />
+
     </div>
   );
   }
