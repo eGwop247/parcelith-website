@@ -188,6 +188,13 @@ setBuilderSubmitting(true)
         body: JSON.stringify(payload),
       })
       setBuilderSubmitted(true)
+           if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'generate_lead', {
+          event_category: 'form',
+          event_label: 'builder_inquiry'
+        })
+      }
+ 
     } catch (error) {
       console.error('Builder form submission error:', error)
       setBuilderSubmitting(false)
