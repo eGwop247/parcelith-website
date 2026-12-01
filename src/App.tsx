@@ -57,18 +57,51 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
     }
   }, []);
 
+  const renderAnimatedText = (text: string) =>
+    Array.from(text).map((char, idx) => {
+      if (char === ' ') return ' ';
+      const tx = Math.round((Math.random() - 0.5) * 90);
+      const ty = Math.round((Math.random() - 0.5) * 80);
+      const rot = Math.round((Math.random() - 0.5) * 70);
+      const sc = (0.65 + Math.random() * 0.6).toFixed(2);
+      const delay = (Math.random() * 0.45).toFixed(2);
+      const dur = (0.75 + Math.random() * 0.45).toFixed(2);
+
+      return (
+        <span
+          key={`${lang}-${idx}`}
+          className={animateW ? 'fit-in-char' : undefined}
+          style={
+            animateW
+              ? ({
+                  '--tx': `${tx}px`,
+                  '--ty': `${ty}px`,
+                  '--rot': `${rot}deg`,
+                  '--sc': sc,
+                  '--delay': `${delay}s`,
+                  '--dur': `${dur}s`,
+                } as React.CSSProperties)
+              : { opacity: 0 }
+          }
+        >
+          {char}
+        </span>
+      );
+    });
+
   return lang === 'es' ? (
     <h2 data-wg-notranslate="">
-      ¿<span className={`fit-in-w${animateW ? ' is-active' : ''}`}>D</span>ónde{' '}
-      <em>encajas?</em>
+      {renderAnimatedText('¿Dónde ')}
+      <em>{renderAnimatedText('encajas?')}</em>
     </h2>
   ) : (
     <h2 data-wg-notranslate="">
-      <span className={`fit-in-w${animateW ? ' is-active' : ''}`}>W</span>here do you{' '}
-      <em>fit in?</em>
+      {renderAnimatedText('Where do you ')}
+      <em>{renderAnimatedText('fit in?')}</em>
     </h2>
   );
 }
+
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
