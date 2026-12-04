@@ -249,9 +249,30 @@ setBuilderSubmitting(true)
     }
   }
 
-
-  return (
+        return (
     <div id="top">
+      <style>{`
+        .form-footer-stacked {
+          display: grid !important;
+          grid-template-columns: minmax(0, 1fr) !important;
+          grid-column: 1 / -1 !important;
+          width: 100% !important;
+          gap: 0.75rem !important;
+        }
+        .form-footer-stacked > label {
+          display: flex !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-bottom: 0.5rem !important;
+        }
+        .form-footer-stacked > button {
+          display: inline-flex !important;
+          width: auto !important;
+          justify-self: start !important;
+          margin-top: 0.25rem !important;
+        }
+      `}</style>
+
       <header className="site-header">
         <div data-wg-notranslate=""><Logo /></div>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
@@ -483,10 +504,13 @@ setBuilderSubmitting(true)
                   )}
                 </div>
 
-<div className="form-footer">
+              
+
+<div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
   <label
     style={{
+      gridColumn: '1 / -1', width: '100%'
       display: 'flex',
       alignItems: 'flex-start',
       gap: '10px',
@@ -514,6 +538,7 @@ setBuilderSubmitting(true)
   {/* Checkbox 2: Separate Terms & Privacy Agreement */}
   <label
     style={{
+      gridColumn: '1 / -1', width: '100%',
       display: 'flex',
       alignItems: 'flex-start',
       gap: '10px',
@@ -626,10 +651,11 @@ setBuilderSubmitting(true)
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
-              <div className="form-footer">
+              <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
               {/* Checkbox 1: Standalone, Optional SMS Consent */}
-<label
+  <label
   style={{
+    gridColumn: '1 / -1', width: '100%',
     display: 'flex',
     alignItems: 'flex-start',
     gap: '10px',
@@ -657,6 +683,7 @@ setBuilderSubmitting(true)
 {/* Checkbox 2: Separate Terms & Privacy Agreement */}
 <label
   style={{
+    gridColumn: '1 / -1', width: '100%',
     display: 'flex',
     alignItems: 'flex-start',
     gap: '10px',
@@ -867,4 +894,3 @@ setBuilderSubmitting(true)
     </div>
   );
   }
-
