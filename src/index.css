@@ -445,3 +445,52 @@ aside.weglot-container,
   animation: randomLetterSettle var(--dur, 0.9s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
   will-change: transform, opacity;
 }
+
+.construction-title {
+  position: relative;
+  display: inline-block;
+  padding: 12px 0;
+  overflow: hidden;
+}
+
+.construction-title .scaffold-line {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: currentColor;
+  opacity: 0.25;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.construction-title .top-beam {
+  top: 0;
+}
+
+.construction-title .bottom-beam {
+  bottom: 0;
+  transition-delay: 0.15s;
+}
+
+.construction-title.is-built .scaffold-line {
+  width: 100%;
+}
+
+.construction-title .word-block {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.construction-title .char-brick {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-28px) scaleY(1.12);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s ease-out;
+}
+
+.construction-title.is-built .char-brick {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+}
