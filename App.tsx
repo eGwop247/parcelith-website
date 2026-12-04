@@ -483,7 +483,7 @@ setBuilderSubmitting(true)
                   )}
                 </div>
 
-<div className="form-footer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem' }}>
+<div className="form-footer-stacked" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
   <label
     style={{
@@ -626,9 +626,9 @@ setBuilderSubmitting(true)
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
-              <div className="form-footer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem' }}>
+              <div className="form-footer-stacked" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
               {/* Checkbox 1: Standalone, Optional SMS Consent */}
-<label
+  <label
   style={{
     display: 'flex',
     alignItems: 'flex-start',
