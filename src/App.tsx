@@ -101,6 +101,172 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
   );
 }
 
+function AnimatedTitle({
+  enMain,
+  enEm,
+  esMain,
+  esEm,
+}: {
+  enMain: string;
+  enEm: string;
+  esMain: string;
+  esEm: string;
+}) {
+  const [animate, setAnimate] = useState(false);
+  const [lang, setLang] = useState<'en' | 'es'>('en');
+  const ref = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const w = (window as any).Weglot;
+    const syncLang = () => {
+      const current = w?.getCurrentLang?.();
+      setLang(current === 'es' ? 'es' : 'en');
+    };
+    syncLang();
+    if (typeof w?.on === 'function') {
+      w.on('languageChanged', syncLang);
+    }
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setAnimate(true);
+      },
+      { threshold: 0.25 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const renderAnimatedText = (text: string) =>
+    Array.from(text).map((char, idx) => {
+      if (char === ' ') return ' ';
+      const tx = Math.round((Math.random() - 0.5) * 90);
+      const ty = Math.round((Math.random() - 0.5) * 80);
+      const rot = Math.round((Math.random() - 0.5) * 70);
+      const sc = (0.65 + Math.random() * 0.6).toFixed(2);
+      const delay = (Math.random() * 1.4).toFixed(2);
+      const dur = (3.0 + Math.random() * 1.2).toFixed(2);
+      return (
+        <span
+          key={`${lang}-${idx}`}
+          className={animate ? 'fit-in-char' : undefined}
+          style={
+            animate
+              ? ({
+                  '--tx': `${tx}px`,
+                  '--ty': `${ty}px`,
+                  '--rot': `${rot}deg`,
+                  '--sc': sc,
+                  '--delay': `${delay}s`,
+                  '--dur': `${dur}s`,
+                } as React.CSSProperties)
+              : { opacity: 0 }
+          }
+        >
+          {char}
+        </span>
+      );
+    });
+
+  return lang === 'es' ? (
+    <h2 ref={ref} data-wg-notranslate="">
+      {renderAnimatedText(esMain)}
+      <br />
+      <em>{renderAnimatedText(esEm)}</em>
+    </h2>
+  ) : (
+    <h2 ref={ref} data-wg-notranslate="">
+      {renderAnimatedText(enMain)}
+      <br />
+      <em>{renderAnimatedText(enEm)}</em>
+    </h2>
+  );
+}
+
+function ConstructionTitle() {
+  const [built, setBuilt] = useState(false);
+  const [lang, setLang] = useState<'en' | 'es'>('en');
+  const ref = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const w = (window as any).Weglot;
+    const syncLang = () => {
+      const current = w?.getCurrentLang?.();
+      setLang(current === 'es' ? 'es' : 'en');
+    };
+    syncLang();
+    if (typeof w?.on === 'function') {
+      w.on('languageChanged', syncLang);
+    }
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setBuilt(true);
+      },
+      { threshold: 0.3 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    setBuilt(false);
+    const t = setTimeout(() => setBuilt(true), 50);
+    return () => clearTimeout(t);
+  }, [lang]);
+
+  const renderBricks = (text: string, offset = 0) =>
+    text.split(' ').map((word, wIdx, arr) => (
+      <span key={wIdx} className="word-block">
+        {word.split('').map((char, cIdx) => (
+          <span
+            key={cIdx}
+            className="char-brick"
+            style={{ transitionDelay: `${(offset + wIdx * 4 + cIdx) * 35}ms` }}
+          >
+            {char}
+          </span>
+        ))}
+        {wIdx < arr.length - 1 ? '\u00A0' : ''}
+      </span>
+    ));
+
+  return (
+    <h2
+      ref={ref}
+      data-wg-notranslate=""
+      className={`construction-title ${built ? 'is-built' : ''}`}
+      aria-label={
+        lang === 'es'
+          ? 'Cuéntanos qué estás buscando.'
+          : "Tell us what you're looking for."
+      }
+    >
+      <span className="scaffold-line top-beam" aria-hidden="true" />
+      {lang === 'es' ? (
+        <>
+          {renderBricks('Cuéntanos qué', 0)}
+          <br />
+          {renderBricks('estás ', 10)}
+          <em>{renderBricks('buscando.', 15)}</em>
+        </>
+      ) : (
+        <>
+          {renderBricks('Tell us what', 0)}
+          <br />
+          {renderBricks("you're ", 10)}
+          <em>{renderBricks('looking for.', 15)}</em>
+        </>
+      )}
+      <span className="scaffold-line bottom-beam" aria-hidden="true" />
+    </h2>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
   const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(() => {
@@ -410,7 +576,14 @@ setBuilderSubmitting(true)
           </div>
           <div className="focus-copy">
             <p className="eyebrow"><span /> National reach, site-specific review</p>
-            <h2>Opportunity exists<br /><em>across the map.</em></h2>
+
+<AnimatedTitle
+  enMain="Opportunity exists"
+  enEm="across the map."
+  esMain="La oportunidad existe"
+  esEm="en todo el mapa."
+/>
+
             <p>Parcelith evaluates land opportunities throughout the United States, applying a disciplined review to each property’s market, municipality, access, and development context.</p>
             <div className="focus-list">
               <div><span>01</span><p><strong>Infill residential lots</strong>Single-family and small-scale residential sites.</p></div>
@@ -445,7 +618,7 @@ setBuilderSubmitting(true)
         <section className="builder-form-section section-pad" id="builder-form">
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
-            <h2>Tell us what<br />you’re <em>looking for.</em></h2>
+        <ConstructionTitle />
             <p>Share your acquisition criteria or upload an existing buy box. We’ll use it to identify relevant off-market opportunities before they are broadly marketed.</p>
             <div className="builder-points">
               <span>Buy-box matched opportunities</span>
@@ -636,7 +809,13 @@ setBuilderSubmitting(true)
         <section className="offer section-pad" id="offer">
           <div className="offer-copy">
             <p className="eyebrow"><span /> Confidential parcel review</p>
-            <h2>Let’s take a look<br />at your <em>land.</em></h2>
+<AnimatedTitle
+  enMain="Let's take a look at your"
+  enEm="land."
+  esMain="Echemos un vistazo a tu"
+  esEm="terreno."
+/>
+
             <p>Start with the property address or folio number. Our acquisitions team will complete an initial desktop review and follow up directly.</p>
             <div className="contact-details">
               <a href="tel:+19545462467">(954) 546-2467</a>
