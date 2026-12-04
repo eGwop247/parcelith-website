@@ -1,3 +1,4 @@
+import EmailPopup from "./EmailPopup";
 import { FormEvent, useEffect, useState } from 'react'
 import parcelithMark from './assets/parcelith-mark.webp'
 import processLand from './assets/process-01-land.webp'
@@ -6,10 +7,10 @@ import processBuild from './assets/process-03-build.webp'
 import processFinish from './assets/process-04-finish.webp'
 
 const processSlides = [
-  { image: processLand, stage: '01', label: 'The opportunity', title: 'Infill land' },
-  { image: processReview, stage: '02', label: 'The review', title: 'Site diligence' },
-  { image: processBuild, stage: '03', label: 'The work', title: 'Construction' },
-  { image: processFinish, stage: '04', label: 'The outcome', title: 'A finished community' },
+  { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
+  { image: processReview, stage: '02', label: 'The review', title: 'Due diligence' },
+  { image: processBuild, stage: '03', label: 'The work', title: 'Modern builds' },
+  { image: processFinish, stage: '04', label: 'The outcome', title: 'In-demand homes' },
 ]
 
 const Arrow = ({ down = false }: { down?: boolean }) => (
@@ -38,43 +39,228 @@ const Logo = () => (
     </span>
   </a>
 )
+function FitInHeading({ animateW }: { animateW: boolean }) {
+  const [lang, setLang] = useState<'en' | 'es'>('en');
+
+  useEffect(() => {
+    const w = (window as any).Weglot;
+    if (!w) return;
+
+    const syncLang = (newLang?: string) => {
+      const current = newLang || (typeof w.getCurrentLang === 'function' ? w.getCurrentLang() : 'en');
+      setLang(current === 'es' ? 'es' : 'en');
+    };
+
+    syncLang();
+    if (typeof w.on === 'function') {
+      w.on('languageChanged', syncLang);
+    }
+  }, []);
+
+  const renderAnimatedText = (text: string) =>
+    Array.from(text).map((char, idx) => {
+      if (char === ' ') return ' ';
+      const tx = Math.round((Math.random() - 0.5) * 90);
+      const ty = Math.round((Math.random() - 0.5) * 80);
+      const rot = Math.round((Math.random() - 0.5) * 70);
+      const sc = (0.65 + Math.random() * 0.6).toFixed(2);
+      const delay = (Math.random() * 1.4).toFixed(2);
+      const dur = (3.0 + Math.random() * 1.2).toFixed(2);
+      return (
+      <span
+          key={`${lang}-${idx}`}
+          className={animateW ? 'fit-in-char' : undefined}
+          style={
+            animateW
+              ? ({
+                  '--tx': `${tx}px`,
+                  '--ty': `${ty}px`,
+                  '--rot': `${rot}deg`,
+                  '--sc': sc,
+                  '--delay': `${delay}s`,
+                  '--dur': `${dur}s`,
+                } as React.CSSProperties)
+              : { opacity: 0 }
+          }
+        >
+          {char}
+        </span>
+      );
+    });
+
+  return lang === 'es' ? (
+    <h2 data-wg-notranslate="">
+      {renderAnimatedText('¿Dónde ')}
+      <em>{renderAnimatedText('encajas?')}</em>
+    </h2>
+  ) : (
+    <h2 data-wg-notranslate="">
+      {renderAnimatedText('Where do you ')}
+      <em>{renderAnimatedText('fit in?')}</em>
+    </h2>
+  );
+}
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
+  const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(() => {
+    if (window.location.pathname === "/privacy-policy") return "privacy";
+    if (window.location.pathname === "/terms" || window.location.pathname === "/terms-of-service") return "terms";
+    return null;
+  });
+  const closeLegalModal = () => {
+    setLegalModal(null);
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+  };
+
+useEffect(() => {
+  const el = document.getElementById('landowners');
+  if (!el) return;
+  const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAnimateW(true); obs.disconnect(); } }, { threshold: 0.2 });
+  obs.observe(el);
+  return () => obs.disconnect();
+}, []);
+
   const [landownerSubmitted, setLandownerSubmitted] = useState(false)
+  const [landownerSubmitting, setLandownerSubmitting] = useState(false)
   const [builderSubmitted, setBuilderSubmitted] = useState(false)
+  const [builderSubmitting, setBuilderSubmitting] = useState(false)
+  const [buyBoxFileName, setBuyBoxFileName] = useState<string>('')
   const [activeSlide, setActiveSlide] = useState(0)
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [landownerSmsConsent, setLandownerSmsConsent] = useState(false);
+  const [landownerTermsAccepted, setLandownerTermsAccepted] = useState(false);
+  const [builderSmsConsent, setBuilderSmsConsent] = useState(false);
+  const [builderTermsAccepted, setBuilderTermsAccepted] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = window.setInterval(
       () => setActiveSlide((current) => (current + 1) % processSlides.length),
-      4800,
+      4200,
     )
     return () => window.clearInterval(timer)
   }, [])
 
-  const submitLandowner = (event: FormEvent) => {
+    const submitLandowner = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setLandownerSubmitted(true)
+    if (landownerSubmitting) return
+    setLandownerSubmitting(true)
+
+    const form = event.currentTarget
+    const getVal = (id: string) =>
+      (form.querySelector(`#${id}`) as HTMLInputElement | HTMLTextAreaElement | null)?.value || ''
+
+    const payload = {
+      formType: 'landowner',
+      firstName: getVal('first-name'),
+      lastName: getVal('last-name'),
+      email: getVal('email'),
+      phone: getVal('phone'),
+      property: getVal('property'),
+      market: getVal('market'),
+      details: getVal('details'),
+    }
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      setLandownerSubmitted(true)
+            if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'generate_lead', {
+          event_category: 'form',
+          event_label: 'landowner_inquiry'
+        })
+      }
+
+    } catch (error) {
+      console.error('Landowner form submission error:', error)
+      setLandownerSubmitting(false)
+    }
   }
 
-  const submitBuilder = (event: FormEvent) => {
+
+   const submitBuilder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setBuilderSubmitted(true)
+    if (builderSubmitting) return
+setBuilderSubmitting(true)
+ 
+    const form = event.currentTarget
+
+    const getVal = (id: string) =>
+      (form.querySelector(`#${id}`) as HTMLInputElement | HTMLSelectElement | null)?.value || ''
+
+    const fileInput = form.querySelector('#buy-box') as HTMLInputElement | null
+    const file = fileInput?.files ? fileInput.files[0] : undefined
+
+    let fileBase64 = ''
+    let fileName = ''
+    let fileMimeType = ''
+
+
+    if (file) {
+      fileBase64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader()
+        reader.readAsDataURL(file)
+        reader.onload = () => resolve((reader.result as string).split(',')[1])
+        reader.onerror = (err) => reject(err)
+      })
+      fileName = `${getVal('firm') || 'Builder'}_${file.name}`
+      fileMimeType = file.type
+    }
+
+    const payload = {
+      companyName: getVal('firm'),
+      contactName: getVal('builder-name'),
+      workEmail: getVal('builder-email'),
+      directPhone: getVal('builder-phone'),
+      targetMarkets: getVal('markets'),
+      productType: getVal('product'),
+      priceAndVolume: getVal('volume'),
+      fileBase64,
+      fileName,
+      fileMimeType,
+    }
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      setBuilderSubmitted(true)
+           if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'generate_lead', {
+          event_category: 'form',
+          event_label: 'builder_inquiry'
+        })
+      }
+ 
+    } catch (error) {
+      console.error('Builder form submission error:', error)
+      setBuilderSubmitting(false)
+    }
   }
+
 
   return (
     <div id="top">
       <header className="site-header">
-        <Logo />
+        <div data-wg-notranslate=""><Logo /></div>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
           <a href="#process" onClick={() => setMenuOpen(false)}>How it works</a>
-          <a href="#landowners" onClick={() => setMenuOpen(false)}>For landowners</a>
-          <a href="#builders" onClick={() => setMenuOpen(false)}>For builders</a>
+          <a href="#landowners" onClick={() => setMenuOpen(false)}>For Landowners</a>
+          <a href="#landowners" onClick={() => setMenuOpen(false)}>For Builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Request an offer <Arrow /></a>
-          <a className="language-switch" href="https://es.parcelithcapitalgroup.com" aria-label="Ver el sitio en español">ES</a>
+          <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Get A Cash Offer <Arrow /></a>
+          
         </nav>
         <button
           className={menuOpen ? 'menu-button active' : 'menu-button'}
@@ -97,25 +283,26 @@ export default function App() {
             <p className="hero-copy">We purchase land directly from owners and connect initially vetted development sites with qualified residential builders.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#offer">Get a cash offer <Arrow /></a>
-              <a className="button button-ghost" href="#builders">I acquire land <Arrow /></a>
+              <a className="button button-ghost" href="#builder-form">Join the Buyers List <Arrow /></a>
             </div>
             <p className="hero-note">No seller commissions · No obligation · Direct communication</p>
           </div>
-          <div className="hero-index" aria-hidden="true">UNITED STATES<br />ACQUISITION DESK</div>
+          
         </section>
 
         <section className="trust-bar" aria-label="Service highlights">
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions</span></div>
-          <div><strong>Direct</strong><span>Principal acquisition</span></div>
-          <div><strong>National</strong><span>United States coverage</span></div>
+          <div><strong>Direct</strong><span>No brokerage fees</span></div>
+          <div><strong>Off-Market</strong><span>Pre-vetted deal flow</span></div>
         </section>
 
         <section className="pathways section-pad" id="landowners">
           <div className="section-heading">
             <div>
               <p className="eyebrow"><span /> One firm, two clear paths</p>
-              <h2>Where do you<br /><em>fit in?</em></h2>
+ <FitInHeading animateW={animateW} />
+
             </div>
             <p>Whether you own an underused parcel or need your next build site, our team helps move land from possibility to a clear next step.</p>
           </div>
@@ -131,7 +318,7 @@ export default function App() {
                 <li>Standard closing costs covered</li>
                 <li>One point of contact</li>
               </ul>
-              <a href="#offer">Request an evaluation <Arrow /></a>
+              <a href="#offer">Get A Cash Offer <Arrow /></a>
             </article>
             <article className="path-card builder-card" id="builders">
               <div className="card-number">02</div>
@@ -141,7 +328,7 @@ export default function App() {
               <p>Share your buy box and receive relevant off-market opportunities screened against practical development criteria.</p>
               <ul>
                 <li>Buy-box matched deal flow</li>
-                <li>Initial zoning and utility screen</li>
+                <li>Pre-screened for buildability and utility access</li>
                 <li>Clear disposition terms</li>
               </ul>
               <a href="#builder-form">Submit your buy box <Arrow /></a>
@@ -206,7 +393,7 @@ export default function App() {
             <p>Parcelith evaluates land opportunities throughout the United States, applying a disciplined review to each property’s market, municipality, access, and development context.</p>
             <div className="focus-list">
               <div><span>01</span><p><strong>Infill residential lots</strong>Single-family and small-scale residential sites.</p></div>
-              <div><span>02</span><p><strong>Teardown opportunities</strong>Properties where the land may hold the greater value.</p></div>
+              <div><span>02</span><p><strong>Redevelopment parcels</strong>Properties where the land may hold the greater value.</p></div>
               <div><span>03</span><p><strong>Acreage & assemblages</strong>Larger tracts and adjacent parcels with development potential.</p></div>
             </div>
           </div>
@@ -248,8 +435,9 @@ export default function App() {
           {builderSubmitted ? (
             <div className="success-card builder-success">
               <span>Buy box prepared</span>
-              <h3>Your acquisition criteria are ready.</h3>
-              <p>This prototype does not transmit files yet. Email your buy box to our disposition desk for immediate onboarding.</p>
+              <h3>Your acquisition criteria have been received.</h3>
+<p>Thank you. Your buy box details and document have been logged with our acquisitions team for review.</p>
+
               <a className="button button-dark" href="mailto:dispo@parcelithcapitalgroup.com?subject=Builder%20Buy%20Box">Email disposition desk <Arrow /></a>
             </div>
           ) : (
@@ -257,18 +445,119 @@ export default function App() {
               <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
               <div className="field"><label htmlFor="firm">Builder / investment firm *</label><input id="firm" required placeholder="Company name" /></div>
               <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
-              <div className="field"><label htmlFor="builder-phone">Direct phone</label><input id="builder-phone" type="tel" placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="builder-phone">Direct phone (OPTIONAL)</label><input id="builder-phone" type="tel" placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
               <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
               <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
-              <div className="field full upload-field">
-                <label htmlFor="buy-box">Upload your buy box</label>
-                <div className="upload-control"><strong>Choose your buy box document</strong><span>or drag a file here</span><input id="buy-box" type="file" accept=".pdf,.doc,.docx" /></div>
-                <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
-              </div>
-              <div className="form-footer">
-                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group regarding matching land opportunities and disposition updates. Message and data rates may apply. Consent is not a condition of purchase.</p>
-                <button className="button button-dark" type="submit">Submit buy box <Arrow /></button>
+                              <div className="field full upload-field">
+                  <label htmlFor="buy-box">Upload your buy box</label>
+                  <div className="upload-control">
+                    <strong>{buyBoxFileName ? `Selected: ${buyBoxFileName}` : 'Choose your buy box document'}</strong>
+                    <span>{buyBoxFileName ? 'Click to replace file or drag a new file here' : 'or drag a file here'}</span>
+                    <input
+                      id="buy-box"
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      onChange={(e) => {
+                        const f = e.target.files?.item(0)
+                        setBuyBoxFileName(f ? f.name : '')
+                      }}
+                    />
+                    <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
+                  </div>
+                  {buyBoxFileName && (
+                    <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.875rem' }}>
+                      <span>Attached: <strong>{buyBoxFileName}</strong></span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBuyBoxFileName('')
+                          const input = document.getElementById('buy-box') as HTMLInputElement | null
+                          if (input) input.value = ''
+                        }}
+                        style={{ background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', color: 'inherit' }}
+                      >
+                        Remove file
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+<div className="form-footer">
+  {/* Checkbox 1: Standalone, Optional SMS Consent */}
+  <label
+    style={{
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: '10px',
+      fontSize: '0.82rem',
+      lineHeight: '1.45',
+      cursor: 'pointer',
+      marginBottom: '10px',
+    }}
+  >
+    <input
+      type="checkbox"
+      name="sms_consent"
+      checked={builderSmsConsent}
+      onChange={(e) => setBuilderSmsConsent(e.target.checked)}
+      style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+    />
+    <span>
+      I agree to receive SMS/text alerts from Parcelith Capital Group LLC
+      regarding matching land deals and acquisition opportunities. Message
+      frequency varies. Message &amp; data rates may apply. Reply STOP to opt
+      out or HELP for help.
+    </span>
+  </label>
+
+  {/* Checkbox 2: Separate Terms & Privacy Agreement */}
+  <label
+    style={{
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: '10px',
+      fontSize: '0.82rem',
+      lineHeight: '1.45',
+      cursor: 'pointer',
+      marginBottom: '14px',
+    }}
+  >
+    <input
+      type="checkbox"
+      name="terms_accepted"
+      checked={builderTermsAccepted}
+      onChange={(e) => setBuilderTermsAccepted(e.target.checked)}
+      required
+      style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+    />
+    <span>
+      I agree to the{' '}
+      <a
+        href="/privacy-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ textDecoration: 'underline', color: 'inherit' }}
+      >
+        Privacy Policy
+      </a>{' '}
+      and{' '}
+      <a
+        href="/terms-of-service"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ textDecoration: 'underline', color: 'inherit' }}
+      >
+        Terms of Service
+      </a>
+      .
+    </span>
+  </label>
+
+                <button className="button button-dark" type="submit" disabled={builderSubmitting}>
+  {builderSubmitting ? 'Submitting...' : <>Submit buy box <Arrow /></>}
+</button>
+
               </div>
             </form>
           )}
@@ -279,10 +568,10 @@ export default function App() {
             <p className="eyebrow light"><span /> About Parcelith</p>
             <h2>Built around the<br /><em>land itself.</em></h2>
             <p>Parcelith Capital Group is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and capital partners to create a more disciplined path from off-market parcel to development opportunity.</p>
-            <a href="mailto:info@parcelithcapitalgroup.com">Start a conversation <Arrow /></a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
           </div>
-          <blockquote>
-            <img className="quote-logo" src={parcelithMark} alt="Parcelith Capital Group brand mark" />
+         <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
+            
             <p>“Clear terms. Careful review. Direct communication.”</p>
             <span>Our operating standard</span>
           </blockquote>
@@ -325,7 +614,7 @@ export default function App() {
             <div className="success-card">
               <span>Submission prepared</span>
               <h3>Thank you for sharing your parcel.</h3>
-              <p>This prototype does not send form data yet. For an immediate review, email the acquisitions team directly.</p>
+              <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
               <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
             </div>
           ) : (
@@ -333,13 +622,86 @@ export default function App() {
               <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
               <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
               <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number *</label><input id="phone" type="tel" required placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="phone">Phone number (OPTIONAL)</label><input id="phone" type="tel" placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer">
-                <p>By submitting, you consent to receive emails, SMS/text messages, and phone calls from Parcelith Capital Group LLC regarding your property. Message and data rates may apply. Consent is not a condition of any transaction.</p>
-                <button className="button button-dark" type="submit">Request review <Arrow /></button>
+              {/* Checkbox 1: Standalone, Optional SMS Consent */}
+<label
+  style={{
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '10px',
+    fontSize: '0.82rem',
+    lineHeight: '1.45',
+    cursor: 'pointer',
+    marginBottom: '10px',
+  }}
+>
+  <input
+    type="checkbox"
+    name="sms_consent"
+    checked={landownerSmsConsent}
+    onChange={(e) => setLandownerSmsConsent(e.target.checked)}
+    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+  />
+  <span>
+    I agree to receive transactional and opportunity-related SMS/text messages
+    from Parcelith Capital Group LLC regarding my parcel inquiry. Message
+    frequency varies. Message &amp; data rates may apply. Reply STOP to opt
+    out, HELP for help. Consent is not a condition of purchase.
+  </span>
+</label>
+
+{/* Checkbox 2: Separate Terms & Privacy Agreement */}
+<label
+  style={{
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '10px',
+    fontSize: '0.82rem',
+    lineHeight: '1.45',
+    cursor: 'pointer',
+    marginBottom: '14px',
+  }}
+>
+  <input
+    type="checkbox"
+    name="terms_accepted"
+    checked={landownerTermsAccepted}
+    onChange={(e) => setLandownerTermsAccepted(e.target.checked)}
+    required
+    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+  />
+  <span>
+    I agree to the{' '}
+    <a
+      href="/privacy-policy"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ textDecoration: 'underline', color: 'inherit' }}
+    >
+      Privacy Policy
+    </a>{' '}
+    and{' '}
+    <a
+      href="/terms-of-service"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ textDecoration: 'underline', color: 'inherit' }}
+    >
+      Terms of Service
+    </a>
+    .
+  </span>
+</label>
+
+
+                <button className="button button-dark" type="submit" disabled={landownerSubmitting}>
+  {landownerSubmitting ? 'Submitting...' : <>Request review <Arrow /></>}
+</button>
+
               </div>
             </form>
           )}
@@ -349,25 +711,159 @@ export default function App() {
 
       <footer>
         <div className="footer-top">
-          <Logo />
+          <div data-wg-notranslate=""><Logo /></div>
           <p>We find the land.<br />Builders create the future.</p>
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
         <div className="footer-grid">
           <div><span>Office</span><p>300 SE 2nd Street, Suite 600<br />Fort Lauderdale, FL 33301</p></div>
           <div><span>Contact</span><a href="tel:+19545462467">(954) 546-2467</a><a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a></div>
-          <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#builders">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
+          <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#landowners">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
         </div>
         <div className="footer-disclosures" id="legal">
           <p><strong>Principal Buyer & Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
           <p><strong>Due Diligence Notice:</strong> Property information and initial site reviews are preliminary and do not guarantee zoning, utility availability, environmental condition, title status, development feasibility, or governmental approval. Each party should perform independent due diligence with qualified professionals.</p>
-          <p><strong>Communications Consent:</strong> Where consent is provided, Parcelith Capital Group LLC may contact you by email, SMS/text message, or phone call regarding your inquiry. Message and data rates may apply. Consent is not a condition of any purchase or transaction.</p>
-          <p><strong>Wire-Fraud Notice:</strong> Parcelith Capital Group LLC will not send or change wiring instructions through an unverified email. Independently confirm all instructions with the closing title company or escrow attorney using a known telephone number before sending funds.</p>
+          <p><strong>Communications Consent:</strong> Where consent is provided, Parcelith may contact you by email or phone call regarding your inquiry. SMS/text messages are only sent if you explicitly opt in via the SMS consent checkbox on our forms. Message and data rates may apply. Consent is not a condition of any purchase or transaction.</p>
         </div>
-        <div className="footer-bottom">
-          <span>Parcelith Capital Group LLC · All rights reserved.</span>
+        <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+  <span data-wg-notranslate="">Parcelith Capital Group LLC • All rights reserved.</span>
+  <div style={{ display: 'flex', gap: '1.5rem' }}>
+    <a
+      href="/privacy-policy"
+      onClick={(e) => {
+        e.preventDefault();
+        window.history.pushState({}, '', '/privacy-policy');
+        setLegalModal('privacy');
+      }}
+      style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
+    >
+      Privacy Policy
+    </a>
+    <a
+      href="/terms-of-service"
+      onClick={(e) => {
+        e.preventDefault();
+        window.history.pushState({}, '', '/terms-of-service');
+        setLegalModal('terms');
+      }}
+      style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
+    >
+      Terms of Service
+    </a>
+
+  </div>
+</div>
+
+    </footer>
+
+    {legalModal && (
+  <div
+    style={{
+      position: "fixed",
+      inset: 0,
+      backgroundColor: "rgba(0, 0, 0, 0.75)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "1.5rem",
+      zIndex: 9999,
+    }}
+      onClick={closeLegalModal}
+  >
+    <div
+      style={{
+        backgroundColor: "#ffffff",
+        color: "#111827",
+        maxWidth: "680px",
+        width: "100%",
+        maxHeight: "80vh",
+        overflowY: "auto",
+        borderRadius: "12px",
+        padding: "2rem",
+        position: "relative",
+      }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        type="button"
+        onClick={closeLegalModal}
+        style={{
+          position: "absolute",
+          top: "1rem",
+          right: "1rem",
+          background: "none",
+          border: "none",
+          fontSize: "1.5rem",
+          cursor: "pointer",
+        }}
+        aria-label="Close legal modal"
+      >
+        &times;
+      </button>
+
+      {legalModal === "privacy" ? (
+        <div>
+          <h2>Privacy Policy — Parcelith Capital Group LLC</h2>
+          <p><strong>Effective Date:</strong> November 2026</p>
+          <p>
+            Parcelith Capital Group LLC (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information submitted through our website.
+          </p>
+          <h4>1. Information We Collect</h4>
+          <p>
+            We collect contact and property information you voluntarily provide through our forms, including your name, company name, email address, phone number, property address or parcel folio ID, and acquisition criteria (&ldquo;buy box&rdquo;).
+          </p>
+          <h4>2. How We Use Your Information</h4>
+          <p>
+            We use your information to evaluate land and real estate opportunities, match acquisition criteria with available properties, and communicate with you via email, phone, or SMS/text messages.
+          </p>
+          <h4>3. Mobile Information &amp; SMS Non-Sharing Policy</h4>
+          <p>
+            <strong>
+              No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+            </strong>
+          </p>
+          <h4>4. Opt-Out &amp; Your Choices</h4>
+          <p>
+            You may opt out of SMS messages at any time by replying <strong>STOP</strong> to any message, or reply <strong>HELP</strong> for assistance. To unsubscribe from emails, use the unsubscribe link or contact us directly.
+          </p>
+          <h4>5. Contact Us</h4>
+          <p>
+            Parcelith Capital Group LLC · 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301 · <strong>acquisitions@parcelithcapitalgroup.com</strong>
+          </p>
         </div>
-      </footer>
+      ) : (
+        <div>
+          <h2>Terms of Service — Parcelith Capital Group LLC</h2>
+          <p><strong>Effective Date:</strong> November 2026</p>
+          <p>
+            By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service.
+          </p>
+          <h4>1. Principal Buyer &amp; Informational Purpose</h4>
+          <p>
+            Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
+          </p>
+          <h4>2. SMS &amp; Electronic Communications</h4>
+          <p>
+          By checking the SMS consent box on our forms, you consent to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for support at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages.
+        </p>
+          <h4>3. Intellectual Property &amp; Governing Law</h4>
+          <p>
+            All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and may not be reproduced without written permission. These Terms are governed by the laws of the State of Florida.
+          </p>
+          <h4>4. Limitation of Liability</h4>
+          <p>
+            Parcelith Capital Group LLC provides this website on an &ldquo;as-is&rdquo; basis and is not liable for any indirect or consequential damages arising from site use.
+          </p>
+        </div>
+      )}
+  </div>
+ </div>
+      )}
+           <EmailPopup 
+        isOpen={isPopupOpen} 
+        onClose={() => setIsPopupOpen(false)} 
+      />
+
     </div>
-  )
-}
+  );
+  }
