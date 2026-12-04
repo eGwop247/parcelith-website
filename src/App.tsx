@@ -140,35 +140,42 @@ function AnimatedTitle({
   }, []);
 
   const renderAnimatedText = (text: string) =>
-    Array.from(text).map((char, idx) => {
-      if (char === ' ') return ' ';
-      const tx = Math.round((Math.random() - 0.5) * 90);
-      const ty = Math.round((Math.random() - 0.5) * 80);
-      const rot = Math.round((Math.random() - 0.5) * 70);
-      const sc = (0.65 + Math.random() * 0.6).toFixed(2);
-      const delay = (Math.random() * 1.4).toFixed(2);
-      const dur = (3.0 + Math.random() * 1.2).toFixed(2);
-      return (
-        <span
-          key={`${lang}-${idx}`}
-          className={animate ? 'fit-in-char' : undefined}
-          style={
-            animate
-              ? ({
-                  '--tx': `${tx}px`,
-                  '--ty': `${ty}px`,
-                  '--rot': `${rot}deg`,
-                  '--sc': sc,
-                  '--delay': `${delay}s`,
-                  '--dur': `${dur}s`,
-                } as React.CSSProperties)
-              : { opacity: 0 }
-          }
-        >
-          {char}
-        </span>
-      );
-    });
+    text.split(' ').map((word, wIdx, arr) => (
+      <span
+        key={`${lang}-w-${wIdx}`}
+        style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
+      >
+        {Array.from(word).map((char, cIdx) => {
+          const tx = Math.round((Math.random() - 0.5) * 90);
+          const ty = Math.round((Math.random() - 0.5) * 80);
+          const rot = Math.round((Math.random() - 0.5) * 70);
+          const sc = (0.65 + Math.random() * 0.6).toFixed(2);
+          const delay = (Math.random() * 1.4).toFixed(2);
+          const dur = (3.0 + Math.random() * 1.2).toFixed(2);
+          return (
+            <span
+              key={`${lang}-${wIdx}-${cIdx}`}
+              className={animate ? 'fit-in-char' : undefined}
+              style={
+                animate
+                  ? ({
+                      '--tx': `${tx}px`,
+                      '--ty': `${ty}px`,
+                      '--rot': `${rot}deg`,
+                      '--sc': sc,
+                      '--delay': `${delay}s`,
+                      '--dur': `${dur}s`,
+                    } as React.CSSProperties)
+                  : { opacity: 0 }
+              }
+            >
+              {char}
+            </span>
+          );
+        })}
+        {wIdx < arr.length - 1 ? '\u00A0' : ''}
+      </span>
+    ));
 
   return lang === 'es' ? (
     <h2 ref={ref} data-wg-notranslate="">
