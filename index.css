@@ -341,23 +341,7 @@ aside.weglot-container,
 }
 
 /* Stack form checkboxes and submit button vertically */
-form label:has(input[type="checkbox"]),
-form button[type="submit"] {
-  grid-column: 1 / -1 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-self: stretch !important;
-}
-
-form button[type="submit"] {
-  width: auto !important;
-  justify-self: start !important;
-  margin-top: 0.5rem !important;
-}
-
-form div:has(> label input[type="checkbox"]) {
+form *:has(input[type="checkbox"]):not(form) {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
@@ -365,3 +349,21 @@ form div:has(> label input[type="checkbox"]) {
   grid-column: 1 / -1 !important;
   width: 100% !important;
 }
+
+form *:has(input[type="checkbox"]):not(form) > div,
+form *:has(input[type="checkbox"]):not(form) > label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 0.6rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+form button[type="submit"] {
+  grid-column: 1 / -1 !important;
+  width: auto !important;
+  justify-self: start !important;
+  margin-top: 0.5rem !important;
+}
+
