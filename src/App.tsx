@@ -101,10 +101,14 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
   );
 }
 
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
-const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(null);
+  const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(() => {
+    if (window.location.pathname === "/privacy-policy") return "privacy";
+    if (window.location.pathname === "/terms") return "terms";
+    return null;
+  });
+
 useEffect(() => {
   const el = document.getElementById('landowners');
   if (!el) return;
@@ -279,7 +283,7 @@ setBuilderSubmitting(true)
         <section className="trust-bar" aria-label="Service highlights">
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions</span></div>
-          <div><strong>Direct</strong><span>N0 brokerage fees</span></div>
+          <div><strong>Direct</strong><span>No brokerage fees</span></div>
           <div><strong>Off-Market</strong><span>Pre-vetted deal flow</span></div>
         </section>
 
@@ -379,7 +383,7 @@ setBuilderSubmitting(true)
             <p>Parcelith evaluates land opportunities throughout the United States, applying a disciplined review to each property’s market, municipality, access, and development context.</p>
             <div className="focus-list">
               <div><span>01</span><p><strong>Infill residential lots</strong>Single-family and small-scale residential sites.</p></div>
-              <div><span>02</span><p><strong>Redeveloopment parcels</strong>Properties where the land may hold the greater value.</p></div>
+              <div><span>02</span><p><strong>Redevelopment parcels</strong>Properties where the land may hold the greater value.</p></div>
               <div><span>03</span><p><strong>Acreage & assemblages</strong>Larger tracts and adjacent parcels with development potential.</p></div>
             </div>
           </div>
@@ -470,26 +474,48 @@ setBuilderSubmitting(true)
                 </div>
 
               <div className="form-footer">
-              <p>
-  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group LLC regarding matching land opportunities. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
-  <button
-    type="button"
-    onClick={() => setLegalModal("privacy")}
-    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
-  >
-    Privacy Policy
-  </button>{" "}
-  and{" "}
-  <button
-    type="button"
-    onClick={() => setLegalModal("terms")}
-    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
-  >
-    Terms of Service
-  </button>.
-</p>
-  
-
+<label
+  style={{
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '10px',
+    fontSize: '0.82rem',
+    lineHeight: '1.45',
+    cursor: 'pointer',
+    marginBottom: '14px',
+  }}
+>
+  <input
+    type="checkbox"
+    name="sms_consent"
+    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+  />
+  <span>
+    I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. View our{' '}
+    <a
+      href="/privacy-policy"
+      onClick={(e) => {
+        e.preventDefault();
+        setLegalModal('privacy');
+      }}
+      style={{ textDecoration: 'underline', color: 'inherit' }}
+    >
+      Privacy Policy
+    </a>{' '}
+    and{' '}
+    <a
+      href="/terms"
+      onClick={(e) => {
+        e.preventDefault();
+        setLegalModal('terms');
+      }}
+      style={{ textDecoration: 'underline', color: 'inherit' }}
+    >
+      Terms of Service
+    </a>
+    .
+  </span>
+</label>
                 <button className="button button-dark" type="submit" disabled={builderSubmitting}>
   {builderSubmitting ? 'Submitting...' : <>Submit buy box <Arrow /></>}
 </button>
@@ -563,24 +589,48 @@ setBuilderSubmitting(true)
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer">
-                <p>
-  By submitting, you consent to receive emails, SMS/text messages, and phone calls (including via automated technology) from Parcelith Capital Group LLC regarding your property inquiry. Consent is not a condition of purchase. Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. View our{" "}
-  <button
-    type="button"
-    onClick={() => setLegalModal("privacy")}
-    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
-  >
-    Privacy Policy
-  </button>{" "}
-  and{" "}
-  <button
-    type="button"
-    onClick={() => setLegalModal("terms")}
-    style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
-  >
-    Terms of Service
-  </button>.
-</p>
+<label
+  style={{
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '10px',
+    fontSize: '0.82rem',
+    lineHeight: '1.45',
+    cursor: 'pointer',
+    marginBottom: '14px',
+  }}
+>
+  <input
+    type="checkbox"
+    name="sms_consent"
+    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+  />
+  <span>
+    I agree to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. View our{' '}
+    <a
+      href="/privacy-policy"
+      onClick={(e) => {
+        e.preventDefault();
+        setLegalModal('privacy');
+      }}
+      style={{ textDecoration: 'underline', color: 'inherit' }}
+    >
+      Privacy Policy
+    </a>{' '}
+    and{' '}
+    <a
+      href="/terms"
+      onClick={(e) => {
+        e.preventDefault();
+        setLegalModal('terms');
+      }}
+      style={{ textDecoration: 'underline', color: 'inherit' }}
+    >
+      Terms of Service
+    </a>
+    .
+  </span>
+</label>
 
                 <button className="button button-dark" type="submit" disabled={landownerSubmitting}>
   {landownerSubmitting ? 'Submitting...' : <>Request review <Arrow /></>}
@@ -614,20 +664,27 @@ setBuilderSubmitting(true)
           <span data-wg-notranslate="">Parcelith Capital Group LLC · All rights reserved.</span>
           <div style={{ display: "flex", gap: "1.5rem" }}>
 
-          <button
-            type="button"
-            onClick={() => setLegalModal("privacy")}
-            style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
-          >
-            Privacy Policy
-          </button>
-          <button
-            type="button"
-            onClick={() => setLegalModal("terms")}
-            style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", color: "inherit" }}
-          >
-            Terms of Service
-          </button>
+<a
+  href="/privacy-policy"
+  onClick={(e) => {
+    e.preventDefault();
+    setLegalModal('privacy');
+  }}
+  style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
+>
+  Privacy Policy
+</a>
+<a
+  href="/terms"
+  onClick={(e) => {
+    e.preventDefault();
+    setLegalModal('terms');
+  }}
+  style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
+>
+  Terms of Service
+</a>
+
         </div>
       </div>
     </footer>
@@ -720,8 +777,8 @@ setBuilderSubmitting(true)
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
           <p>
-            By submitting your phone number and submitting our forms, you consent to receive transactional and opportunity-related calls, emails, and SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to cancel or <strong>HELP</strong> for support.
-          </p>
+          By checking the SMS consent box on our forms, you consent to receive transactional and opportunity-related calls, emails, and SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for support. Carriers are not liable for delayed or undelivered messages.
+        </p>
           <h4>3. Intellectual Property &amp; Governing Law</h4>
           <p>
             All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and may not be reproduced without written permission. These Terms are governed by the laws of the State of Florida.
