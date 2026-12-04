@@ -730,16 +730,27 @@ setBuilderSubmitting(true)
   <div style={{ display: 'flex', gap: '1.5rem' }}>
     <a
       href="/privacy-policy"
+      onClick={(e) => {
+        e.preventDefault();
+        window.history.pushState({}, '', '/privacy-policy');
+        setLegalModal('privacy');
+      }}
       style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
     >
       Privacy Policy
     </a>
     <a
       href="/terms-of-service"
+      onClick={(e) => {
+        e.preventDefault();
+        window.history.pushState({}, '', '/terms-of-service');
+        setLegalModal('terms');
+      }}
       style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
     >
       Terms of Service
     </a>
+
   </div>
 </div>
 
@@ -833,7 +844,7 @@ setBuilderSubmitting(true)
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
           <p>
-          By checking the SMS consent box on our forms, you consent to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for support. Carriers are not liable for delayed or undelivered messages.
+          By checking the SMS consent box on our forms, you consent to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for support at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages.
         </p>
           <h4>3. Intellectual Property &amp; Governing Law</h4>
           <p>
