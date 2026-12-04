@@ -483,24 +483,24 @@ setBuilderSubmitting(true)
                   )}
                 </div>
 <style>{`
-  .form-footer-stacked,
-  form > label,
-  form > button {
+  form .form-footer-stacked {
+    display: block !important;
     grid-column: 1 / -1 !important;
     width: 100% !important;
-    max-width: 100% !important;
   }
-  .form-footer-stacked {
+  form .form-footer-stacked > label,
+  form .form-footer-stacked > button {
     display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 0.85rem !important;
   }
-  form > button {
+  form .form-footer-stacked > button {
+    display: inline-flex !important;
     width: auto !important;
-    justify-self: start !important;
+    margin-top: 0.25rem !important;
   }
 `}</style>
-
 
 <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
