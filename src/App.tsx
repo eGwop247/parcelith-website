@@ -510,7 +510,7 @@ setBuilderSubmitting(true)
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
   <label
     style={{
-      gridColumn: '1 / -1', width: '100%'
+      gridColumn: '1 / -1', width: '100%',
       display: 'flex',
       alignItems: 'flex-start',
       gap: '10px',
