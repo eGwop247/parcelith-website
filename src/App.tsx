@@ -527,12 +527,13 @@ setBuilderSubmitting(true)
       onChange={(e) => setBuilderSmsConsent(e.target.checked)}
       style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
     />
-    <span>
-      I agree to receive SMS/text alerts from Parcelith Capital Group LLC
-      regarding matching land deals and acquisition opportunities. Message
-      frequency varies. Message &amp; data rates may apply. Reply STOP to opt
-      out or HELP for help.
-    </span>
+<span>
+  I agree to receive SMS/text alerts from Parcelith Capital Group LLC
+  regarding matching land deals and acquisition opportunities. Message
+  frequency varies. Message &amp; data rates may apply. Reply STOP to opt
+  out or HELP for help. Consent is not a condition of purchase.
+</span>
+
   </label>
 
   {/* Checkbox 2: Separate Terms & Privacy Agreement */}
