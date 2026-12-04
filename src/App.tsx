@@ -106,12 +106,15 @@ function AnimatedTitle({
   enEm,
   esMain,
   esEm,
+  inlineEm = false,
 }: {
   enMain: string;
   enEm: string;
   esMain: string;
   esEm: string;
+  inlineEm?: boolean;
 }) {
+
   const [animate, setAnimate] = useState(false);
   const [lang, setLang] = useState<'en' | 'es'>('en');
   const ref = useRef<HTMLHeadingElement>(null);
@@ -180,16 +183,17 @@ function AnimatedTitle({
   return lang === 'es' ? (
     <h2 ref={ref} data-wg-notranslate="">
       {renderAnimatedText(esMain)}
-      <br />
+      {inlineEm ? '\u00A0' : <br />}
       <em>{renderAnimatedText(esEm)}</em>
     </h2>
   ) : (
     <h2 ref={ref} data-wg-notranslate="">
       {renderAnimatedText(enMain)}
-      <br />
+      {inlineEm ? '\u00A0' : <br />}
       <em>{renderAnimatedText(enEm)}</em>
     </h2>
   );
+
 }
 
 function ConstructionTitle() {
@@ -821,6 +825,7 @@ setBuilderSubmitting(true)
   enEm="land."
   esMain="Echemos un vistazo a tu"
   esEm="terreno."
+  inlineEm
 />
 
             <p>Start with the property address or folio number. Our acquisitions team will complete an initial desktop review and follow up directly.</p>
