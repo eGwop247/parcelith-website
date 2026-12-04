@@ -445,7 +445,7 @@ setBuilderSubmitting(true)
               <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
               <div className="field"><label htmlFor="firm">Builder / investment firm *</label><input id="firm" required placeholder="Company name" /></div>
               <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
-              <div className="field"><label htmlFor="builder-phone">Direct phone</label><input id="builder-phone" type="tel" placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="builder-phone">Direct phone (OPTIONAL)</label><input id="builder-phone" type="tel" placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
               <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
               <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
@@ -622,7 +622,7 @@ setBuilderSubmitting(true)
               <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
               <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
               <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number (optional)</label><input id="phone" type="tel" placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="phone">Phone number (OPTIONAL)</label><input id="phone" type="tel" placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
