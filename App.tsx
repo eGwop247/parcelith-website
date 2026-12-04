@@ -249,9 +249,30 @@ setBuilderSubmitting(true)
     }
   }
 
-
-  return (
+        return (
     <div id="top">
+      <style>{`
+        .form-footer-stacked {
+          display: grid !important;
+          grid-template-columns: minmax(0, 1fr) !important;
+          grid-column: 1 / -1 !important;
+          width: 100% !important;
+          gap: 0.75rem !important;
+        }
+        .form-footer-stacked > label {
+          display: flex !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-bottom: 0.5rem !important;
+        }
+        .form-footer-stacked > button {
+          display: inline-flex !important;
+          width: auto !important;
+          justify-self: start !important;
+          margin-top: 0.25rem !important;
+        }
+      `}</style>
+
       <header className="site-header">
         <div data-wg-notranslate=""><Logo /></div>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
@@ -482,27 +503,8 @@ setBuilderSubmitting(true)
                     </div>
                   )}
                 </div>
-<style>{`
-  .form-footer-stacked {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    gap: 0.75rem !important;
-  }
-  .form-footer-stacked > label {
-    display: flex !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-bottom: 0.5rem !important;
-  }
-  .form-footer-stacked > button {
-    display: inline-flex !important;
-    width: auto !important;
-    justify-self: start !important;
-    margin-top: 0.25rem !important;
-  }
-`}</style>
+
+              
 
 <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
