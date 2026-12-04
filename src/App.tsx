@@ -616,12 +616,12 @@ setBuilderSubmitting(true)
               <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
               <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
               <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number *</label><input id="phone" type="tel" required placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="phone">Phone number (optional)</label><input id="phone" type="tel" placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer">
-/* Checkbox 1: Standalone, Optional SMS Consent */}
+              {/* Checkbox 1: Standalone, Optional SMS Consent */}
 <label
   style={{
     display: 'flex',
