@@ -339,3 +339,20 @@ aside.weglot-container,
   --wg-hover-text-color: #ffffff !important;
   --wg-border-radius: 6px !important;
 }
+
+/* Stack form checkboxes and submit button vertically */
+form label:has(input[type="checkbox"]),
+form button[type="submit"] {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-self: stretch !important;
+}
+
+form button[type="submit"] {
+  width: auto !important;
+  justify-self: start !important;
+  margin-top: 0.5rem !important;
+}
