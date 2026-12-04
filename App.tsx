@@ -482,6 +482,15 @@ setBuilderSubmitting(true)
                     </div>
                   )}
                 </div>
+<style>{`
+  .form-footer-stacked {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+`}</style>
 
 <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
