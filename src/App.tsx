@@ -108,6 +108,12 @@ export default function App() {
     if (window.location.pathname === "/terms" || window.location.pathname === "/terms-of-service") return "terms";
     return null;
   });
+  const closeLegalModal = () => {
+    setLegalModal(null);
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+  };
 
 useEffect(() => {
   const el = document.getElementById('landowners');
@@ -751,7 +757,7 @@ setBuilderSubmitting(true)
       padding: "1.5rem",
       zIndex: 9999,
     }}
-    onClick={() => setLegalModal(null)}
+      onClick={closeLegalModal}
   >
     <div
       style={{
@@ -769,7 +775,7 @@ setBuilderSubmitting(true)
     >
       <button
         type="button"
-        onClick={() => setLegalModal(null)}
+        onClick={closeLegalModal}
         style={{
           position: "absolute",
           top: "1rem",
