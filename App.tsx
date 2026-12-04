@@ -483,21 +483,23 @@ setBuilderSubmitting(true)
                   )}
                 </div>
 <style>{`
-  form .form-footer-stacked {
-    display: block !important;
+  .form-footer-stacked {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-column: 1 / -1 !important;
     width: 100% !important;
+    gap: 0.75rem !important;
   }
-  form .form-footer-stacked > label,
-  form .form-footer-stacked > button {
+  .form-footer-stacked > label {
     display: flex !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin-bottom: 0.85rem !important;
+    margin-bottom: 0.5rem !important;
   }
-  form .form-footer-stacked > button {
+  .form-footer-stacked > button {
     display: inline-flex !important;
     width: auto !important;
+    justify-self: start !important;
     margin-top: 0.25rem !important;
   }
 `}</style>
