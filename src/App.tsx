@@ -558,23 +558,30 @@ setBuilderSubmitting(true)
     />
     <span>
       I agree to the{' '}
-      <a
-        href="/privacy-policy"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ textDecoration: 'underline', color: 'inherit' }}
-      >
-        Privacy Policy
-      </a>{' '}
-      and{' '}
-      <a
-        href="/terms-of-service"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ textDecoration: 'underline', color: 'inherit' }}
-      >
-        Terms of Service
-      </a>
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setLegalModal('privacy');
+                }}
+                style={{ textDecoration: 'underline', color: 'inherit' }}
+              >
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a
+                href="/terms-of-service"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setLegalModal('terms');
+                }}
+                style={{ textDecoration: 'underline', color: 'inherit' }}
+              >
+                Terms of Service
+              </a>
+
       .
     </span>
   </label>
@@ -703,23 +710,30 @@ setBuilderSubmitting(true)
   />
   <span>
     I agree to the{' '}
-    <a
-      href="/privacy-policy"
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ textDecoration: 'underline', color: 'inherit' }}
-    >
-      Privacy Policy
-    </a>{' '}
-    and{' '}
-    <a
-      href="/terms-of-service"
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ textDecoration: 'underline', color: 'inherit' }}
-    >
-      Terms of Service
-    </a>
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setLegalModal('privacy');
+                }}
+                style={{ textDecoration: 'underline', color: 'inherit' }}
+              >
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a
+                href="/terms-of-service"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setLegalModal('terms');
+                }}
+                style={{ textDecoration: 'underline', color: 'inherit' }}
+              >
+                Terms of Service
+              </a>
+
     .
   </span>
 </label>
