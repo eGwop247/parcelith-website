@@ -1,5 +1,5 @@
 import EmailPopup from "./EmailPopup";
-import { FormEvent, useEffect, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import parcelithMark from './assets/parcelith-mark.webp'
 import processLand from './assets/process-01-land.webp'
 import processReview from './assets/process-02-review.webp'
