@@ -699,21 +699,68 @@ aside.weglot-container,
 
 .uncrumble-char {
   display: inline-block;
-  opacity: 0.95;
-  transform: translate(var(--tx, 0px), var(--ty, 30px)) rotate(var(--rot, 40deg));
+  position: relative;
 }
 
-.uncrumble-heading.is-visible .uncrumble-char {
-  animation: riseFromFloor 4.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.char-solid {
+  display: inline-block;
+  opacity: 0;
 }
 
-@keyframes riseFromFloor {
+.uncrumble-heading.is-visible .char-solid {
+  animation: revealSolid 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+}
+
+.char-chunk {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  pointer-events: none;
+  opacity: 0.96;
+  transform: translate(var(--tx, 0px), var(--ty, 30px)) rotate(var(--rot, 35deg));
+}
+
+/* Chipped-stone / fractured rock block cuts */
+.chunk-1 {
+  clip-path: polygon(0% 0%, 54% 0%, 48% 24%, 56% 46%, 28% 52%, 0% 44%);
+}
+
+.chunk-2 {
+  clip-path: polygon(54% 0%, 100% 0%, 100% 48%, 74% 55%, 56% 46%, 48% 24%);
+}
+
+.chunk-3 {
+  clip-path: polygon(0% 44%, 28% 52%, 44% 72%, 38% 100%, 0% 100%);
+}
+
+.chunk-4 {
+  clip-path: polygon(28% 52%, 56% 46%, 74% 55%, 100% 48%, 100% 100%, 38% 100%, 44% 72%);
+}
+
+.uncrumble-heading.is-visible .char-chunk {
+  animation: fuseChunk 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+}
+
+@keyframes fuseChunk {
   0% {
-    opacity: 0.95;
-    transform: translate(var(--tx, 0px), var(--ty, 100px)) rotate(var(--rot, 40deg));
+    opacity: 0.96;
+    transform: translate(var(--tx, 0px), var(--ty, 30px)) rotate(var(--rot, 35deg));
   }
-  100% {
+  82% {
     opacity: 1;
     transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes revealSolid {
+  0%, 72% {
+    opacity: 0;
+  }
+  85%, 100% {
+    opacity: 1;
   }
 }
