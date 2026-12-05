@@ -680,45 +680,42 @@ setBuilderSubmitting(true)
         <section className="builder-form-section section-pad" id="builder-form">
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
-       
-            <div className="parcelith-builder-scene">
-  <svg viewBox="0 0 420 140" className="builder-svg">
-    {/* Ground Line */}
-    <line x1="10" y1="125" x2="410" y2="125" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" />
 
-    {/* Architectural House Frame */}
-    <g className="house-frame" stroke="#1B4332" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <polyline className="draw-line wall-left" points="140,125 140,65 210,30 280,65 280,125" />
-      <line className="draw-line beam" x1="140" y1="65" x2="280" y2="65" stroke="#52B788" strokeWidth="2" />
-      <line className="draw-line pillar" x1="210" y1="30" x2="210" y2="125" stroke="#52B788" strokeDasharray="4 4" />
-    </g>
-
-    {/* Figurative Builder 1 (Forest Green) */}
-    <g className="figure-left" fill="#1B4332">
-      <circle cx="95" cy="78" r="6" />
-      <path d="M89 76 Q95 70 103 76 L106 77 L89 77 Z" fill="#52B788" />
-      <path d="M89 87 C89 85, 101 85, 101 87 L103 106 L87 106 Z" />
-      <line x1="91" y1="106" x2="89" y2="125" stroke="#1B4332" strokeWidth="4" strokeLinecap="round" />
-      <line x1="99" y1="106" x2="102" y2="125" stroke="#1B4332" strokeWidth="4" strokeLinecap="round" />
-      <line className="arm-point" x1="100" y1="90" x2="118" y2="82" stroke="#1B4332" strokeWidth="3.5" strokeLinecap="round" />
-    </g>
-
-    {/* Figurative Builder 2 (Mint Green) */}
-    <g className="figure-right" fill="#52B788">
-      <circle cx="315" cy="80" r="6" />
-      <path d="M308 78 Q315 72 321 78 L306 79 Z" fill="#1B4332" />
-      <path d="M309 89 C309 87, 321 87, 321 89 L323 107 L307 107 Z" />
-      <line x1="311" y1="107" x2="308" y2="125" stroke="#52B788" strokeWidth="4" strokeLinecap="round" />
-      <line x1="319" y1="107" x2="322" y2="125" stroke="#52B788" strokeWidth="4" strokeLinecap="round" />
-      <g className="arm-work">
-        <line x1="310" y1="92" x2="294" y2="85" stroke="#52B788" strokeWidth="3.5" strokeLinecap="round" />
-        <line x1="294" y1="85" x2="288" y2="78" stroke="#1B4332" strokeWidth="2.5" strokeLinecap="round" />
-      </g>
-    </g>
-  </svg>
-</div>
-<h2>Tell us what you're looking <em>for.</em></h2>
-
+            <h2 className="uncrumble-heading" aria-label="Tell us what you're looking for.">
+  {[
+    ['Tell', 'us', 'what', "you're"],
+    ['looking', 'for.'],
+  ].map((line, lineIdx) => (
+    <span key={lineIdx} className="uncrumble-line">
+      {line.map((word, wordIdx) => (
+        <span key={wordIdx} className={`uncrumble-word ${word === 'for.' ? 'italic-accent' : ''}`}>
+          {word.split('').map((char, charIdx) => {
+            const index = lineIdx * 20 + wordIdx * 6 + charIdx;
+            const rot = ((index * 71) % 150) - 75;
+            const shiftX = ((index * 67) % 180) - 90;
+            const shiftY = (lineIdx === 0 ? 125 : 72) + ((index * 7) % 8);
+            const delay = (0.35 + index * 0.025).toFixed(2);
+            return (
+              <span
+                key={charIdx}
+                className="uncrumble-char"
+                style={{
+                  '--rot': `${rot}deg`,
+                  '--tx': `${shiftX}px`,
+                  '--ty': `${shiftY}px`,
+                  animationDelay: `${delay}s`,
+                } as React.CSSProperties}
+              >
+                {char}
+              </span>
+            );
+          })}
+          {'\u00A0'}
+        </span>
+      ))}
+    </span>
+  ))}
+</h2>
 
             <p>Share your acquisition criteria or upload an existing buy box. We’ll use it to identify relevant off-market opportunities before they are broadly marketed.</p>
             <div className="builder-points">
