@@ -700,7 +700,10 @@ aside.weglot-container,
 .uncrumble-char {
   display: inline-block;
   opacity: 0.95;
-  transform: translate(var(--tx, 0px), var(--ty, 100px)) rotate(var(--rot, 40deg));
+  transform: translate(var(--tx, 0px), var(--ty, 30px)) rotate(var(--rot, 40deg));
+}
+
+.uncrumble-heading.is-visible .uncrumble-char {
   animation: riseFromFloor 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
