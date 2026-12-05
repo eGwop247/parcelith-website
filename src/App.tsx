@@ -700,12 +700,11 @@ setBuilderSubmitting(true)
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
-           <h2
+<h2
   ref={builderHeadingRef}
   className={`uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
   aria-label="Tell us what you're looking for."
 >
-
   {[
     ['Tell', 'us', 'what', "you're"],
     ['looking', 'for.'],
@@ -715,22 +714,54 @@ setBuilderSubmitting(true)
         <span key={wordIdx} className={`uncrumble-word ${word === 'for.' ? 'italic-accent' : ''}`}>
           {word.split('').map((char, charIdx) => {
             const index = lineIdx * 20 + wordIdx * 6 + charIdx;
-            const rot = ((index * 71) % 150) - 75;
-            const shiftX = ((index * 67) % 180) - 90;
-            const shiftY = (lineIdx === 0 ? 54 : 10) + ((index * 5) % 6);
-            const delay = (0.35 + index * 0.025).toFixed(2);
+            const baseY = lineIdx === 0 ? 54 : 10;
+            const delay = (0.3 + index * 0.045).toFixed(2);
+
+            const chunks = [
+              {
+                tx: ((index * 53) % 120) - 60,
+                ty: baseY,
+                rot: ((index * 47) % 90) - 45,
+              },
+              {
+                tx: (((index + 3) * 61) % 130) - 65,
+                ty: baseY,
+                rot: (((index + 2) * 59) % 100) - 50,
+              },
+              {
+                tx: (((index + 7) * 43) % 110) - 55,
+                ty: baseY,
+                rot: (((index + 5) * 67) % 110) - 55,
+              },
+              {
+                tx: (((index + 11) * 37) % 100) - 50,
+                ty: baseY,
+                rot: (((index + 8) * 53) % 95) - 47,
+              },
+            ];
+
             return (
               <span
                 key={charIdx}
                 className="uncrumble-char"
-                style={{
-                  '--rot': `${rot}deg`,
-                  '--tx': `${shiftX}px`,
-                  '--ty': `${shiftY}px`,
-                  animationDelay: `${delay}s`,
-                } as React.CSSProperties}
+                style={{ '--delay': `${delay}s` } as React.CSSProperties}
               >
-                {char}
+                <span className="char-solid">{char}</span>
+
+                {chunks.map((c, cIdx) => (
+                  <span
+                    key={`chunk-${cIdx}`}
+                    aria-hidden="true"
+                    className={`char-chunk chunk-${cIdx + 1}`}
+                    style={{
+                      '--tx': `${c.tx}px`,
+                      '--ty': `${c.ty}px`,
+                      '--rot': `${c.rot}deg`,
+                    } as React.CSSProperties}
+                  >
+                    {char}
+                  </span>
+                ))}
               </span>
             );
           })}
