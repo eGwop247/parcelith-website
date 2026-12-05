@@ -198,6 +198,7 @@ function AnimatedTitle({
 
 function ConstructionTitle() {
   const [built, setBuilt] = useState(false);
+  const [inView, setInView] = useState(false);
   const [lang, setLang] = useState<'en' | 'es'>('en');
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -216,19 +217,22 @@ function ConstructionTitle() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setBuilt(true);
+        if (entry.isIntersecting) {
+          setInView(true);
+        }
       },
-      { threshold: 0.3 }
+      { threshold: 0.35 }
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
+    if (!inView) return;
     setBuilt(false);
-    const t = setTimeout(() => setBuilt(true), 50);
+    const t = setTimeout(() => setBuilt(true), 120);
     return () => clearTimeout(t);
-  }, [lang]);
+  }, [inView, lang]);
 
   const renderBricks = (text: string, offset = 0) =>
     text.split(' ').map((word, wIdx, arr) => (
@@ -237,7 +241,7 @@ function ConstructionTitle() {
           <span
             key={cIdx}
             className="char-brick"
-            style={{ transitionDelay: `${(offset + wIdx * 4 + cIdx) * 35}ms` }}
+            style={{ animationDelay: `${(offset + wIdx * 3 + cIdx) * 55}ms` }}
           >
             {char}
           </span>
