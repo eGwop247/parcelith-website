@@ -682,7 +682,7 @@ setBuilderSubmitting(true)
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
        
             <div className="parcelith-builder-scene">
-  <svg viewBox="0 0 420 140" className="builder-svg"
+  <svg viewBox="0 0 420 140" className="builder-svg">
     {/* Ground Line */}
     <line x1="10" y1="125" x2="410" y2="125" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" />
 
