@@ -197,7 +197,7 @@ function AnimatedTitle({
 }
 
 function ConstructionTitle() {
-  const [built, setBuilt] = useState(false);
+  const [phase, setPhase] = useState<'idle' | 'building' | 'done'>('idle');
   const [inView, setInView] = useState(false);
   const [lang, setLang] = useState<'en' | 'es'>('en');
   const ref = useRef<HTMLHeadingElement>(null);
@@ -229,9 +229,13 @@ function ConstructionTitle() {
 
   useEffect(() => {
     if (!inView) return;
-    setBuilt(false);
-    const t = setTimeout(() => setBuilt(true), 120);
-    return () => clearTimeout(t);
+    setPhase('idle');
+    const startTimer = setTimeout(() => setPhase('building'), 100);
+    const doneTimer = setTimeout(() => setPhase('done'), 4600);
+    return () => {
+      clearTimeout(startTimer);
+      clearTimeout(doneTimer);
+    };
   }, [inView, lang]);
 
   const renderBricks = (text: string, offset = 0) =>
@@ -241,7 +245,7 @@ function ConstructionTitle() {
           <span
             key={cIdx}
             className="char-brick"
-            style={{ animationDelay: `${(offset + wIdx * 3 + cIdx) * 55}ms` }}
+            style={{ animationDelay: `${0.45 + (offset + wIdx * 3 + cIdx) * 0.08}s` }}
           >
             {char}
           </span>
@@ -254,13 +258,56 @@ function ConstructionTitle() {
     <h2
       ref={ref}
       data-wg-notranslate=""
-      className={`construction-title ${built ? 'is-built' : ''}`}
+      className={`construction-title phase-${phase}`}
       aria-label={
         lang === 'es'
           ? 'Cuéntanos qué estás buscando.'
           : "Tell us what you're looking for."
       }
     >
+      <span className="crew-stage" aria-hidden="true">
+        <svg className="crew-crane" viewBox="0 0 120 70" fill="none">
+          <rect x="8" y="4" width="6" height="62" rx="1" fill="#d97706" />
+          <rect x="4" y="62" width="14" height="5" rx="1" fill="#374151" />
+          <rect x="6" y="8" width="106" height="5" rx="1" fill="#f59e0b" />
+          <path d="M14 13 L34 26 M14 26 L34 13" stroke="#b45309" strokeWidth="2" />
+          <line className="crane-cable" x1="88" y1="13" x2="88" y2="44" stroke="#4b5563" strokeWidth="2" />
+          <path className="crane-hook" d="M84 44 h8 l-2 6 a3 3 0 1 1 -4 0 z" fill="#1f2937" />
+        </svg>
+
+        <svg className="crew-worker worker-left" viewBox="0 0 48 56" fill="none">
+          <path d="M15 15 a9 8 0 0 1 18 0 z" fill="#facc15" />
+          <rect x="12" y="14" width="24" height="3" rx="1.5" fill="#eab308" />
+          <circle cx="24" cy="21" r="5" fill="#d1a377" />
+          <rect x="16" y="27" width="16" height="15" rx="3" fill="#f97316" />
+          <rect x="19" y="27" width="2.5" height="15" fill="#fef08a" />
+          <rect x="26.5" y="27" width="2.5" height="15" fill="#fef08a" />
+          <path d="M16 30 L9 22" stroke="#1f2937" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M32 30 L39 22" stroke="#1f2937" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="20" y1="42" x2="18" y2="54" stroke="#1e3a8a" strokeWidth="4" strokeLinecap="round" />
+          <line x1="28" y1="42" x2="30" y2="54" stroke="#1e3a8a" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+
+        <svg className="crew-worker worker-right" viewBox="0 0 56 56" fill="none">
+          <path d="M19 15 a9 8 0 0 1 18 0 z" fill="#facc15" />
+          <rect x="16" y="14" width="24" height="3" rx="1.5" fill="#eab308" />
+          <circle cx="28" cy="21" r="5" fill="#d1a377" />
+          <rect x="20" y="27" width="16" height="15" rx="3" fill="#f97316" />
+          <rect x="23" y="27" width="2.5" height="15" fill="#fef08a" />
+          <rect x="30.5" y="27" width="2.5" height="15" fill="#fef08a" />
+          <path d="M20 31 L10 27" stroke="#1f2937" strokeWidth="3.5" strokeLinecap="round" />
+          <g className="weld-sparks">
+            <circle cx="6" cy="23" r="1.8" fill="#fde047" />
+            <circle cx="3" cy="28" r="1.5" fill="#fb923c" />
+            <circle cx="7" cy="32" r="1.6" fill="#fef08a" />
+            <line x1="8" y1="26" x2="2" y2="21" stroke="#facc15" strokeWidth="1.5" />
+            <line x1="8" y1="28" x2="2" y2="33" stroke="#fb923c" strokeWidth="1.5" />
+          </g>
+          <line x1="24" y1="42" x2="22" y2="54" stroke="#1e3a8a" strokeWidth="4" strokeLinecap="round" />
+          <line x1="32" y1="42" x2="34" y2="54" stroke="#1e3a8a" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      </span>
+
       <span className="scaffold-line top-beam" aria-hidden="true" />
       {lang === 'es' ? (
         <>
