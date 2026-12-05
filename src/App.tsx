@@ -1091,7 +1091,7 @@ setBuilderSubmitting(true)
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
         <div className="footer-grid">
-          <div><span>Office</span><p>300 SE 2nd Street, Suite 600<br />Fort Lauderdale, FL 33301</p></div>
+        <div><span>Office</span><p translate="no" data-wg-notranslate="">300 SE 2nd Street, Suite 600,<br />Fort Lauderdale, FL 33301</p></div>
           <div><span>Contact</span><a href="tel:+19545462467">(954) 546-2467</a><a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a></div>
           <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#landowners">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
         </div>
