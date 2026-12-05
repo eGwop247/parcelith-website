@@ -677,52 +677,40 @@ aside.weglot-container,
   }
 }
 
-/* Builder Form Architectural Animation */
-.parcelith-builder-scene {
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto 16px auto;
-  overflow: hidden;
+/* Scattered on Invisible Ground -> Fixed Position */
+.uncrumble-heading {
+  display: block;
+  position: relative;
 }
 
-.builder-svg {
-  width: 100%;
-  height: auto;
+.uncrumble-line {
   display: block;
 }
 
-.draw-line {
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  animation: buildStructure 5s ease-in-out infinite;
+.uncrumble-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
-.beam { animation-delay: 0.6s; }
-.pillar { animation-delay: 1.1s; }
-
-.arm-point {
-  transform-origin: 100px 90px;
-  animation: gesture 3.5s ease-in-out infinite;
+.uncrumble-word.italic-accent {
+  font-style: italic;
+  color: #52B788;
 }
 
-.arm-work {
-  transform-origin: 310px 92px;
-  animation: workMotion 1.6s ease-in-out infinite;
+.uncrumble-char {
+  display: inline-block;
+  opacity: 0.95;
+  transform: translate(var(--tx, 0px), var(--ty, 100px)) rotate(var(--rot, 40deg));
+  animation: riseFromFloor 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes buildStructure {
-  0% { stroke-dashoffset: 400; opacity: 0.3; }
-  35%, 80% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+@keyframes riseFromFloor {
+  0% {
+    opacity: 0.95;
+    transform: translate(var(--tx, 0px), var(--ty, 100px)) rotate(var(--rot, 40deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
 }
-
-@keyframes gesture {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-8deg); }
-}
-
-@keyframes workMotion {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(12deg); }
-}
-
