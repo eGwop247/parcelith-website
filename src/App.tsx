@@ -331,6 +331,25 @@ function ConstructionTitle() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
+  const builderHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const [builderVisible, setBuilderVisible] = useState(false);
+
+  useEffect(() => {
+    const el = builderHeadingRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setBuilderVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(() => {
     if (window.location.pathname === "/privacy-policy") return "privacy";
     if (window.location.pathname === "/terms" || window.location.pathname === "/terms-of-service") return "terms";
@@ -681,7 +700,12 @@ setBuilderSubmitting(true)
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
-            <h2 className="uncrumble-heading" aria-label="Tell us what you're looking for.">
+           <h2
+  ref={builderHeadingRef}
+  className={`uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
+  aria-label="Tell us what you're looking for."
+>
+
   {[
     ['Tell', 'us', 'what', "you're"],
     ['looking', 'for.'],
@@ -693,7 +717,7 @@ setBuilderSubmitting(true)
             const index = lineIdx * 20 + wordIdx * 6 + charIdx;
             const rot = ((index * 71) % 150) - 75;
             const shiftX = ((index * 67) % 180) - 90;
-            const shiftY = (lineIdx === 0 ? 125 : 72) + ((index * 7) % 8);
+            const shiftY = (lineIdx === 0 ? 54 : 10) + ((index * 5) % 6);
             const delay = (0.35 + index * 0.025).toFixed(2);
             return (
               <span
