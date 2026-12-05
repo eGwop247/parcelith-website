@@ -708,7 +708,7 @@ aside.weglot-container,
 }
 
 .uncrumble-heading.is-visible .char-solid {
-  animation: revealSolid 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+  animation: revealSolid 3.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
 }
 
 .char-chunk {
@@ -738,7 +738,7 @@ aside.weglot-container,
 }
 
 .uncrumble-heading.is-visible .char-chunk {
-  animation: fuseChunk 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+  animation: fuseChunk 3.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
 }
 
 @keyframes fuseChunk {
