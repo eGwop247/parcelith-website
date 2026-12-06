@@ -282,8 +282,9 @@ function ConstructionTitle() {
       </span>
     ));
 
-   return (
+     return (
     <h2
+      key={lang}
       ref={ref}
       data-wg-notranslate=""
       className={`construction-title phase-${phase}`}
