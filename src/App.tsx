@@ -958,7 +958,14 @@ setBuilderSubmitting(true)
         <section className="about section-pad" id="about">
           <div className="about-copy">
             <p className="eyebrow light"><span /> About Parcelith</p>
-            <h2>Built around the<br /><em>land itself.</em></h2>
+                     <h2 data-wg-notranslate="">
+            {lang === 'es' ? (
+              <>Construido en torno al<br /><em>terreno mismo.</em></>
+            ) : (
+              <>Built around the<br /><em>land itself.</em></>
+            )}
+          </h2>
+
             <p>Parcelith Capital Group is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and capital partners to create a more disciplined path from off-market parcel to development opportunity.</p>
             <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
           </div>
