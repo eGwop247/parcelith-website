@@ -597,10 +597,12 @@ setBuilderSubmitting(true)
               <h3>Turn your land into a straightforward sale.</h3>
               <p>Receive a direct, no-obligation evaluation without listing delays, open houses, or broker commissions.</p>
               <ul>
-                <li>Flexible closing timelines</li>
-                <li>Standard closing costs covered</li>
-                <li>One point of contact</li>
+                <li>As-is purchase with zero realtor commissions</li>
+                <li>Standard title &amp; closing costs covered</li>
+                <li>Municipal code &amp; tax lien payoffs handled at closing</li>
+                <li>Flexible closing timelines &amp; one point of contact</li>
               </ul>
+
               <a href="#offer">Get A Cash Offer <Arrow /></a>
             </article>
             <article className="path-card builder-card" id="builders">
