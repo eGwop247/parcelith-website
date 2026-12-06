@@ -382,6 +382,20 @@ useEffect(() => {
   const [landownerTermsAccepted, setLandownerTermsAccepted] = useState(false);
   const [builderSmsConsent, setBuilderSmsConsent] = useState(false);
   const [builderTermsAccepted, setBuilderTermsAccepted] = useState(false);
+    const [lang, setLang] = useState<'en' | 'es'>('en');
+
+  useEffect(() => {
+    const w = (window as any).Weglot;
+    const syncLang = () => {
+      const current = w?.getCurrentLang?.();
+      setLang(current === 'es' ? 'es' : 'en');
+    };
+    syncLang();
+    if (typeof w?.on === 'function') {
+      w.on('languageChanged', syncLang);
+    }
+  }, []);
+
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -701,18 +715,29 @@ setBuilderSubmitting(true)
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
-<h2
-  ref={builderHeadingRef}
-  className={`uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
-  aria-label="Tell us what you're looking for."
->
-  {[
-    ['Tell', 'us', 'what', "you're"],
-    ['looking', 'for.'],
-  ].map((line, lineIdx) => (
-    <span key={lineIdx} className="uncrumble-line">
-      {line.map((word, wordIdx) => (
-        <span key={wordIdx} className={`uncrumble-word ${word === 'for.' ? 'italic-accent' : ''}`}>
+          <h2
+            ref={builderHeadingRef}
+            data-wg-notranslate=""
+            className={`uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
+            aria-label={lang === 'es' ? 'Cuéntanos qué estás buscando.' : "Tell us what you're looking for."}
+          >
+            {(lang === 'es'
+              ? [
+                  ['Cuéntanos', 'qué'],
+                  ['estás', 'buscando.'],
+                ]
+              : [
+                  ['Tell', 'us', 'what', "you're"],
+                  ['looking', 'for.'],
+                ]
+            ).map((line, lineIdx) => (
+              <span key={`${lang}-${lineIdx}`} className="uncrumble-line">
+                {line.map((word, wordIdx) => (
+                  <span
+                    key={`${lang}-${wordIdx}`}
+                    className={`uncrumble-word ${word === 'for.' || word === 'buscando.' ? 'italic-accent' : ''}`}
+                  >
+
           {word.split('').map((char, charIdx) => {
             const index = lineIdx * 20 + wordIdx * 6 + charIdx;
             const baseY = lineIdx === 0 ? 54 : 10;
