@@ -962,29 +962,6 @@ setBuilderSubmitting(true)
           </blockquote>
         </section>
 
-        <section className="faq section-pad" id="faq">
-          <div className="faq-heading">
-            <p className="eyebrow"><span /> Frequently asked questions</p>
-            <h2>Useful answers,<br /><em>before we begin.</em></h2>
-            <p>Have a question that is not covered here? Contact our acquisitions or disposition desk directly.</p>
-          </div>
-          <div className="faq-list">
-            {[
-              ['Where does Parcelith acquire land?', 'We evaluate land opportunities throughout the United States. Acquisition interest depends on property type, market fundamentals, access, utilities, zoning context, and current buyer demand.'],
-              ['What types of property do you consider?', 'We consider infill residential lots, teardown properties, acreage, assemblages, and other sites with residential or development potential.'],
-              ['Do landowners pay commissions or fees?', 'Parcelith acts as a principal buyer for its own account, not as a real estate broker. A direct sale to Parcelith does not include a brokerage commission. Any transaction-specific costs are stated in the written agreement.'],
-              ['How quickly will I receive an offer?', 'We target an initial desktop review within 48 hours after receiving sufficient property information. More complex sites may require additional research before terms can be provided.'],
-              ['What should builders include in a buy box?', 'Include target markets, product type, lot dimensions, zoning preferences, price range, annual volume, utility requirements, and any underwriting thresholds that determine fit.'],
-              ['Does an initial site review guarantee development approval?', 'No. Our review is preliminary and informational. Buyers must conduct independent due diligence and confirm zoning, utilities, environmental conditions, title, access, and development feasibility with qualified professionals and governing authorities.'],
-            ].map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}<span>+</span></summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
         <section className="offer section-pad" id="offer">
           <div className="offer-copy">
             <p className="eyebrow"><span /> Confidential parcel review</p>
@@ -1107,7 +1084,28 @@ setBuilderSubmitting(true)
             </form>
           )}
         </section>
-
+        <section className="faq section-pad" id="faq">
+          <div className="faq-heading">
+            <p className="eyebrow"><span /> Frequently asked questions</p>
+            <h2>Useful answers,<br /><em>before we begin.</em></h2>
+            <p>Have a question that is not covered here? Contact our acquisitions or disposition desk directly.</p>
+          </div>
+          <div className="faq-list">
+            {[
+              ['Where does Parcelith acquire land?', 'We evaluate land opportunities throughout the United States. Acquisition interest depends on property type, market fundamentals, access, utilities, zoning context, and current buyer demand.'],
+              ['What types of property do you consider?', 'We consider infill residential lots, teardown properties, acreage, assemblages, and other sites with residential or development potential.'],
+              ['Do landowners pay commissions or fees?', 'Parcelith acts as a principal buyer for its own account, not as a real estate broker. A direct sale to Parcelith does not include a brokerage commission. Any transaction-specific costs are stated in the written agreement.'],
+              ['How quickly will I receive an offer?', 'We target an initial desktop review within 48 hours after receiving sufficient property information. More complex sites may require additional research before terms can be provided.'],
+              ['What should builders include in a buy box?', 'Include target markets, product type, lot dimensions, zoning preferences, price range, annual volume, utility requirements, and any underwriting thresholds that determine fit.'],
+              ['Does an initial site review guarantee development approval?', 'No. Our review is preliminary and informational. Buyers must conduct independent due diligence and confirm zoning, utilities, environmental conditions, title, access, and development feasibility with qualified professionals and governing authorities.'],
+            ].map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}<span>+</span></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
 
      <footer style={{ paddingTop: '1.75rem', paddingBottom: '1rem' }}>
