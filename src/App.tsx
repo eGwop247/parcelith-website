@@ -405,7 +405,7 @@ useEffect(() => {
     )
     return () => window.clearInterval(timer)
   }, [])
-
+    const A2P_LOG_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyOw7lGlhqSQvaUGHMw0OKeCQfupJlyVEt1KNvzJqKwJ_62_O28yZ89lFDKSXCfmHMzqA/exec';
     const submitLandowner = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (landownerSubmitting) return
@@ -426,14 +426,40 @@ useEffect(() => {
       details: getVal('details'),
     }
 
-    try {
-      await fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
+   try {
+      const requests = [
+          fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }),
+      ];
+
+      if (payload.phone.trim()) {
+        requests.push(
+          fetch(A2P_LOG_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              record_type: 'OPT_IN',
+              phone_e164: payload.phone,
+              contact_id: payload.email,
+              form_or_source: 'Confidential Parcel Review',
+              sms_checkbox_checked: landownerSmsConsent,
+              disclosure_version_id: 'DISC-V1.0',
+              disclosure_text_snapshot:
+                'I agree to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry. Message frequency varies. Message & data rates may apply. Reply STOP to opt out, Reply HELP for help. Consent is not a condition of purchase.',
+            }),
+          })
+        );
+      }
+
+      await Promise.all(requests);
       setLandownerSubmitted(true)
+
+
             if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', 'generate_lead', {
           event_category: 'form',
@@ -491,13 +517,38 @@ setBuilderSubmitting(true)
     }
 
     try {
-      await fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
+      const requests = [
+        fetch('https://script.google.com/macros/s/AKfycby_g66cGe5ulnNiKMUJM6uCcHRJ6XDeO5WD9wwGTv4HZi28O_mjhCTR7V01aRpHBzuQ/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }),
+      ];
+
+      if (payload.directPhone.trim()) {
+        requests.push(
+          fetch(A2P_LOG_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              record_type: 'OPT_IN',
+              phone_e164: payload.directPhone,
+              contact_id: payload.workEmail,
+              form_or_source: 'Builder & Buyer Onboarding',
+              sms_checkbox_checked: builderSmsConsent,
+              disclosure_version_id: 'DISC-V1.0',
+              disclosure_text_snapshot:
+                'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and acquisition opportunities. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or Reply HELP for help. Consent is not a condition of purchase.',
+            }),
+          })
+        );
+      }
+
+      await Promise.all(requests);
       setBuilderSubmitted(true)
+
            if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', 'generate_lead', {
           event_category: 'form',
