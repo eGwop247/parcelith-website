@@ -622,7 +622,14 @@ setBuilderSubmitting(true)
         <section className="process section-pad" id="process">
           <div className="process-intro">
             <p className="eyebrow light"><span /> A clear route to closing</p>
-            <h2>From parcel to<br /><em>possibility.</em></h2>
+         <h2 data-wg-notranslate="">
+            {lang === 'es' ? (
+              <>De un paquete a una<br /><em>posibilidad.</em></>
+            ) : (
+              <>From parcel to<br /><em>possibility.</em></>
+            )}
+          </h2>
+
             <p>Our process is designed to surface important questions early and keep every party informed.</p>
           </div>
           <div className="process-steps">
