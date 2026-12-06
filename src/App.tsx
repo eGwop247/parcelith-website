@@ -1189,12 +1189,12 @@ setBuilderSubmitting(true)
           </p>
           <h4>2. How We Use Your Information</h4>
           <p>
-            We use your information to evaluate land and real estate opportunities, match acquisition criteria with available properties, and communicate with you via email, phone, or SMS/text messages.
+          We use buyer and seller lead information solely to evaluate land and real estate opportunities, match acquisition criteria with available properties, and communicate directly with you via email, phone, or SMS/text messages. We do not sell, rent, or distribute buyer or seller lead data to third parties.
           </p>
           <h4>3. Mobile Information &amp; SMS Non-Sharing Policy</h4>
           <p>
             <strong>
-              No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+          No mobile information, mobile numbers, or SMS opt-in data will be shared with or sold to third parties or affiliates for marketing, promotional, or lead-selling purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
             </strong>
           </p>
           <h4>4. Opt-Out &amp; Your Choices</h4>
