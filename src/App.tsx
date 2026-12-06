@@ -538,9 +538,10 @@ setBuilderSubmitting(true)
               contact_id: payload.workEmail,
               form_or_source: 'Builder & Buyer Onboarding',
               sms_checkbox_checked: builderSmsConsent,
-              disclosure_version_id: 'DISC-V1.0',
-              disclosure_text_snapshot:
-                'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and acquisition opportunities. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or Reply HELP for help. Consent is not a condition of purchase.',
+disclosure_version_id: 'DISC-V1.1',
+disclosure_text_snapshot:
+  'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our Privacy Policy and Terms of Service.',
+
             }),
           })
         );
@@ -939,11 +940,34 @@ setBuilderSubmitting(true)
       style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
     />
 <span>
-  I agree to receive SMS/text alerts from Parcelith Capital Group LLC
-  regarding matching land deals and acquisition opportunities. Message
-  frequency varies. Message &amp; data rates may apply. Reply STOP to opt
-  out or Reply HELP for Help. Consent is not a condition of purchase.
+  I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our{' '}
+  <a
+    href="/privacy-policy"
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalModal('privacy');
+    }}
+    style={{ textDecoration: 'underline', color: 'inherit' }}
+  >
+    Privacy Policy
+  </a>{' '}
+  and{' '}
+  <a
+    href="/terms-of-service"
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalModal('terms');
+    }}
+    style={{ textDecoration: 'underline', color: 'inherit' }}
+  >
+    Terms of Service
+  </a>
+  .
 </span>
+
+
 
   </label>
 
@@ -1082,12 +1106,33 @@ setBuilderSubmitting(true)
     onChange={(e) => setLandownerSmsConsent(e.target.checked)}
     style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
   />
-  <span>
-    I agree to receive transactional and opportunity-related SMS/text messages
-    from Parcelith Capital Group LLC regarding my parcel inquiry. Message
-    frequency varies. Message &amp; data rates may apply. Reply STOP to opt
-    out, Reply HELP for Help. Consent is not a condition of purchase.
-  </span>
+<span>
+  I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out, Reply HELP for help. Consent is not a condition of purchase. View our{' '}
+  <a
+    href="/privacy-policy"
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalModal('privacy');
+    }}
+    style={{ textDecoration: 'underline', color: 'inherit' }}
+  >
+    Privacy Policy
+  </a>{' '}
+  and{' '}
+  <a
+    href="/terms-of-service"
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalModal('terms');
+    }}
+    style={{ textDecoration: 'underline', color: 'inherit' }}
+  >
+    Terms of Service
+  </a>.
+</span>
+
 </label>
 
 {/* Checkbox 2: Separate Terms & Privacy Agreement */}
