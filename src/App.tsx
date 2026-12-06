@@ -1087,7 +1087,7 @@ setBuilderSubmitting(true)
      <footer style={{ paddingTop: '1.75rem', paddingBottom: '1rem' }}>
         <div className="footer-top">
           <div data-wg-notranslate=""><Logo /></div>
-          <p>We find the land.<br />Builders create the future.</p>
+          <p style={{ fontSize: '115%', lineHeight: 1.2 }}>We find the land.<br />Builders create the future.</p>
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
         <div className="footer-grid">
