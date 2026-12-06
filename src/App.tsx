@@ -967,8 +967,6 @@ disclosure_text_snapshot:
   .
 </span>
 
-
-
   </label>
 
   {/* Checkbox 2: Separate Terms & Privacy Agreement */}
