@@ -599,7 +599,6 @@ setBuilderSubmitting(true)
               <ul>
                 <li>As-is purchase with zero realtor commissions</li>
                 <li>Standard title &amp; closing costs covered</li>
-                <li>Municipal code &amp; tax lien payoffs handled at closing</li>
                 <li>Flexible closing timelines &amp; one point of contact</li>
               </ul>
 
