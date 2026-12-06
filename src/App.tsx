@@ -202,45 +202,17 @@ function ConstructionTitle() {
   const [lang, setLang] = useState<'en' | 'es'>('en');
   const ref = useRef<HTMLHeadingElement>(null);
 
-    useEffect(() => {
-      const syncLang = (newLang?: string) => {
-        const w = (window as any).Weglot;
-        const current =
-          (typeof newLang === 'string' && newLang) ||
-          w?.getCurrentLang?.() ||
-          document.documentElement.lang?.slice(0, 2);
-        setLang(current === 'es' ? 'es' : 'en');
-      };
-
-      syncLang();
-
-      let attached = false;
-      const tryAttach = () => {
-        const w = (window as any).Weglot;
-        if (!attached && w && typeof w.on === 'function') {
-          w.on('languageChanged', syncLang);
-          syncLang();
-          attached = true;
-        }
-      };
-
-      tryAttach();
-      const poll = window.setInterval(() => {
-        tryAttach();
-        if (attached) window.clearInterval(poll);
-      }, 250);
-
-      const htmlObserver = new MutationObserver(() => syncLang());
-      htmlObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['lang'],
-      });
-
-      return () => {
-        window.clearInterval(poll);
-        htmlObserver.disconnect();
-      };
-    }, []);
+  useEffect(() => {
+    const w = (window as any).Weglot;
+    const syncLang = () => {
+      const current = w?.getCurrentLang?.();
+      setLang(current === 'es' ? 'es' : 'en');
+    };
+    syncLang();
+    if (typeof w?.on === 'function') {
+      w.on('languageChanged', syncLang);
+    }
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -253,7 +225,7 @@ function ConstructionTitle() {
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
-  }, []);
+    }, [lang]);
 
   useEffect(() => {
     if (!inView) return;
