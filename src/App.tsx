@@ -203,9 +203,10 @@ function ConstructionTitle() {
   const ref = useRef<HTMLHeadingElement>(null);
 
     useEffect(() => {
-      const syncLang = () => {
+      const syncLang = (newLang?: string) => {
         const w = (window as any).Weglot;
         const current =
+          (typeof newLang === 'string' && newLang) ||
           w?.getCurrentLang?.() ||
           document.documentElement.lang?.slice(0, 2);
         setLang(current === 'es' ? 'es' : 'en');
@@ -229,7 +230,7 @@ function ConstructionTitle() {
         if (attached) window.clearInterval(poll);
       }, 250);
 
-      const htmlObserver = new MutationObserver(syncLang);
+      const htmlObserver = new MutationObserver(() => syncLang());
       htmlObserver.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ['lang'],
