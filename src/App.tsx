@@ -857,7 +857,7 @@ setBuilderSubmitting(true)
   I agree to receive SMS/text alerts from Parcelith Capital Group LLC
   regarding matching land deals and acquisition opportunities. Message
   frequency varies. Message &amp; data rates may apply. Reply STOP to opt
-  out or Reply HELP for help. Consent is not a condition of purchase.
+  out or Reply HELP for Help. Consent is not a condition of purchase.
 </span>
 
   </label>
@@ -1017,7 +1017,7 @@ setBuilderSubmitting(true)
     I agree to receive transactional and opportunity-related SMS/text messages
     from Parcelith Capital Group LLC regarding my parcel inquiry. Message
     frequency varies. Message &amp; data rates may apply. Reply STOP to opt
-    out, Reply HELP for help. Consent is not a condition of purchase.
+    out, Reply HELP for Help. Consent is not a condition of purchase.
   </span>
 </label>
 
@@ -1199,7 +1199,7 @@ setBuilderSubmitting(true)
           </p>
           <h4>4. Opt-Out &amp; Your Choices</h4>
           <p>
-            You may opt out of SMS messages at any time by replying <strong>STOP</strong> to any message, or reply <strong>HELP</strong> for assistance. To unsubscribe from emails, use the unsubscribe link or contact us directly.
+          You may opt out of SMS messages at any time by replying <strong>STOP</strong> to any message, or reply <strong>HELP</strong> for Help. Message frequency varies. To unsubscribe from emails, use the unsubscribe link or contact us directly.
           </p>
           <h4>5. Contact Us</h4>
           <p>
@@ -1219,7 +1219,7 @@ setBuilderSubmitting(true)
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
           <p>
-          By checking the SMS consent box on our forms, you consent to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC, including via automated technology. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or Reply HELP for support at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages.
+          Reply STOP to cancel or Reply HELP for Help at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages.
         </p>
           <h4>3. Intellectual Property &amp; Governing Law</h4>
           <p>
