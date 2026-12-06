@@ -282,7 +282,7 @@ function ConstructionTitle() {
       </span>
     ));
 
-  return (
+   return (
     <h2
       ref={ref}
       data-wg-notranslate=""
