@@ -449,9 +449,10 @@ useEffect(() => {
               contact_id: payload.email,
               form_or_source: 'Confidential Parcel Review',
               sms_checkbox_checked: landownerSmsConsent,
-              disclosure_version_id: 'DISC-V1.0',
-              disclosure_text_snapshot:
-                'I agree to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.',
+             disclosure_version_id: 'DISC-V1.1',
+             disclosure_text_snapshot:
+  'I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our Privacy Policy and Terms of Service.',
+
             }),
           })
         );
