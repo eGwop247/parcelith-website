@@ -451,7 +451,7 @@ useEffect(() => {
               sms_checkbox_checked: landownerSmsConsent,
               disclosure_version_id: 'DISC-V1.0',
               disclosure_text_snapshot:
-                'I agree to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry. Message frequency varies. Message & data rates may apply. Reply STOP to opt out, Reply HELP for help. Consent is not a condition of purchase.',
+                'I agree to receive transactional and opportunity-related SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.',
             }),
           })
         );
@@ -879,7 +879,7 @@ disclosure_text_snapshot:
               <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
               <div className="field"><label htmlFor="firm">Builder / investment firm *</label><input id="firm" required placeholder="Company name" /></div>
               <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
-              <div className="field"><label htmlFor="builder-phone">Direct phone (OPTIONAL)</label><input id="builder-phone" type="tel" placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="builder-phone">Direct phone {builderSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="builder-phone" type="tel" required={builderSmsConsent} placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
               <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
               <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
@@ -1120,7 +1120,7 @@ disclosure_text_snapshot:
               <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
               <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
               <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number (OPTIONAL)</label><input id="phone" type="tel" placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="phone">Phone number {landownerSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="phone" type="tel" required={landownerSmsConsent} placeholder="(000) 000-0000" /></div>
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
@@ -1146,7 +1146,7 @@ disclosure_text_snapshot:
     style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
   />
 <span>
-  I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out, Reply HELP for help. Consent is not a condition of purchase. View our{' '}
+  I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our{' '}
   <a
     href="/privacy-policy"
     onClick={(e) => {
