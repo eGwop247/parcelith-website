@@ -900,7 +900,7 @@ disclosure_text_snapshot:
         textAlign: 'left',
       }}
     >
-      + Attach existing buy box (PDF, DOC, or DOCX — optional)
+      + Attach existing buy box (PDF, DOC, or DOCX) (optional)
     </button>
   ) : (
     <>
