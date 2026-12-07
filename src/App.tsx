@@ -881,9 +881,72 @@ disclosure_text_snapshot:
               <div className="field"><label htmlFor="firm">Builder / investment firm *</label><input id="firm" required placeholder="Company name" /></div>
               <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
               <div className="field"><label htmlFor="builder-phone">Direct phone {builderSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="builder-phone" type="tel" required={builderSmsConsent} placeholder="(000) 000-0000" /></div>
-              <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
+<div className="field full">
+  <label htmlFor="markets">Target acquisition markets *</label>
+  <input id="markets" required placeholder="Counties, cities, or tap quick options below" />
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+    {['Florida', 'Southeast', 'Texas', 'Midwest', 'Nationwide (ex. IL, OK, SC)'].map((market) => (
+      <button
+        key={market}
+        type="button"
+        onClick={() => {
+          const el = document.getElementById('markets') as HTMLInputElement | null;
+          if (!el) return;
+          const parts = el.value.split(',').map((s) => s.trim()).filter(Boolean);
+          el.value = parts.includes(market)
+            ? parts.filter((p) => p !== market).join(', ')
+            : [...parts, market].join(', ');
+        }}
+        style={{
+          padding: '4px 10px',
+          borderRadius: '999px',
+          border: '1px solid currentColor',
+          background: 'transparent',
+          color: 'inherit',
+          fontSize: '0.8rem',
+          cursor: 'pointer',
+          opacity: 0.85,
+        }}
+      >
+        + {market}
+      </button>
+    ))}
+  </div>
+</div>
+
               <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
-              <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
+<div className="field">
+  <label htmlFor="volume">Target price range &amp; annual volume</label>
+  <input id="volume" placeholder="Example: $100k-$500k / 20 lots per year" />
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+    {['1–5 lots/yr', '5–20 lots/yr', '20+ lots/yr', '$50k–$250k/lot', '$250k+/lot'].map((preset) => (
+      <button
+        key={preset}
+        type="button"
+        onClick={() => {
+          const el = document.getElementById('volume') as HTMLInputElement | null;
+          if (!el) return;
+          const parts = el.value.split(' · ').map((s) => s.trim()).filter(Boolean);
+          el.value = parts.includes(preset)
+            ? parts.filter((p) => p !== preset).join(' · ')
+            : [...parts, preset].join(' · ');
+        }}
+        style={{
+          padding: '4px 10px',
+          borderRadius: '999px',
+          border: '1px solid currentColor',
+          background: 'transparent',
+          color: 'inherit',
+          fontSize: '0.8rem',
+          cursor: 'pointer',
+          opacity: 0.85,
+        }}
+      >
+        + {preset}
+      </button>
+    ))}
+  </div>
+</div>
 
 <div className="field full upload-field">
   {!showBuyBoxUpload && !buyBoxFileName ? (
