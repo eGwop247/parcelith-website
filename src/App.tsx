@@ -334,6 +334,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false); const [animateW, setAnimateW] = useState(false);
   const builderHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const [builderVisible, setBuilderVisible] = useState(false);
+  const [showBuyBoxUpload, setShowBuyBoxUpload] = useState(false);
 
   useEffect(() => {
     const el = builderHeadingRef.current;
@@ -882,41 +883,81 @@ disclosure_text_snapshot:
               <div className="field full"><label htmlFor="markets">Target acquisition markets *</label><input id="markets" required placeholder="Counties, cities, or ZIP codes" /></div>
               <div className="field"><label htmlFor="product">Preferred product type *</label><select id="product" required defaultValue=""><option value="" disabled>Select a product type</option><option>Single-family infill lots</option><option>Townhome / duplex parcels</option><option>Multi-lot assemblages</option><option>Acreage / development tracts</option><option>Capital / joint-venture equity</option></select></div>
               <div className="field"><label htmlFor="volume">Target price range & annual volume</label><input id="volume" placeholder="Example: $100k–$500k / 20 lots" /></div>
-                              <div className="field full upload-field">
-                  <label htmlFor="buy-box">Upload your buy box</label>
-                  <div className="upload-control">
-                    <strong>{buyBoxFileName ? `Selected: ${buyBoxFileName}` : 'Choose your buy box document'}</strong>
-                    <span>{buyBoxFileName ? 'Click to replace file or drag a new file here' : 'or drag a file here'}</span>
-                    <input
-                      id="buy-box"
-                      type="file"
-                      accept=".pdf,.doc,.docx"
-                      onChange={(e) => {
-                        const f = e.target.files?.item(0)
-                        setBuyBoxFileName(f ? f.name : '')
-                      }}
-                    />
-                    <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
-                  </div>
-                  {buyBoxFileName && (
-                    <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.875rem' }}>
-                      <span>Attached: <strong>{buyBoxFileName}</strong></span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setBuyBoxFileName('')
-                          const input = document.getElementById('buy-box') as HTMLInputElement | null
-                          if (input) input.value = ''
-                        }}
-                        style={{ background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', color: 'inherit' }}
-                      >
-                        Remove file
-                      </button>
-                    </div>
-                  )}
-                </div>
 
-              
+<div className="field full upload-field">
+  {!showBuyBoxUpload && !buyBoxFileName ? (
+    <button
+      type="button"
+      onClick={() => setShowBuyBoxUpload(true)}
+      style={{
+        background: 'none',
+        border: 'none',
+        padding: 0,
+        textDecoration: 'underline',
+        cursor: 'pointer',
+        font: 'inherit',
+        color: 'inherit',
+        textAlign: 'left',
+      }}
+    >
+      + Attach existing buy box PDF (optional)
+    </button>
+  ) : (
+    <>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <label htmlFor="buy-box">Upload your buy box</label>
+        {!buyBoxFileName && (
+          <button
+            type="button"
+            onClick={() => setShowBuyBoxUpload(false)}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              textDecoration: 'underline',
+              cursor: 'pointer',
+              font: 'inherit',
+              color: 'inherit',
+              fontSize: '0.875rem',
+            }}
+          >
+            Hide
+          </button>
+        )}
+      </div>
+      <div className="upload-control">
+        <strong>{buyBoxFileName ? `Selected: ${buyBoxFileName}` : 'Choose your buy box document'}</strong>
+        <span>{buyBoxFileName ? 'Click to replace file or drag a new file here' : 'or drag a file here'}</span>
+        <input
+          id="buy-box"
+          type="file"
+          accept=".pdf,.doc,.docx"
+          onChange={(e) => {
+            const f = e.target.files?.item(0);
+            setBuyBoxFileName(f ? f.name : '');
+          }}
+        />
+        <small>PDF, DOC, or DOCX · Maximum 15 MB</small>
+      </div>
+      {buyBoxFileName && (
+        <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.875rem' }}>
+          <span>Attached: <strong>{buyBoxFileName}</strong></span>
+          <button
+            type="button"
+            onClick={() => {
+              setBuyBoxFileName('');
+              const input = document.getElementById('buy-box') as HTMLInputElement | null;
+              if (input) input.value = '';
+            }}
+            style={{ background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', color: 'inherit' }}
+          >
+            Remove file
+          </button>
+        </div>
+      )}
+    </>
+  )}
+</div>
 
 <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
   {/* Checkbox 1: Standalone, Optional SMS Consent */}
