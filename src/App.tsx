@@ -661,7 +661,7 @@ disclosure_text_snapshot:
             <article className="path-card builder-card" id="builders">
               <div className="card-number">02</div>
               <MiniIcon type="builder" />
-              <p className="card-kicker">For builders & capital partners</p>
+              <p className="card-kicker">For builders & development partners</p>
               <h3>Access sites that match how you build.</h3>
               <p>Share your buy box and receive relevant off-market opportunities screened against practical development criteria.</p>
               <ul>
@@ -1145,7 +1145,7 @@ disclosure_text_snapshot:
             )}
           </h2>
 
-            <p>Parcelith Capital Group is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and capital partners to create a more disciplined path from off-market parcel to development opportunity.</p>
+            <p>Parcelith Capital Group LLC is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and development partners to create a more disciplined path from off-market parcel to development opportunity.</p>
             <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
           </div>
          <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
