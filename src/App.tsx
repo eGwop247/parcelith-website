@@ -878,7 +878,7 @@ disclosure_text_snapshot:
           ) : (
             <form className="builder-form" onSubmit={submitBuilder}>
               <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
-              <div className="field"><label htmlFor="firm">Builder / investment firm *</label><input id="firm" required placeholder="Company name" /></div>
+              <div className="field"><label htmlFor="firm">Builder / acquisition firm *</label><input id="firm" required placeholder="Company name" /></div>
               <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
               <div className="field"><label htmlFor="builder-phone">Direct phone {builderSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="builder-phone" type="tel" required={builderSmsConsent} placeholder="(000) 000-0000" /></div>
 <div className="field full">
