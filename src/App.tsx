@@ -1338,7 +1338,7 @@ disclosure_text_snapshot:
             id="legal"
             style={{ gap: '0.55rem 1.5rem', marginTop: '0.65rem', paddingTop: '0.65rem', fontSize: '0.7rem', lineHeight: 1.35 }}
           >
-            <p style={{ margin: 0 }}><strong>Principal Buyer &amp; Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
+            <p style={{ margin: 0 }}><strong>Principal Buyer &amp; Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC is a land acquisitions and real estate consulting firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
             <p style={{ margin: 0 }}><strong>Due Diligence Notice:</strong> Property information and initial site reviews are preliminary and do not guarantee zoning, utility availability, environmental condition, title status, development feasibility, or governmental approval. Each party should perform independent due diligence with qualified professionals.</p>
             <p style={{ margin: 0, gridColumn: '1 / -1' }}><strong>Communications Consent:</strong> Where consent is provided, Parcelith Capital Group LLC may contact you by email or phone call regarding your inquiry. SMS/text messages are only sent if you explicitly opt in via the SMS consent checkbox on our forms. Message frequency varies. Message &amp; data rates may apply. Reply HELP for Help. Reply STOP to opt out. Consent is not a condition of any purchase or transaction.</p>
 
@@ -1348,7 +1348,7 @@ disclosure_text_snapshot:
 
               </p>
               <p style={{ margin: 0 }}>
-          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" data-wg-notranslate="">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" data-wg-notranslate="">(954) 546-2467</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
+          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" data-wg-notranslate="">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" data-wg-notranslate="">(954) 546-2467</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
               </p>
             </div>
           </div>
@@ -1468,7 +1468,7 @@ disclosure_text_snapshot:
           </p>
           <h4>1. Principal Buyer &amp; Informational Purpose</h4>
           <p>
-            Parcelith Capital Group LLC is a real estate investment and land acquisition firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
+            Parcelith Capital Group LLC is a land acquisitions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
           <p>
