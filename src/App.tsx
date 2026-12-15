@@ -1330,11 +1330,11 @@ disclosure_text_snapshot:
         </div>
         <div className="footer-grid">
         <div><span>Office</span><p translate="no" data-wg-notranslate="">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
-          <div>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
             <span>Contact</span>
             <a href="tel:+19545462467">(954) 546-2467</a>
             <a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '12px' }}>
+             <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', gap: '14px', marginTop: '12px', width: '100%' }}>
               <a
                 href="https://www.instagram.com/parcelithcapitalgroup/"
                 target="_blank"
