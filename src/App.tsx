@@ -1336,7 +1336,7 @@ disclosure_text_snapshot:
             <a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '12px' }}>
               <a
-                "https://www.instagram.com/parcelithcapitalgroup/"
+                href="https://www.instagram.com/parcelithcapitalgroup/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
