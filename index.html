@@ -17,17 +17,54 @@
     <meta property="og:description" content="We find the land. Builders create the future." />
     <meta property="og:url" content="https://www.parcelithcapitalgroup.com" />
     <meta property="og:type" content="website" />
-    <style>
-      .gt_float_switcher img {
-        display: none !important;
+
+        <style>
+      .gtranslate_wrapper {
+        position: fixed;
+        bottom: 14px;
+        right: 14px;
+        z-index: 9999;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #11382f;
+        border: 1px solid #4fd1b5;
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 10px;
+        line-height: 1;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
       }
-      .gt_float_switcher {
-        font-size: 12px !important;
-        border-radius: 6px !important;
+
+      .gtranslate_wrapper a.glink {
+        color: #ffffff !important;
+        text-decoration: none !important;
+        opacity: 0.65;
+        transition: opacity 0.2s, color 0.2s;
       }
-      .gt_float_switcher .gt-selected .gt-current-lang,
-      .gt_float_switcher .gt_options a {
-        padding: 5px 8px !important;
+
+      .gtranslate_wrapper a.glink.gt-current-lang,
+      .gtranslate_wrapper a.glink:hover {
+        color: #4fd1b5 !important;
+        opacity: 1;
+      }
+
+      .gtranslate_wrapper a.glink:first-of-type::after {
+        content: "/";
+        margin-left: 4px;
+        color: rgba(255, 255, 255, 0.4);
+        pointer-events: none;
+      }
+
+      .gtranslate_wrapper a.glink[data-gt-lang="es"] {
+        font-size: 0 !important;
+      }
+
+      .gtranslate_wrapper a.glink[data-gt-lang="es"]::before {
+        content: "SP";
+        font-size: 10px;
       }
     </style>
 
@@ -51,7 +88,7 @@
         "float_switcher_open_direction": "top"
       };
     </script>
-<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+<script src="https://cdn.gtranslate.net/widgets/latest/lc.js" defer></script>
     
   </body>
 </html>
