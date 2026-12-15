@@ -43,18 +43,26 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
   const [lang, setLang] = useState<'en' | 'es'>('en');
 
   useEffect(() => {
-    const w = (window as any).Weglot;
-    if (!w) return;
-
-    const syncLang = (newLang?: string) => {
-      const current = newLang || (typeof w.getCurrentLang === 'function' ? w.getCurrentLang() : 'en');
-      setLang(current === 'es' ? 'es' : 'en');
+    const syncLang = () => {
+      const htmlLang = document.documentElement.lang?.toLowerCase() || '';
+      const isEs =
+        document.cookie.includes('googtrans=/en/es') ||
+        htmlLang.startsWith('es');
+      setLang(isEs ? 'es' : 'en');
     };
 
     syncLang();
-    if (typeof w.on === 'function') {
-      w.on('languageChanged', syncLang);
-    }
+    const observer = new MutationObserver(syncLang);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang', 'class'],
+    });
+    const timer = window.setInterval(syncLang, 400);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, []);
 
   const renderAnimatedText = (text: string) =>
@@ -89,12 +97,12 @@ function FitInHeading({ animateW }: { animateW: boolean }) {
     });
 
   return lang === 'es' ? (
-    <h2 data-wg-notranslate="">
+    <h2 className="notranslate">
       {renderAnimatedText('¿Dónde ')}
       <em>{renderAnimatedText('encajas?')}</em>
     </h2>
   ) : (
-    <h2 data-wg-notranslate="">
+    <h2 className="notranslate">
       {renderAnimatedText('Where do you ')}
       <em>{renderAnimatedText('fit in?')}</em>
     </h2>
@@ -120,15 +128,26 @@ function AnimatedTitle({
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const w = (window as any).Weglot;
     const syncLang = () => {
-      const current = w?.getCurrentLang?.();
-      setLang(current === 'es' ? 'es' : 'en');
+      const htmlLang = document.documentElement.lang?.toLowerCase() || '';
+      const isEs =
+        document.cookie.includes('googtrans=/en/es') ||
+        htmlLang.startsWith('es');
+      setLang(isEs ? 'es' : 'en');
     };
+
     syncLang();
-    if (typeof w?.on === 'function') {
-      w.on('languageChanged', syncLang);
-    }
+    const observer = new MutationObserver(syncLang);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang', 'class'],
+    });
+    const timer = window.setInterval(syncLang, 400);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -181,13 +200,13 @@ function AnimatedTitle({
     ));
 
   return lang === 'es' ? (
-    <h2 ref={ref} data-wg-notranslate="">
+    <h2 ref={ref} className="notranslate">
       {renderAnimatedText(esMain)}
       {inlineEm ? '\u00A0' : <br />}
       <em>{renderAnimatedText(esEm)}</em>
     </h2>
   ) : (
-    <h2 ref={ref} data-wg-notranslate="">
+    <h2 ref={ref} className="notranslate">
       {renderAnimatedText(enMain)}
       {inlineEm ? '\u00A0' : <br />}
       <em>{renderAnimatedText(enEm)}</em>
@@ -203,15 +222,26 @@ function ConstructionTitle() {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const w = (window as any).Weglot;
     const syncLang = () => {
-      const current = w?.getCurrentLang?.();
-      setLang(current === 'es' ? 'es' : 'en');
+      const htmlLang = document.documentElement.lang?.toLowerCase() || '';
+      const isEs =
+        document.cookie.includes('googtrans=/en/es') ||
+        htmlLang.startsWith('es');
+      setLang(isEs ? 'es' : 'en');
     };
+
     syncLang();
-    if (typeof w?.on === 'function') {
-      w.on('languageChanged', syncLang);
-    }
+    const observer = new MutationObserver(syncLang);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang', 'class'],
+    });
+    const timer = window.setInterval(syncLang, 400);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -258,7 +288,7 @@ function ConstructionTitle() {
     <h2
       key={lang}
       ref={ref}
-      data-wg-notranslate=""
+      className="notranslate"
       className={`construction-title phase-${phase}`}
       aria-label={
         lang === 'es'
@@ -386,17 +416,27 @@ useEffect(() => {
     const [lang, setLang] = useState<'en' | 'es'>('en');
 
   useEffect(() => {
-    const w = (window as any).Weglot;
     const syncLang = () => {
-      const current = w?.getCurrentLang?.();
-      setLang(current === 'es' ? 'es' : 'en');
+      const htmlLang = document.documentElement.lang?.toLowerCase() || '';
+      const isEs =
+        document.cookie.includes('googtrans=/en/es') ||
+        htmlLang.startsWith('es');
+      setLang(isEs ? 'es' : 'en');
     };
-    syncLang();
-    if (typeof w?.on === 'function') {
-      w.on('languageChanged', syncLang);
-    }
-  }, []);
 
+    syncLang();
+    const observer = new MutationObserver(syncLang);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang', 'class'],
+    });
+    const timer = window.setInterval(syncLang, 400);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -590,7 +630,7 @@ disclosure_text_snapshot:
       `}</style>
 
       <header className="site-header">
-        <div data-wg-notranslate=""><Logo /></div>
+        <div className="notranslate"><Logo /></div>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
           <a href="#process" onClick={() => setMenuOpen(false)}>How it works</a>
           <a href="#landowners" onClick={() => setMenuOpen(false)}>For Landowners</a>
@@ -677,7 +717,7 @@ disclosure_text_snapshot:
         <section className="process section-pad" id="process">
           <div className="process-intro">
             <p className="eyebrow light"><span /> A clear route to closing</p>
-         <h2 data-wg-notranslate="">
+         <h2 className="notranslate">
             {lang === 'es' ? (
               <>De un paquete a una<br /><em>posibilidad.</em></>
             ) : (
@@ -779,7 +819,7 @@ disclosure_text_snapshot:
 
           <h2
             ref={builderHeadingRef}
-            data-wg-notranslate=""
+            className="notranslate"
             className={`uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
             aria-label={lang === 'es' ? 'Cuéntanos qué estás buscando.' : "Tell us what you're looking for."}
           >
@@ -1137,7 +1177,7 @@ disclosure_text_snapshot:
         <section className="about section-pad" id="about">
           <div className="about-copy">
             <p className="eyebrow light"><span /> About Parcelith</p>
-                     <h2 data-wg-notranslate="">
+                     <h2 className="notranslate">
             {lang === 'es' ? (
               <>Construido en torno al<br /><em>terreno mismo.</em></>
             ) : (
@@ -1324,12 +1364,12 @@ disclosure_text_snapshot:
 
      <footer style={{ paddingTop: '1.75rem', paddingBottom: '1rem' }}>
         <div className="footer-top">
-          <div data-wg-notranslate=""><Logo /></div>
+          <div className="notranslate"><Logo /></div>
           <p style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.3rem)', lineHeight: 1.15 }}>We find the land.<br />Builders create the future.</p>
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
         <div className="footer-grid">
-        <div><span>Office</span><p translate="no" data-wg-notranslate="">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
+        <div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
             <span>Contact</span>
             <a href="tel:+19545462467">(954) 546-2467</a>
@@ -1400,17 +1440,17 @@ disclosure_text_snapshot:
 
             <div style={{ gridColumn: '1 / -1', marginTop: '0.25rem', paddingTop: '0.55rem', borderTop: '1px solid rgba(255, 255, 255, 0.15)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '0.55rem 1.5rem' }}>
               <p style={{ margin: 0 }}>
-                <strong>Privacy Policy (Effective November 2026):</strong> Parcelith Capital Group LLC collects contact and property information you voluntarily provide through our forms (name, company name, email address, phone number, property address or parcel folio ID, and acquisition criteria). We use buyer and seller lead information solely to evaluate land and real estate opportunities, match acquisition criteria with available properties, and communicate directly with you via email, phone, or SMS/text messages. We do not sell, rent, or distribute buyer or seller lead data to third parties. <strong>Mobile Information &amp; SMS Non-Sharing Policy:</strong> No mobile information, mobile numbers, or SMS opt-in data will be shared with or sold to third parties or affiliates for marketing, promotional, or lead-selling purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties. You may opt out of SMS messages at any time by replying STOP to any message, or reply HELP for Help. Message frequency varies. Contact: Parcelith Capital Group LLC, 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301 · <a href="mailto:acquisitions@parcelithcapitalgroup.com" translate="no" data-wg-notranslate="">acquisitions@parcelithcapitalgroup.com</a>
+                <strong>Privacy Policy (Effective November 2026):</strong> Parcelith Capital Group LLC collects contact and property information you voluntarily provide through our forms (name, company name, email address, phone number, property address or parcel folio ID, and acquisition criteria). We use buyer and seller lead information solely to evaluate land and real estate opportunities, match acquisition criteria with available properties, and communicate directly with you via email, phone, or SMS/text messages. We do not sell, rent, or distribute buyer or seller lead data to third parties. <strong>Mobile Information &amp; SMS Non-Sharing Policy:</strong> No mobile information, mobile numbers, or SMS opt-in data will be shared with or sold to third parties or affiliates for marketing, promotional, or lead-selling purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties. You may opt out of SMS messages at any time by replying STOP to any message, or reply HELP for Help. Message frequency varies. Contact: Parcelith Capital Group LLC, 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301 · <a href="mailto:acquisitions@parcelithcapitalgroup.com" translate="no" className="notranslate">acquisitions@parcelithcapitalgroup.com</a>
 
               </p>
               <p style={{ margin: 0 }}>
-          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" data-wg-notranslate="">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" data-wg-notranslate="">(954) 546-2467</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
+          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" className="notranslate">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" className="notranslate">(954) 546-2467</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
               </p>
             </div>
           </div>
 
         <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-  <span data-wg-notranslate="">Parcelith Capital Group LLC • All rights reserved.</span>
+  <span className="notranslate">Parcelith Capital Group LLC • All rights reserved.</span>
   <div style={{ display: 'flex', gap: '1.5rem' }}>
     <a
       href="/privacy-policy"
