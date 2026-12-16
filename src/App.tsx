@@ -288,8 +288,8 @@ function ConstructionTitle() {
     <h2
       key={lang}
       ref={ref}
-      className="notranslate"
-      className={`construction-title phase-${phase}`}
+      className={`notranslate construction-title phase-${phase}`}
+      translate="no"
       aria-label={
         lang === 'es'
           ? 'Cuéntanos qué estás buscando.'
