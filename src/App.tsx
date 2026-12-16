@@ -906,7 +906,7 @@ disclosure_text_snapshot:
 <p>Start with the property address or folio number. No call centers or auto-dialers—our acquisitions team personally completes an initial desktop review and follows up directly.</p>
 <div className="contact-details">
   <a href="tel:+19545462467">(954) 546-2467</a>
-  <a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
+  <a href="mailto:acquisitions@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
 </div>
 
           </div>
@@ -915,7 +915,7 @@ disclosure_text_snapshot:
               <span>Submission prepared</span>
               <h3>Thank you for sharing your parcel.</h3>
               <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
-              <a className="button button-dark" href="mailto:info@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
+              <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
             </div>
           ) : (
             <form onSubmit={submitLandowner}>
