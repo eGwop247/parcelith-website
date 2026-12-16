@@ -718,7 +718,14 @@ disclosure_text_snapshot:
         <div className="section-heading">
           <div>
             <p className="eyebrow"><span /> Common seller situations</p>
-            <h2>Turn an unwanted parcel into a clean, simple sale.</h2>
+<AnimatedTitle
+  enMain="Turn an unwanted parcel into a clean, simple sale."
+  enEm=""
+  esMain="Convierta un terreno no deseado en una venta limpia y sencilla."
+  esEm=""
+  inlineEm={true}
+/>
+
           </div>
           <p>
             Whether you inherited vacant acreage or want to offload a lot with back taxes, Parcelith Capital Group LLC handles the due diligence and title coordination.
