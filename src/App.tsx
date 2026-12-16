@@ -1253,11 +1253,12 @@ disclosure_text_snapshot:
   inlineEm
 />
 
-            <p>Start with the property address or folio number. Our acquisitions team will complete an initial desktop review and follow up directly.</p>
-            <div className="contact-details">
-              <a href="tel:+19545462467">(954) 546-2467</a>
-              <a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
-            </div>
+<p>Start with the property address or folio number. No call centers or auto-dialers—our acquisitions team personally completes an initial desktop review and follows up directly.</p>
+<div className="contact-details">
+  <a href="tel:+19545462467">(954) 546-2467</a>
+  <a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
+</div>
+
           </div>
           {landownerSubmitted ? (
             <div className="success-card">
