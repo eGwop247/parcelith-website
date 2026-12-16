@@ -362,7 +362,7 @@ footer .logo img { height: 55px; width: 60px; }
 }
 
 .fit-in-w.is-active {
-  animation: wLookToFit 4s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+  animation: wLookToFit 4s cubic-bezier(0.22, 1, 0.36, 1) 2s forwards;
 }
 
 @keyframes wLookToFit {
