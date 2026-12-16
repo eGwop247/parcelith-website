@@ -767,13 +767,13 @@ disclosure_text_snapshot:
         <section className="process section-pad" id="process">
           <div className="process-intro">
             <p className="eyebrow light"><span /> A clear route to closing</p>
-         <h2 className="notranslate">
-            {lang === 'es' ? (
-              <>De un paquete a una<br /><em>posibilidad.</em></>
-            ) : (
-              <>From parcel to<br /><em>possibility.</em></>
-            )}
-          </h2>
+
+<AnimatedTitle
+  enMain="From parcel to"
+  enEm="possibility."
+  esMain="De un paquete a una"
+  esEm="posibilidad."
+/>
 
             <p>Our process is designed to surface important questions early and keep every party informed.</p>
           </div>
