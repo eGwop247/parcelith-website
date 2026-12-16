@@ -4,9 +4,14 @@ import parcelithMark from './assets/parcelith-mark.webp'
 import processLand from './assets/process-01-land.webp'
 import processReview from './assets/process-02-review.webp'
 import processBuild from './assets/process-03-build.webp'
+import processFinish from './assets/process-04-finish.webp';
+
+const processSlides = [
+  { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
+  { image: processReview, stage: '02', label: 'The review', title: 'Due diligence' },
   { image: processBuild, stage: '03', label: 'The work', title: 'Modern builds' },
   { image: processFinish, stage: '04', label: 'The outcome', title: 'In-demand homes' },
-]
+];
 
 const Arrow = ({ down = false }: { down?: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
