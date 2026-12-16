@@ -915,7 +915,7 @@ disclosure_text_snapshot:
               <span>Submission prepared</span>
               <h3>Thank you for sharing your parcel.</h3>
               <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
-              <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
+              <a className="button button-dark" href="mailto:info@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
             </div>
           ) : (
             <form onSubmit={submitLandowner}>
