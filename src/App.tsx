@@ -1036,14 +1036,14 @@ disclosure_text_snapshot:
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
-          <h2
-            ref={builderHeadingRef}
-            className="notranslate"
-            className={`uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
-            aria-label={lang === 'es' ? 'Cuéntanos qué estás buscando.' : "Tell us what you're looking for."}
-          >
-            {(lang === 'es'
-              ? [
+<h2
+  ref={builderHeadingRef}
+  translate="no"
+  className={`notranslate uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
+  aria-label={lang === 'es' ? 'Cuéntanos qué estás buscando.' : "Tell us what you're looking for."}
+>
+  {(lang === 'es' ? [
+  
                   ['Cuéntanos', 'qué'],
                   ['estás', 'buscando.'],
                 ]
