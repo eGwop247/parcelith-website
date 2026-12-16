@@ -442,7 +442,7 @@ useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = window.setInterval(
       () => setActiveSlide((current) => (current + 1) % processSlides.length),
-      4200,
+      7500,
     )
     return () => window.clearInterval(timer)
   }, [])
