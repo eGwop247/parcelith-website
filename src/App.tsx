@@ -8,9 +8,13 @@ import processFinish from './assets/process-04-finish.webp';
 
 const processSlides = [
   { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
-  { image: processReview, stage: '02', label: 'The review', title: 'Due diligence' },
-  { image: processBuild, stage: '03', label: 'The work', title: 'Modern builds' },
-  { image: processFinish, stage: '04', label: 'The outcome', title: 'In-demand homes' },
+  { image: '/process-02-assembly.jpg', stage: '02', label: 'The acquisition', title: 'Site assembly & mapping' },
+  { image: processReview, stage: '03', label: 'The review', title: 'Due diligence' },
+  { image: '/process-04-approvals.jpg', stage: '04', label: 'The approvals', title: 'Site plans & permitting' },
+  { image: processBuild, stage: '05', label: 'The work', title: 'Modern builds' },
+  { image: '/process-06-streetscape.jpg', stage: '06', label: 'The finishes', title: 'Exterior facade & streetscape' },
+  { image: processFinish, stage: '07', label: 'The outcome', title: 'In-demand homes' },
+  { image: '/process-08-community.jpg', stage: '08', label: 'The community', title: 'Thriving neighborhoods' },
 ];
 
 const Arrow = ({ down = false }: { down?: boolean }) => (
