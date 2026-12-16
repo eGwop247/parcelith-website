@@ -4,11 +4,6 @@ import parcelithMark from './assets/parcelith-mark.webp'
 import processLand from './assets/process-01-land.webp'
 import processReview from './assets/process-02-review.webp'
 import processBuild from './assets/process-03-build.webp'
-import processFinish from './assets/process-04-finish.webp'
-
-const processSlides = [
-  { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
-  { image: processReview, stage: '02', label: 'The review', title: 'Due diligence' },
   { image: processBuild, stage: '03', label: 'The work', title: 'Modern builds' },
   { image: processFinish, stage: '04', label: 'The outcome', title: 'In-demand homes' },
 ]
@@ -712,7 +707,57 @@ disclosure_text_snapshot:
               <a href="#builder-form">Submit your buy box <Arrow /></a>
             </article>
           </div>
+
         </section>
+      <section className="seller-situations section-pad" id="situations">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow"><span /> Common seller situations</p>
+            <h2>Turn an unwanted parcel into a clean, simple sale.</h2>
+          </div>
+          <p>
+            Whether you inherited vacant acreage or want to offload a lot with back taxes, Parcelith Capital Group LLC handles the due diligence and title coordination.
+          </p>
+        </div>
+
+        <div className="situations-grid">
+          <article className="path-card">
+            <div className="card-number">01</div>
+            <p className="card-kicker">Estate &amp; probate</p>
+            <h3>Inherited or Unwanted Land</h3>
+            <p>
+              Convert a parcel you never plan to use or build on into cash without managing long-distance upkeep.
+            </p>
+          </article>
+
+          <article className="path-card">
+            <div className="card-number">02</div>
+            <p className="card-kicker">Delinquent balances</p>
+            <h3>Back Taxes &amp; Code Liens</h3>
+            <p>
+              Avoid tax deed auctions and mounting municipal fines—eligible balances are settled directly out of closing proceeds.
+            </p>
+          </article>
+
+          <article className="path-card">
+            <div className="card-number">03</div>
+            <p className="card-kicker">Remote closing</p>
+            <h3>Out-of-State Ownership</h3>
+            <p>
+              Sell from anywhere in the country with mobile notary coordination and digital closing documents.
+            </p>
+          </article>
+
+          <article className="path-card">
+            <div className="card-number">04</div>
+            <p className="card-kicker">Holding costs</p>
+            <h3>Stalled Plans or Tired of Holding</h3>
+            <p>
+              Eliminate ongoing property taxes, HOA dues, and liability on vacant infill lots you no longer want to carry.
+            </p>
+          </article>
+        </div>
+      </section>
 
         <section className="process section-pad" id="process">
           <div className="process-intro">
@@ -728,11 +773,13 @@ disclosure_text_snapshot:
             <p>Our process is designed to surface important questions early and keep every party informed.</p>
           </div>
           <div className="process-steps">
-            {[
-              ['01', 'review', 'Share the parcel', 'Send the property address or folio number. We review location, access, zoning, utilities, flood data, and recent sales.'],
-              ['02', 'offer', 'Review clear terms', 'If the property fits our criteria, we provide a written offer with the proposed price, timeline, and next steps.'],
-              ['03', 'close', 'Choose your timeline', 'We coordinate with the title company and work toward a closing schedule that fits your needs.'],
-            ].map(([number, icon, title, text]) => (
+          {[
+            ['01', 'review', 'Share the parcel', 'Send the property address or folio number. We review location, access, zoning, utilities, flood data, and recent comps.'],
+            ['02', 'offer', 'Review clear terms', 'If the property fits our criteria, Parcelith Capital Group LLC sends a written, no-obligation offer with proposed price and timeline.'],
+            ['03', 'offer', 'Choose your timeline', 'Review and sign digitally on a schedule that works for you—no open houses, prep work, or seller agent commissions.'],
+            ['04', 'close', 'Close & get paid', 'A licensed local title company handles all paperwork, clears eligible liens or back taxes, and wires your proceeds.'],
+          ].map(([number, icon, title, text]) => (
+
               <article className="process-step" key={number}>
                 <span className="step-number">{number}</span>
                 <MiniIcon type={icon as 'review' | 'offer' | 'close'} />
