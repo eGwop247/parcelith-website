@@ -906,9 +906,9 @@ disclosure_text_snapshot:
 <p>Start with the property address or folio number. No call centers or auto-dialers—our acquisitions team personally completes an initial desktop review and follows up directly.</p>
 <div className="contact-details">
   <a href="tel:+19545462467">(954) 546-2467</a>
-  <a href="mailto:acquisitions@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
+  <a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
 </div>
-
+      
           </div>
           {landownerSubmitted ? (
             <div className="success-card">
