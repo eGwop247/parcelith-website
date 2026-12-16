@@ -801,12 +801,7 @@ disclosure_text_snapshot:
               <div className="collage-main">
                 <img key={`main-${activeSlide}`} src={processSlides[activeSlide].image} alt={`${processSlides[activeSlide].title} stage of land acquisition`} />
               </div>
-              <div className="collage-small collage-top">
-                <img key={`top-${activeSlide}`} src={processSlides[(activeSlide + 1) % processSlides.length].image} alt="" />
-              </div>
-              <div className="collage-small collage-bottom">
-                <img key={`bottom-${activeSlide}`} src={processSlides[(activeSlide + 2) % processSlides.length].image} alt="" />
-              </div>
+
               <div className="collage-caption">
                 <span>{processSlides[activeSlide].stage} / 04 · {processSlides[activeSlide].label}</span>
                 <strong>{processSlides[activeSlide].title}</strong>
