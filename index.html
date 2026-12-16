@@ -18,53 +18,59 @@
     <meta property="og:url" content="https://www.parcelithcapitalgroup.com" />
     <meta property="og:type" content="website" />
 
-        <style>
-      .gtranslate_wrapper {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 9999;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #11382f;
-        border: 1px solid #ffffff;
-        border-radius: 999px;
-        padding: 7px 14px;
-        font-size: 13px;
-        line-height: 1;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    <style>
+      /* Hide flag image */
+      .gt_float_switcher img {
+        display: none !important;
       }
 
-      .gtranslate_wrapper a.glink {
-        color: #ffffff !important;
-        text-decoration: none !important;
-        opacity: 1;
-        transition: opacity 0.2s, color 0.2s;
+      /* Clean white rectangular card matching your reference */
+      .gt_float_switcher {
+        background: #ffffff !important;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        border-radius: 4px !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
       }
 
-      .gtranslate_wrapper a.glink.gt-current-lang,
-      .gtranslate_wrapper a.glink:hover {
-        color: #4fd1b5 !important;
-        opacity: 1;
+      .gt_float_switcher .gt-selected {
+        background: #ffffff !important;
       }
 
-      .gtranslate_wrapper a.glink:first-of-type::after {
-        content: "/";
-        margin-left: 8px;
-        color: #ffffff;
-        pointer-events: none;
+      .gt_float_switcher .gt-selected .gt-current-lang {
+        padding: 8px 12px !important;
+        color: #11382f !important;
       }
 
-      .gtranslate_wrapper a.glink[data-gt-lang="es"] {
+      /* Dropdown menu styling */
+      .gt_float_switcher .gt_options {
+        background: #ffffff !important;
+        border-radius: 4px !important;
+      }
+
+      .gt_float_switcher .gt_options a {
+        padding: 8px 12px !important;
+        color: #11382f !important;
+        background: #ffffff !important;
+      }
+
+      .gt_float_switcher .gt_options a:hover {
+        background: #f2f4f3 !important;
+      }
+
+      /* Display SP instead of ES */
+      .gt_float_switcher a[data-gt-lang="es"] {
         font-size: 0 !important;
       }
 
-      .gtranslate_wrapper a.glink[data-gt-lang="es"]::before {
+      .gt_float_switcher a[data-gt-lang="es"]::before {
         content: "SP";
-        font-size: 13px;
+        font-size: 13px !important;
+      }
+
+      .gt_float_switcher .gt-current-lang span.gt-lang-code {
+        color: #11382f !important;
       }
     </style>
 
@@ -88,7 +94,7 @@
         "float_switcher_open_direction": "top"
       };
     </script>
-<script src="https://cdn.gtranslate.net/widgets/latest/lc.js" defer></script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
     
   </body>
 </html>
