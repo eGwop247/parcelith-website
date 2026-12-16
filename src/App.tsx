@@ -633,7 +633,7 @@ disclosure_text_snapshot:
         <div className="notranslate"><Logo /></div>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
           <a href="#process" onClick={() => setMenuOpen(false)}>How it works</a>
-          <a href="#landowners" onClick={() => setMenuOpen(false)}>For Landowners</a>
+          <a href="#offer" onClick={() => setMenuOpen(false)}>For Landowners</a>
           <a href="#landowners" onClick={() => setMenuOpen(false)}>For Builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Get A Cash Offer <Arrow /></a>
