@@ -860,7 +860,172 @@ disclosure_text_snapshot:
           </div>
         </section>
 
-        <section className="builder-form-section section-pad" id="builder-form">
+        <section className="about section-pad" id="about">
+          <div className="about-copy">
+            <p className="eyebrow light"><span /> About Parcelith</p>
+                     <h2 className="notranslate">
+            {lang === 'es' ? (
+              <>Construido en torno al<br /><em>terreno mismo.</em></>
+            ) : (
+              <>Built around the<br /><em>land itself.</em></>
+            )}
+          </h2>
+
+            <p>Parcelith Capital Group LLC is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and development partners to create a more disciplined path from off-market parcel to development opportunity.</p>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
+          </div>
+         <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
+            
+            <p>“Clear terms. Careful review. Direct communication.”</p>
+            <span>Our operating standard</span>
+          </blockquote>
+        </section>
+
+        <section className="offer section-pad" id="offer">
+          <div className="offer-copy">
+            <p className="eyebrow"><span /> Confidential parcel review</p>
+<AnimatedTitle
+  enMain="Let's take a look at your"
+  enEm="land."
+  esMain="Echemos un vistazo a tu"
+  esEm="terreno."
+  inlineEm
+/>
+
+<p>Start with the property address or folio number. No call centers or auto-dialers—our acquisitions team personally completes an initial desktop review and follows up directly.</p>
+<div className="contact-details">
+  <a href="tel:+19545462467">(954) 546-2467</a>
+  <a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
+</div>
+
+          </div>
+          {landownerSubmitted ? (
+            <div className="success-card">
+              <span>Submission prepared</span>
+              <h3>Thank you for sharing your parcel.</h3>
+              <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
+              <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
+            </div>
+          ) : (
+            <form onSubmit={submitLandowner}>
+              <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
+              <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
+              <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
+              <div className="field"><label htmlFor="phone">Phone number {landownerSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="phone" type="tel" required={landownerSmsConsent} placeholder="(000) 000-0000" /></div>
+              <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
+              <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
+              <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
+              <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
+              {/* Checkbox 1: Standalone, Optional SMS Consent */}
+  <label
+  style={{
+    gridColumn: '1 / -1', width: '100%',
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '10px',
+    fontSize: '0.82rem',
+    lineHeight: '1.45',
+    cursor: 'pointer',
+    marginBottom: '10px',
+  }}
+>
+  <input
+    type="checkbox"
+    name="sms_consent"
+    checked={landownerSmsConsent}
+    onChange={(e) => setLandownerSmsConsent(e.target.checked)}
+    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+  />
+<span>
+  I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our{' '}
+  <a
+    href="/privacy-policy"
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalModal('privacy');
+    }}
+    style={{ textDecoration: 'underline', color: 'inherit' }}
+  >
+    Privacy Policy
+  </a>{' '}
+  and{' '}
+  <a
+    href="/terms-of-service"
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalModal('terms');
+    }}
+    style={{ textDecoration: 'underline', color: 'inherit' }}
+  >
+    Terms of Service
+  </a>.
+</span>
+
+</label>
+
+{/* Checkbox 2: Separate Terms & Privacy Agreement */}
+<label
+  style={{
+    gridColumn: '1 / -1', width: '100%',
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '10px',
+    fontSize: '0.82rem',
+    lineHeight: '1.45',
+    cursor: 'pointer',
+    marginBottom: '14px',
+  }}
+>
+  <input
+    type="checkbox"
+    name="terms_accepted"
+    checked={landownerTermsAccepted}
+    onChange={(e) => setLandownerTermsAccepted(e.target.checked)}
+    required
+    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+  />
+  <span>
+    I agree to the{' '}
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setLegalModal('privacy');
+                }}
+                style={{ textDecoration: 'underline', color: 'inherit' }}
+              >
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a
+                href="/terms-of-service"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setLegalModal('terms');
+                }}
+                style={{ textDecoration: 'underline', color: 'inherit' }}
+              >
+                Terms of Service
+              </a>
+
+    .
+  </span>
+</label>
+
+
+                <button className="button button-dark" type="submit" disabled={landownerSubmitting}>
+  {landownerSubmitting ? 'Submitting...' : <>Request review <Arrow /></>}
+</button>
+
+              </div>
+            </form>
+          )}
+        </section>
+                <section className="builder-form-section section-pad" id="builder-form">
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
@@ -1214,172 +1379,6 @@ disclosure_text_snapshot:
 
                 <button className="button button-dark" type="submit" disabled={builderSubmitting}>
   {builderSubmitting ? 'Submitting...' : <>Submit buy box <Arrow /></>}
-</button>
-
-              </div>
-            </form>
-          )}
-        </section>
-
-        <section className="about section-pad" id="about">
-          <div className="about-copy">
-            <p className="eyebrow light"><span /> About Parcelith</p>
-                     <h2 className="notranslate">
-            {lang === 'es' ? (
-              <>Construido en torno al<br /><em>terreno mismo.</em></>
-            ) : (
-              <>Built around the<br /><em>land itself.</em></>
-            )}
-          </h2>
-
-            <p>Parcelith Capital Group LLC is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and development partners to create a more disciplined path from off-market parcel to development opportunity.</p>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
-          </div>
-         <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
-            
-            <p>“Clear terms. Careful review. Direct communication.”</p>
-            <span>Our operating standard</span>
-          </blockquote>
-        </section>
-
-        <section className="offer section-pad" id="offer">
-          <div className="offer-copy">
-            <p className="eyebrow"><span /> Confidential parcel review</p>
-<AnimatedTitle
-  enMain="Let's take a look at your"
-  enEm="land."
-  esMain="Echemos un vistazo a tu"
-  esEm="terreno."
-  inlineEm
-/>
-
-<p>Start with the property address or folio number. No call centers or auto-dialers—our acquisitions team personally completes an initial desktop review and follows up directly.</p>
-<div className="contact-details">
-  <a href="tel:+19545462467">(954) 546-2467</a>
-  <a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
-</div>
-
-          </div>
-          {landownerSubmitted ? (
-            <div className="success-card">
-              <span>Submission prepared</span>
-              <h3>Thank you for sharing your parcel.</h3>
-              <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
-              <a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
-            </div>
-          ) : (
-            <form onSubmit={submitLandowner}>
-              <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
-              <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
-              <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number {landownerSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="phone" type="tel" required={landownerSmsConsent} placeholder="(000) 000-0000" /></div>
-              <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
-              <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
-              <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
-              <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
-              {/* Checkbox 1: Standalone, Optional SMS Consent */}
-  <label
-  style={{
-    gridColumn: '1 / -1', width: '100%',
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '10px',
-    fontSize: '0.82rem',
-    lineHeight: '1.45',
-    cursor: 'pointer',
-    marginBottom: '10px',
-  }}
->
-  <input
-    type="checkbox"
-    name="sms_consent"
-    checked={landownerSmsConsent}
-    onChange={(e) => setLandownerSmsConsent(e.target.checked)}
-    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
-  />
-<span>
-  I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our{' '}
-  <a
-    href="/privacy-policy"
-    onClick={(e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setLegalModal('privacy');
-    }}
-    style={{ textDecoration: 'underline', color: 'inherit' }}
-  >
-    Privacy Policy
-  </a>{' '}
-  and{' '}
-  <a
-    href="/terms-of-service"
-    onClick={(e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setLegalModal('terms');
-    }}
-    style={{ textDecoration: 'underline', color: 'inherit' }}
-  >
-    Terms of Service
-  </a>.
-</span>
-
-</label>
-
-{/* Checkbox 2: Separate Terms & Privacy Agreement */}
-<label
-  style={{
-    gridColumn: '1 / -1', width: '100%',
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '10px',
-    fontSize: '0.82rem',
-    lineHeight: '1.45',
-    cursor: 'pointer',
-    marginBottom: '14px',
-  }}
->
-  <input
-    type="checkbox"
-    name="terms_accepted"
-    checked={landownerTermsAccepted}
-    onChange={(e) => setLandownerTermsAccepted(e.target.checked)}
-    required
-    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
-  />
-  <span>
-    I agree to the{' '}
-              <a
-                href="/privacy-policy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setLegalModal('privacy');
-                }}
-                style={{ textDecoration: 'underline', color: 'inherit' }}
-              >
-                Privacy Policy
-              </a>{' '}
-              and{' '}
-              <a
-                href="/terms-of-service"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setLegalModal('terms');
-                }}
-                style={{ textDecoration: 'underline', color: 'inherit' }}
-              >
-                Terms of Service
-              </a>
-
-    .
-  </span>
-</label>
-
-
-                <button className="button button-dark" type="submit" disabled={landownerSubmitting}>
-  {landownerSubmitting ? 'Submitting...' : <>Request review <Arrow /></>}
 </button>
 
               </div>
