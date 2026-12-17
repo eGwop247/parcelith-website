@@ -491,20 +491,15 @@ useEffect(() => {
               record_type: 'OPT_IN',
               phone_e164: payload.phone,
               contact_id: payload.email,
-              form_or_source: 'Confidential Parcel Review',
-              sms_checkbox_checked: landownerSmsConsent,
-             disclosure_version_id: 'DISC-V1.1',
-             disclosure_text_snapshot:
-  'I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our Privacy Policy and Terms of Service.',
-
-            }),
-          })
-        );
-      }
+form_or_source: 'Confidential Parcel Review',
+sms_checkbox_checked: landownerSmsConsent,
+disclosure_version_id: 'DISC-V1.2',
+disclosure_text_snapshot:
+  'I agree to receive SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our Privacy Policy and Terms of Service.',
+}),
 
       await Promise.all(requests);
       setLandownerSubmitted(true)
-
 
             if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', 'generate_lead', {
@@ -584,9 +579,9 @@ setBuilderSubmitting(true)
               contact_id: payload.workEmail,
               form_or_source: 'Builder & Buyer Onboarding',
               sms_checkbox_checked: builderSmsConsent,
-disclosure_version_id: 'DISC-V1.1',
+disclosure_version_id: 'DISC-V1.2',
 disclosure_text_snapshot:
-  'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our Privacy Policy and Terms of Service.',
+  'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our Privacy Policy and Terms of Service.',
 
             }),
           })
@@ -948,7 +943,7 @@ disclosure_text_snapshot:
     style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
   />
 <span>
-  I agree to receive transactional SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our{' '}
+I agree to receive SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our{' '}
   <a
     href="/privacy-policy"
     onClick={(e) => {
@@ -1308,7 +1303,8 @@ disclosure_text_snapshot:
       style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
     />
 <span>
-  I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. View our{' '}
+I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our{' '}
+
   <a
     href="/privacy-policy"
     onClick={(e) => {
