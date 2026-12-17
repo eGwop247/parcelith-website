@@ -12,14 +12,11 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 // import) so the build still succeeds when the hidden `.figma/` folder is not
 // included in a deploy, e.g. with drag-and-drop uploads.
 function loadSiteConfiguration(): FigmaSiteConfiguration {
-  const file = path.resolve(projectRoot, '.figma/make/site.json')
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8')) as FigmaSiteConfiguration
-  } catch {
-    return {}
+  return {
+    title: 'Parcelith Capital Group LLC',
+    favicon: '/favicon.png?v=3',
   }
 }
-const siteConfiguration = loadSiteConfiguration()
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -35,12 +32,13 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
-      figmaSiteConfiguration(siteConfiguration),
+      // figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
       figmaLinkedPackageSourcemaps(),
     ],
+
     resolve: {
       alias: {
         '@': path.resolve(projectRoot, './src'),
