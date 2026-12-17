@@ -497,6 +497,9 @@ disclosure_version_id: 'DISC-V1.2',
 disclosure_text_snapshot:
   'I agree to receive SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our Privacy Policy and Terms of Service.',
 }),
+                })
+  );
+}
 
       await Promise.all(requests);
       setLandownerSubmitted(true)
