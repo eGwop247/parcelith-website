@@ -791,9 +791,11 @@ footer .logo img { height: 55px; width: 60px; }
 }
 
 /* Active Acquisition Corridors */
-.corridors-wrapper {
-  margin-top: 3.5rem;
-}
+  .corridors-wrapper {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 3.5rem;
+  }
 
 .corridors-header {
   margin-bottom: 1.75rem;
