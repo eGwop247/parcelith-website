@@ -138,7 +138,7 @@ const styles = {
     color: "#1f2937",
   },
   header: {
-    backgroundColor: "#111827",
+    backgroundColor: "#11382f",
     color: "#ffffff",
     padding: "12px 16px",
     display: "flex",
@@ -206,7 +206,7 @@ const styles = {
     backgroundColor: "#f9fafb",
   },
   sendBtn: {
-    backgroundColor: "#111827",
+    backgroundColor: "#11382f",
     color: "#ffffff",
     border: "none",
     borderRadius: "6px",
