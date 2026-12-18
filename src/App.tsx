@@ -414,6 +414,7 @@ useEffect(() => {
   const [activeSlide, setActiveSlide] = useState(0)
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [landownerSmsConsent, setLandownerSmsConsent] = useState(false);
+  const [landownerPromoSmsConsent, setLandownerPromoSmsConsent] = useState(false);
   const [landownerTermsAccepted, setLandownerTermsAccepted] = useState(false);
   const [builderSmsConsent, setBuilderSmsConsent] = useState(false);
   const [builderTermsAccepted, setBuilderTermsAccepted] = useState(false);
@@ -491,13 +492,15 @@ useEffect(() => {
               record_type: 'OPT_IN',
               phone_e164: payload.phone,
               contact_id: payload.email,
-form_or_source: 'Confidential Parcel Review',
-sms_checkbox_checked: landownerSmsConsent,
-disclosure_version_id: 'DISC-V1.2',
-disclosure_text_snapshot:
-  'I agree to receive SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our Privacy Policy and Terms of Service.',
-}),
-                })
+              form_or_source: 'Confidential Parcel Review',
+              sms_checkbox_checked: landownerSmsConsent,
+              promo_sms_checkbox_checked: landownerPromoSmsConsent,
+              disclosure_version_id: 'DISC-V1.3',
+              disclosure_text_snapshot:
+                'Non-marketing: I agree to receive non-marketing SMS/text messages from Parcelith Capital Group LLC regarding my parcel submission, desktop site review, and acquisition offer updates. | Promotional: I agree to receive promotional SMS/text messages from Parcelith Capital Group LLC regarding future land acquisition programs, market updates, and follow-up offers. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help.',
+            }),
+               
+          })
   );
 }
 
@@ -920,59 +923,86 @@ disclosure_text_snapshot:
               <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
               <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
               <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number {landownerSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="phone" type="tel" required={landownerSmsConsent} placeholder="(000) 000-0000" /></div>
+              <div className="field"><label htmlFor="phone">Phone number {(landownerSmsConsent || landownerPromoSmsConsent) ? '*' : '(OPTIONAL)'}</label><input id="phone" type="tel" required={landownerSmsConsent || landownerPromoSmsConsent} placeholder="(555) 555-5555" /></div>
               <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
               <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
               <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
               <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
-              {/* Checkbox 1: Standalone, Optional SMS Consent */}
-  <label
-  style={{
-    gridColumn: '1 / -1', width: '100%',
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '10px',
-    fontSize: '0.82rem',
-    lineHeight: '1.45',
-    cursor: 'pointer',
-    marginBottom: '10px',
-  }}
->
-  <input
-    type="checkbox"
-    name="sms_consent"
-    checked={landownerSmsConsent}
-    onChange={(e) => setLandownerSmsConsent(e.target.checked)}
-    style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
-  />
-<span>
-I agree to receive SMS/text messages from Parcelith Capital Group LLC regarding my parcel inquiry, valuation, and offer updates. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our{' '}
-  <a
-    href="/privacy-policy"
-    onClick={(e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setLegalModal('privacy');
-    }}
-    style={{ textDecoration: 'underline', color: 'inherit' }}
-  >
-    Privacy Policy
-  </a>{' '}
-  and{' '}
-  <a
-    href="/terms-of-service"
-    onClick={(e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setLegalModal('terms');
-    }}
-    style={{ textDecoration: 'underline', color: 'inherit' }}
-  >
-    Terms of Service
-  </a>.
-</span>
+              {/* Checkbox 1A: Non-Marketing / Evaluation Updates */}
+              <label
+                style={{
+                  gridColumn: '1 / -1',
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  fontSize: '0.82rem',
+                  lineHeight: '1.45',
+                  cursor: 'pointer',
+                  marginBottom: '10px',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  name="sms_consent"
+                  checked={landownerSmsConsent}
+                  onChange={(e) => setLandownerSmsConsent(e.target.checked)}
+                  style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+                />
+                <span>
+                  I agree to receive non-marketing SMS/text messages from Parcelith Capital Group LLC regarding my parcel submission, desktop site review, and acquisition offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. View our{' '}
+                  <a
+                    href="/privacy-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setLegalModal('privacy');
+                    }}
+                    style={{ textDecoration: 'underline', color: 'inherit' }}
+                  >
+                    Privacy Policy
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="/terms-of-service"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setLegalModal('terms');
+                    }}
+                    style={{ textDecoration: 'underline', color: 'inherit' }}
+                  >
+                    Terms of Service
+                  </a>
+                  .
+                </span>
+              </label>
 
-</label>
+              {/* Checkbox 1B: Promotional & Future Program Updates */}
+              <label
+                style={{
+                  gridColumn: '1 / -1',
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  fontSize: '0.82rem',
+                  lineHeight: '1.45',
+                  cursor: 'pointer',
+                  marginBottom: '10px',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  name="promo_sms_consent"
+                  checked={landownerPromoSmsConsent}
+                  onChange={(e) => setLandownerPromoSmsConsent(e.target.checked)}
+                  style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+                />
+                <span>
+                  I agree to receive promotional SMS/text messages from Parcelith Capital Group LLC regarding future land acquisition programs, market updates, and follow-up offers. Consent is not a condition of purchase. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help.
+                </span>
+              </label>
 
 {/* Checkbox 2: Separate Terms & Privacy Agreement */}
 <label
