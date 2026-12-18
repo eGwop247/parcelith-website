@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://parcelithcapitalgroup.com
+Sitemap: https://www.parcelithcapitalgroup.com/sitemap.xml
 
