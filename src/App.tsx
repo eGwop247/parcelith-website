@@ -1476,7 +1476,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
           </div>
           <div className="faq-list">
             {[
-              ['Where does Parcelith acquire land?', 'We evaluate land opportunities throughout the United States. Acquisition interest depends on property type, market fundamentals, access, utilities, zoning context, and current buyer demand.'],
+              ['Where does Parcelith acquire land?', 'Parcelith Capital Group LLC acquires residential infill lots, redevelopment sites, and development acreage across 46 U.S. states—with active focus in high-growth corridors across Florida (including Fort Lauderdale, Orlando, Tampa Bay, Ocala, Palm Coast, Cape Coral, Fort Myers, and Port St. Lucie), Texas (Austin, Dallas-Fort Worth, Houston, San Antonio), Georgia (Atlanta), North Carolina (Charlotte, Raleigh-Durham), Tennessee (Nashville), and Arizona (Phoenix). Note: We do not operate in Illinois, Oklahoma, South Carolina, or Philadelphia.'],
               ['What types of property do you consider?', 'We consider infill residential lots, teardown properties, acreage, assemblages, and other sites with residential or development potential.'],
               ['Do landowners pay commissions or fees?', 'Parcelith acts as a principal buyer for its own account, not as a real estate broker. A direct sale to Parcelith does not include a brokerage commission. Any transaction-specific costs are stated in the written agreement.'],
               ['How quickly will I receive an offer?', 'We target an initial desktop review within 48 hours after receiving sufficient property information. More complex sites may require additional research before terms can be provided.'],
