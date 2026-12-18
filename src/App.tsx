@@ -1410,7 +1410,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
               ['What should builders include in a buy box?', 'Include target markets, product type, lot dimensions, zoning preferences, price range, annual volume, utility requirements, and any underwriting thresholds that determine fit.'],
               ['Does an initial site review guarantee development approval?', 'No. Our review is preliminary and informational. Buyers must conduct independent due diligence and confirm zoning, utilities, environmental conditions, title, access, and development feasibility with qualified professionals and governing authorities.'],
               ['How can I verify Parcelith Capital Group LLC before moving forward?',
-    'Parcelith Capital Group LLC is an active, registered Florida Limited Liability Company headquartered at 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301. You can verify our business registration directly on the Florida Department of State (Sunbiz) portal, and call our Fort Lauderdale desk at (954) 546-2467 (Mon–Fri, 9:00 AM – 6:00 PM EST: Sat, 10:00 AM - 2:00 PM EST) to speak directly with our acquisition team during your 48-hour desktop review.',
+    'Parcelith Capital Group LLC is an active, registered Florida Limited Liability Company headquartered at 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301. You can verify our business registration directly on the Florida Department of State (Sunbiz) portal, and call our Fort Lauderdale desk at (954) 546-2467 (Mon–Fri, 9:00 AM – 6:00 PM EST; Sat, 10:00 AM – 2:00 PM EST) to speak directly with our acquisition team during your 48-hour desktop review.',
   ],
             ].map(([question, answer]) => (
               <details key={question}>
