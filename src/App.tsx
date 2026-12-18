@@ -1624,7 +1624,6 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
             Parcelith Capital Group LLC is a land acquisitions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker. Content on this website does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties.
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
-          <p>
 <p>
   Reply STOP to cancel or Reply HELP for Help at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages. Message and data rates may apply. Message frequency varies.
 </p>
