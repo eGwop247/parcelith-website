@@ -817,18 +817,7 @@ disclosure_text_snapshot:
               <div className="collage-caption">
                 <span>{processSlides[activeSlide].stage} / 04 · {processSlides[activeSlide].label}</span>
                 <strong>{processSlides[activeSlide].title}</strong>
-              </div>
-              <div className="collage-controls" aria-label="Land acquisition process gallery">
-                {processSlides.map((slide, index) => (
-                  <button
-                    className={index === activeSlide ? 'active' : ''}
-                    key={slide.stage}
-                    onClick={() => setActiveSlide(index)}
-                    aria-label={`Show ${slide.title}`}
-                    aria-pressed={index === activeSlide}
-                  />
-                ))}
-              </div>
+              </div>      
             </div>
           </div>
           <div className="focus-copy">
