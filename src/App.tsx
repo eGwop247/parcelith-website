@@ -641,6 +641,7 @@ disclosure_text_snapshot:
           <a href="#offer" onClick={() => setMenuOpen(false)}>For Landowners</a>
           <a href="#builder-form" onClick={() => setMenuOpen(false)}>For Builders</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
           <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Get A Cash Offer <Arrow /></a>
           
         </nav>
@@ -1484,7 +1485,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
         </section>
       </main>
 
-     <footer style={{ paddingTop: '1.75rem', paddingBottom: '1rem' }}>
+      <footer id="contact" style={{ paddingTop: '1.75rem', paddingBottom: '1rem' }}>
         <div className="footer-top">
           <div className="notranslate"><Logo /></div>
           <p style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.3rem)', lineHeight: 1.15 }}>We find the land.<br />Builders create the future.</p>
