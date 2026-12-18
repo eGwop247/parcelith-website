@@ -1585,9 +1585,9 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
       {legalModal === "privacy" ? (
         <div>
           <h2>Privacy Policy — Parcelith Capital Group LLC</h2>
-          <p><strong>Effective Date:</strong> November 2026</p>
+          <p><strong>Effective Date:</strong> December 2026</p>
           <p>
-            Parcelith Capital Group LLC (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information submitted through our website.
+            Parcelith Capital Group LLC (&ldquo;we&rdquo;, &ldquo;our,&rdquo;, or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information submitted through our website.
           </p>
           <h4>1. Information We Collect</h4>
           <p>
@@ -1615,7 +1615,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
       ) : (
         <div>
           <h2>Terms of Service — Parcelith Capital Group LLC</h2>
-          <p><strong>Effective Date:</strong> November 2026</p>
+          <p><strong>Effective Date:</strong> December 2026</p>
           <p>
             By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service.
           </p>
@@ -1625,8 +1625,9 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
           <p>
-          Reply STOP to cancel or Reply HELP for Help at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages.
-        </p>
+<p>
+  Reply STOP to cancel or Reply HELP for Help at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages. Message and data rates may apply. Message frequency varies.
+</p>
           <h4>3. Intellectual Property &amp; Governing Law</h4>
           <p>
             All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and may not be reproduced without written permission. These Terms are governed by the laws of the State of Florida.
