@@ -661,7 +661,7 @@ disclosure_text_snapshot:
           <div className="survey-shape" aria-hidden="true"><i /><i /><i /><i /></div>
           <div className="hero-content">
             <p className="eyebrow light"><span /> Nationwide land acquisition</p>
-            <h1>Off-market land,<br /><em>prepared for what’s next.</em></h1>
+          <h1>Direct land acquisitions,<br /><em>built for what comes next.</em></h1>
             <p className="hero-copy">We purchase land directly from owners and connect initially vetted development sites with qualified residential builders.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#offer">Get a cash offer <Arrow /></a>
