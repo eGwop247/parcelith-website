@@ -83,7 +83,7 @@ html { scroll-behavior: smooth; }
 .button-ghost { border-color: rgba(255,255,255,.55); color: white; }
 .button-ghost:hover { background: rgba(255,255,255,.1); }
 .hero-note { color: rgba(255,255,255,.62); font-size: 10px; letter-spacing: .07em; margin: 21px 0 0; }
-.survey-shape { animation: survey-arrive 1.1s 2.8s cubic-bezier(.22, 1, .36, 1) both; border: 2px solid var(--mint); height: 250px; opacity: .8; position: absolute; right: 8%; top: 34%; transform: perspective(500px) rotateY(-8deg) rotate(-2deg); width: 28%; }
+.survey-shape { animation: survey-arrive 1.1s 2.4s cubic-bezier(.22, 1, .36, 1) both; border: 2px solid var(--mint); height: 250px; opacity: .8; position: absolute; right: 8%; top: 34%; transform: perspective(500px) rotateY(-8deg) rotate(-2deg); width: 28%; }
 .survey-shape::before, .survey-shape::after { border-left: 1px dashed var(--mint); content: ''; height: 100%; left: 34%; position: absolute; }
 .survey-shape::after { left: 70%; }
 .survey-shape i { background: var(--mint); border-radius: 50%; height: 8px; position: absolute; width: 8px; }
