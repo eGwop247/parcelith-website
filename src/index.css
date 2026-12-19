@@ -860,3 +860,29 @@ footer .logo img { height: 55px; width: 60px; }
   margin-top: 0.75rem;
   margin-bottom: 0;
 }
+
+.seller-situations-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tired-sign-corner {
+  position: absolute;
+  right: 24px;
+  bottom: 0;
+  width: 210px;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) contrast(1.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .tired-sign-corner {
+    width: 130px;
+    right: 12px;
+    opacity: 0.9;
+  }
+}
