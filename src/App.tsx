@@ -5,6 +5,27 @@ import processLand from './assets/process-01-land.webp'
 import processReview from './assets/process-02-review.webp'
 import processBuild from './assets/process-03-build.webp'
 import processFinish from './assets/process-04-finish.webp';
+type PageRoute =
+  | '/'
+  | '/sell-land'
+  | '/builders'
+  | '/about'
+  | '/privacy-policy'
+  | '/terms-of-service';
+
+const VALID_ROUTES: PageRoute[] = [
+  '/',
+  '/sell-land',
+  '/builders',
+  '/about',
+  '/privacy-policy',
+  '/terms-of-service',
+];
+
+function getCurrentRoute(): PageRoute {
+  const clean = window.location.pathname.replace(/\/+$/, '') || '/';
+  return VALID_ROUTES.includes(clean as PageRoute) ? (clean as PageRoute) : '/';
+}
 
 const processSlides = [
   { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
@@ -369,6 +390,22 @@ export default function App() {
   const builderHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const [builderVisible, setBuilderVisible] = useState(false);
   const [showBuyBoxUpload, setShowBuyBoxUpload] = useState(false);
+  const [route, setRoute] = useState<PageRoute>(() => getCurrentRoute());
+
+  useEffect(() => {
+    const onPopState = () => setRoute(getCurrentRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = (to: PageRoute) => {
+    if (window.location.pathname !== to) {
+      window.history.pushState({}, '', to);
+    }
+    setRoute(to);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const el = builderHeadingRef.current;
@@ -384,7 +421,7 @@ export default function App() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [route]);
 
   const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(() => {
     if (window.location.pathname === "/privacy-policy") return "privacy";
@@ -393,9 +430,14 @@ export default function App() {
   });
   const closeLegalModal = () => {
     setLegalModal(null);
-    if (window.location.pathname !== '/') {
-      window.history.pushState({}, '', '/');
+    if (
+      window.location.pathname === '/privacy-policy' ||
+      window.location.pathname === '/terms' ||
+      window.location.pathname === '/terms-of-service'
+    ) {
+      navigate('/');
     }
+
   };
 
 useEffect(() => {
@@ -635,16 +677,26 @@ disclosure_text_snapshot:
       `}</style>
 
       <header className="site-header">
-        <div className="notranslate"><Logo /></div>
+        <a
+          className="notranslate"
+          href="/"
+          aria-label="Parcelith Capital Group Home"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/');
+          }}
+        >
+          <Logo />
+        </a>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
-          <a href="#process" onClick={() => setMenuOpen(false)}>How it works</a>
-          <a href="#offer" onClick={() => setMenuOpen(false)}>For Landowners</a>
-          <a href="#builder-form" onClick={() => setMenuOpen(false)}>For Builders</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>How it works</a>
+          <a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>For Landowners</a>
+          <a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>For Builders</a>
+          <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          <a className="nav-cta" href="#offer" onClick={() => setMenuOpen(false)}>Get A Cash Offer <Arrow /></a>
-          
+          <a className="nav-cta" href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>Get A Cash Offer <Arrow /></a>
         </nav>
+    
         <button
           className={menuOpen ? 'menu-button active' : 'menu-button'}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -656,6 +708,8 @@ disclosure_text_snapshot:
       </header>
 
       <main>
+              {route === '/' && (
+        <>
         <section className="hero">
           <div className="hero-image" />
           <div className="hero-grid" aria-hidden="true" />
@@ -665,8 +719,27 @@ disclosure_text_snapshot:
           <h1>Direct land acquisitions,<br /><em>built for what comes next.</em></h1>
             <p className="hero-copy">We purchase land directly from owners and connect initially vetted development sites with qualified residential builders.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#offer">Get a cash offer <Arrow /></a>
-              <a className="button button-ghost" href="#builder-form">Join the Buyers List <Arrow /></a>
+<a
+  className="button button-primary"
+  href="/sell-land"
+  onClick={(e) => {
+    e.preventDefault();
+    navigate('/sell-land');
+  }}
+>
+  Get a cash offer <Arrow />
+</a>
+<a
+  className="button button-ghost"
+  href="/builders"
+  onClick={(e) => {
+    e.preventDefault();
+    navigate('/builders');
+  }}
+>
+  Join the Buyers List <Arrow />
+</a>
+              
             </div>
             <p className="hero-note">No seller commissions · No obligation · Direct communication</p>
           </div>
@@ -715,11 +788,26 @@ disclosure_text_snapshot:
                 <li>Pre-screened for buildability and utility access</li>
                 <li>Clear disposition terms</li>
               </ul>
-              <a href="#builder-form">Submit your buy box <Arrow /></a>
+            <a
+              href="/builders"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/builders');
+              }}
+            >
+              Submit your buy box <Arrow />
+            </a>
+
             </article>
           </div>
 
         </section>
+                  </>
+      )}
+
+      {route === '/sell-land' && (
+        <>
+
       <section className="seller-situations section-pad" id="situations">
         <div className="section-heading">
           <div>
@@ -882,6 +970,11 @@ disclosure_text_snapshot:
               </div>
             </div>
           </section>
+        </>
+      )}
+
+      {route === '/builders' && (
+        <>
 
         <section className="diligence section-pad">
           <div className="section-heading compact">
@@ -904,6 +997,11 @@ disclosure_text_snapshot:
             ))}
           </div>
         </section>
+        </>
+      )}
+
+      {route === '/about' && (
+        <>
 
         <section className="about section-pad" id="about">
           <div className="about-copy">
@@ -925,6 +1023,11 @@ disclosure_text_snapshot:
             <span>Our operating standard</span>
           </blockquote>
         </section>
+        </>
+      )}
+
+      {route === '/sell-land' && (
+        <>
 
         <section className="offer section-pad" id="offer">
           <div className="offer-copy">
@@ -1098,6 +1201,12 @@ disclosure_text_snapshot:
             </form>
           )}
         </section>
+                  </>
+      )}
+
+      {route === '/builders' && (
+        <>
+
                 <section className="builder-form-section section-pad" id="builder-form">
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
@@ -1459,6 +1568,12 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
             </form>
           )}
         </section>
+                  </>
+      )}
+
+      {route === '/about' && (
+        <>
+
         <section className="faq section-pad" id="faq">
           <div className="faq-heading">
             <p className="eyebrow"><span /> Frequently asked questions</p>
@@ -1484,6 +1599,9 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
             ))}
           </div>
         </section>
+                  </>
+      )}
+
       </main>
 
       <footer id="contact" style={{ paddingTop: '1.75rem', paddingBottom: '1rem' }}>
