@@ -815,8 +815,8 @@ disclosure_text_snapshot:
 
       {route === '/sell-land' && (
         <>
+<section className="seller-situations section-pad" id="situations">
 
-<section className="seller-situations section-pad seller-situations-section" id="situations">
         <div className="section-heading">
           <div>
             <p className="eyebrow"><span /> Common seller situations</p>
@@ -871,12 +871,6 @@ disclosure_text_snapshot:
             </p>
           </article>
         </div>
-<img
-  src="/image_6a6e856e.jpg"
-  alt=""
-  aria-hidden="true"
-  className="tired-sign-corner"
-/>
 
       </section>
 
