@@ -774,8 +774,16 @@ disclosure_text_snapshot:
                 <li>Standard title &amp; closing costs covered</li>
                 <li>Flexible closing timelines &amp; one point of contact</li>
               </ul>
+            <a
+              href="/sell-land"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/sell-land');
+              }}
+            >
+              Get A Cash Offer <Arrow />
+            </a>
 
-              <a href="#offer">Get A Cash Offer <Arrow /></a>
             </article>
             <article className="path-card builder-card" id="builders">
               <div className="card-number">02</div>
