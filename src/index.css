@@ -869,13 +869,13 @@ footer .logo img { height: 55px; width: 60px; }
 
 .tired-sign-corner {
   position: absolute;
-  left: 24px;
+  left: max(24px, calc(50% - 600px));
   right: auto;
   bottom: 8px;
   width: 145px;
   height: auto;
   mix-blend-mode: multiply;
-  filter: brightness(1.08) contrast(1.12);
+  filter: brightness(1.16) contrast(1.22);
   pointer-events: none;
   user-select: none;
 }
@@ -883,8 +883,10 @@ footer .logo img { height: 55px; width: 60px; }
 @media (max-width: 768px) {
   .tired-sign-corner {
     width: 95px;
-    left: 12px;
+    left: 20px;
     right: auto;
     opacity: 0.9;
   }
 }
+
+
