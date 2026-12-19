@@ -869,20 +869,22 @@ footer .logo img { height: 55px; width: 60px; }
 
 .tired-sign-corner {
   position: absolute;
-  right: 24px;
-  bottom: 0;
-  width: 210px;
+  left: 24px;
+  right: auto;
+  bottom: 8px;
+  width: 145px;
   height: auto;
   mix-blend-mode: multiply;
-  filter: brightness(1.03) contrast(1.04);
+  filter: brightness(1.08) contrast(1.12);
   pointer-events: none;
   user-select: none;
 }
 
 @media (max-width: 768px) {
   .tired-sign-corner {
-    width: 130px;
-    right: 12px;
+    width: 95px;
+    left: 12px;
+    right: auto;
     opacity: 0.9;
   }
 }
