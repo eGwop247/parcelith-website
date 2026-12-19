@@ -871,12 +871,13 @@ disclosure_text_snapshot:
             </p>
           </article>
         </div>
-  <img
-  src="/tired-for-sale-sign.png"
+<img
+  src="/image_6a6e856e.jpg"
   alt=""
   aria-hidden="true"
   className="tired-sign-corner"
 />
+
       </section>
 
         <section className="process section-pad" id="process">
