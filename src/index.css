@@ -34,10 +34,11 @@ html { scroll-behavior: smooth; }
   height: 82px;
   justify-content: space-between;
   padding: 0 clamp(24px, 5vw, 76px);
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
 }
-
+#builder-form, #contact { scroll-margin-top: 98px; }
 .logo { align-items: center; display: flex; }
 .logo img { display: block; height: 55px; object-fit: contain; width: 60px; }
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
