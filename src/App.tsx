@@ -694,7 +694,7 @@ disclosure_text_snapshot:
           <a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>For Builders</a>
           <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          <a className="nav-cta" href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>Get A Cash Offer <Arrow /></a>
+          {route === '/builders' ? <a className="nav-cta" href="#builder-form" onClick={() => setMenuOpen(false)}>Submit Buy Box <Arrow /></a> : <a className="nav-cta" href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>Get A Cash Offer <Arrow /></a>}
         </nav>
     
         <button
