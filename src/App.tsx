@@ -689,7 +689,6 @@ disclosure_text_snapshot:
           <Logo />
         </a>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
-          <a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>How it works</a>
           <a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>For Landowners</a>
           <a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>For Builders</a>
           <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a>
