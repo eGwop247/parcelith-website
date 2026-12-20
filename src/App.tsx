@@ -821,9 +821,9 @@ disclosure_text_snapshot:
           <div>
             <p className="eyebrow"><span /> Common seller situations</p>
 <AnimatedTitle
-  enMain="Turn an unwanted parcel into a clean, simple sale."
+  enMain="Sell your unwanted land, hassle-free."
   enEm=""
-  esMain="Convierta un terreno no deseado en una venta limpia y sencilla."
+  esMain="Venda su terreno no deseado sin complicaciones."
   esEm=""
   inlineEm={true}
 />
