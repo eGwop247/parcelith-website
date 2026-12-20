@@ -1005,7 +1005,7 @@ disclosure_text_snapshot:
               </div>
             </div>
           </section>
-        </>>
+        </>
 )}
 
       {route === '/about' && (
