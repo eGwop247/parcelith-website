@@ -904,8 +904,34 @@ disclosure_text_snapshot:
             ))}
           </div>
         </section>
+  </>
+)}
 
-        <section className="focus section-pad">
+      {route === '/builders' && (
+        <>
+
+        <section className="diligence section-pad">
+          <div className="section-heading compact">
+            <div>
+              <p className="eyebrow"><span /> Initial site intelligence</p>
+              <h2>Every site starts<br />with <em>better questions.</em></h2>
+            </div>
+            <p>Our early review helps identify material issues before a site moves deeper into diligence. Final feasibility remains subject to buyer verification and municipal approval.</p>
+          </div>
+          <div className="diligence-grid">
+            {[
+              ['01', 'Zoning & yield', 'Use, setbacks, density, and lot coverage'],
+              ['02', 'Access & frontage', 'Recorded access and right-of-way context'],
+              ['03', 'Flood & environment', 'FEMA mapping and initial environmental screen'],
+              ['04', 'Utility proximity', 'Available water, sewer, and power indicators'],
+              ['05', 'Title & liens', 'Ownership, encumbrance, and municipal search'],
+              ['06', 'Market context', 'Nearby land and new-construction activity'],
+            ].map(([n, title, body]) => (
+              <article key={n}><span>{n}</span><h3>{title}</h3><p>{body}</p></article>
+            ))}
+          </div>
+        </section>
+                  <section className="focus section-pad">
           <div className="focus-visual">
             <div className="process-collage">
               <div className="collage-main">
@@ -979,35 +1005,8 @@ disclosure_text_snapshot:
               </div>
             </div>
           </section>
-        </>
-      )}
-
-      {route === '/builders' && (
-        <>
-
-        <section className="diligence section-pad">
-          <div className="section-heading compact">
-            <div>
-              <p className="eyebrow"><span /> Initial site intelligence</p>
-              <h2>Every site starts<br />with <em>better questions.</em></h2>
-            </div>
-            <p>Our early review helps identify material issues before a site moves deeper into diligence. Final feasibility remains subject to buyer verification and municipal approval.</p>
-          </div>
-          <div className="diligence-grid">
-            {[
-              ['01', 'Zoning & yield', 'Use, setbacks, density, and lot coverage'],
-              ['02', 'Access & frontage', 'Recorded access and right-of-way context'],
-              ['03', 'Flood & environment', 'FEMA mapping and initial environmental screen'],
-              ['04', 'Utility proximity', 'Available water, sewer, and power indicators'],
-              ['05', 'Title & liens', 'Ownership, encumbrance, and municipal search'],
-              ['06', 'Market context', 'Nearby land and new-construction activity'],
-            ].map(([n, title, body]) => (
-              <article key={n}><span>{n}</span><h3>{title}</h3><p>{body}</p></article>
-            ))}
-          </div>
-        </section>
-        </>
-      )}
+        </>>
+)}
 
       {route === '/about' && (
         <>
