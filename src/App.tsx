@@ -904,6 +904,50 @@ disclosure_text_snapshot:
             ))}
           </div>
         </section>
+ <section className="focus section-pad">
+            <div className="corridors-wrapper">
+              <div className="corridors-header">
+                <p className="eyebrow"><span /> Active Acquisition Corridors</p>
+                <h3>Priority growth markets across 46 U.S. states.</h3>
+                <p>
+                  Parcelith Capital Group LLC actively evaluates residential infill lots, redevelopment sites, and small-scale acreage across high-demand U.S. housing corridors (excluding Illinois, Oklahoma, South Carolina, and Philadelphia).
+                </p>
+              </div>
+
+              <div className="corridors-grid">
+                <div className="corridor-card">
+                  <p className="corridor-tag">01 · Florida &amp; Southeast</p>
+                  <h4>High-Growth Sunbelt Infill</h4>
+                  <ul className="corridor-list">
+                    <li><strong>Florida:</strong> Fort Lauderdale, Orlando, Tampa Bay, Ocala, Palm Coast, Cape Coral, Fort Myers, Port St. Lucie</li>
+                    <li><strong>Georgia:</strong> Atlanta Metro, Savannah, Augusta</li>
+                    <li><strong>Carolinas &amp; TN:</strong> Charlotte, Raleigh-Durham, Nashville, Knoxville</li>
+                  </ul>
+                </div>
+
+                <div className="corridor-card">
+                  <p className="corridor-tag">02 · Texas &amp; Southwest</p>
+                  <h4>Expanding Metro &amp; Suburban Lots</h4>
+                  <ul className="corridor-list">
+                    <li><strong>Texas:</strong> Austin, Dallas-Fort Worth, Houston, San Antonio</li>
+                    <li><strong>Arizona &amp; Mountain West:</strong> Phoenix Metro, Tucson, Boise, Salt Lake City</li>
+                    <li><strong>Midwest &amp; Mid-Atlantic:</strong> Columbus, Indianapolis, Northern Virginia</li>
+                  </ul>
+                </div>
+
+                <div className="corridor-card">
+                  <p className="corridor-tag">03 · Nationwide Coverage</p>
+                  <h4>46-State Acquisition Footprint</h4>
+                  <p className="corridor-copy">
+                    Own a buildable parcel outside our primary corridors? We evaluate infill lots and development tracts nationwide across <strong>46 U.S. states</strong>.
+                  </p>
+                  <p className="corridor-note">
+                    *Parcelith Capital Group LLC does not operate in Illinois, Oklahoma, South Carolina, or Philadelphia.
+                  </p>
+                </div>
+              </div>
+            </div> 
+ </section>         
   </>
 )}
 
@@ -962,48 +1006,6 @@ disclosure_text_snapshot:
               </div>
             </div>
 
-            <div className="corridors-wrapper">
-              <div className="corridors-header">
-                <p className="eyebrow"><span /> Active Acquisition Corridors</p>
-                <h3>Priority growth markets across 46 U.S. states.</h3>
-                <p>
-                  Parcelith Capital Group LLC actively evaluates residential infill lots, redevelopment sites, and small-scale acreage across high-demand U.S. housing corridors (excluding Illinois, Oklahoma, South Carolina, and Philadelphia).
-                </p>
-              </div>
-
-              <div className="corridors-grid">
-                <div className="corridor-card">
-                  <p className="corridor-tag">01 · Florida &amp; Southeast</p>
-                  <h4>High-Growth Sunbelt Infill</h4>
-                  <ul className="corridor-list">
-                    <li><strong>Florida:</strong> Fort Lauderdale, Orlando, Tampa Bay, Ocala, Palm Coast, Cape Coral, Fort Myers, Port St. Lucie</li>
-                    <li><strong>Georgia:</strong> Atlanta Metro, Savannah, Augusta</li>
-                    <li><strong>Carolinas &amp; TN:</strong> Charlotte, Raleigh-Durham, Nashville, Knoxville</li>
-                  </ul>
-                </div>
-
-                <div className="corridor-card">
-                  <p className="corridor-tag">02 · Texas &amp; Southwest</p>
-                  <h4>Expanding Metro &amp; Suburban Lots</h4>
-                  <ul className="corridor-list">
-                    <li><strong>Texas:</strong> Austin, Dallas-Fort Worth, Houston, San Antonio</li>
-                    <li><strong>Arizona &amp; Mountain West:</strong> Phoenix Metro, Tucson, Boise, Salt Lake City</li>
-                    <li><strong>Midwest &amp; Mid-Atlantic:</strong> Columbus, Indianapolis, Northern Virginia</li>
-                  </ul>
-                </div>
-
-                <div className="corridor-card">
-                  <p className="corridor-tag">03 · Nationwide Coverage</p>
-                  <h4>46-State Acquisition Footprint</h4>
-                  <p className="corridor-copy">
-                    Own a buildable parcel outside our primary corridors? We evaluate infill lots and development tracts nationwide across <strong>46 U.S. states</strong>.
-                  </p>
-                  <p className="corridor-note">
-                    *Parcelith Capital Group LLC does not operate in Illinois, Oklahoma, South Carolina, or Philadelphia.
-                  </p>
-                </div>
-              </div>
-            </div>
           </section>
         </>
 )}
