@@ -958,7 +958,12 @@ disclosure_text_snapshot:
           <div className="section-heading compact">
             <div>
               <p className="eyebrow"><span /> Initial site intelligence</p>
-              <h2>Every site starts<br />with <em>better questions.</em></h2>
+<AnimatedTitle
+  enMain="Every site starts"
+  enEm="with better questions."
+  esMain="Cada sitio comienza"
+  esEm="con mejores preguntas."
+/>            
             </div>
             <p>Our early review helps identify material issues before a site moves deeper into diligence. Final feasibility remains subject to buyer verification and municipal approval.</p>
           </div>
@@ -1220,88 +1225,12 @@ disclosure_text_snapshot:
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
-<h2
-  ref={builderHeadingRef}
-  translate="no"
-  className={`notranslate uncrumble-heading ${builderVisible ? 'is-visible' : ''}`}
-  aria-label={lang === 'es' ? 'Cuéntanos qué estás buscando.' : "Tell us what you're looking for."}
->
-  {(lang === 'es' ? [
-  
-                  ['Cuéntanos', 'qué'],
-                  ['estás', 'buscando.'],
-                ]
-              : [
-                  ['Tell', 'us', 'what', "you're"],
-                  ['looking', 'for.'],
-                ]
-            ).map((line, lineIdx) => (
-              <span key={`${lang}-${lineIdx}`} className="uncrumble-line">
-                {line.map((word, wordIdx) => (
-                  <span
-                    key={`${lang}-${wordIdx}`}
-                    className={`uncrumble-word ${word === 'for.' || word === 'buscando.' ? 'italic-accent' : ''}`}
-                  >
-
-          {word.split('').map((char, charIdx) => {
-            const index = lineIdx * 20 + wordIdx * 6 + charIdx;
-            const baseY = lineIdx === 0 ? 54 : 10;
-            const delay = (0.3 + index * 0.045).toFixed(2);
-
-            const chunks = [
-              {
-                tx: ((index * 53) % 120) - 60,
-                ty: baseY,
-                rot: ((index * 47) % 90) - 45,
-              },
-              {
-                tx: (((index + 3) * 61) % 130) - 65,
-                ty: baseY,
-                rot: (((index + 2) * 59) % 100) - 50,
-              },
-              {
-                tx: (((index + 7) * 43) % 110) - 55,
-                ty: baseY,
-                rot: (((index + 5) * 67) % 110) - 55,
-              },
-              {
-                tx: (((index + 11) * 37) % 100) - 50,
-                ty: baseY,
-                rot: (((index + 8) * 53) % 95) - 47,
-              },
-            ];
-
-            return (
-              <span
-                key={charIdx}
-                className="uncrumble-char"
-                style={{ '--delay': `${delay}s` } as React.CSSProperties}
-              >
-                <span className="char-solid">{char}</span>
-
-                {chunks.map((c, cIdx) => (
-                  <span
-                    key={`chunk-${cIdx}`}
-                    aria-hidden="true"
-                    className={`char-chunk chunk-${cIdx + 1}`}
-                    style={{
-                      '--tx': `${c.tx}px`,
-                      '--ty': `${c.ty}px`,
-                      '--rot': `${c.rot}deg`,
-                    } as React.CSSProperties}
-                  >
-                    {char}
-                  </span>
-                ))}
-              </span>
-            );
-          })}
-          {'\u00A0'}
-        </span>
-      ))}
-    </span>
-  ))}
-</h2>
+<AnimatedTitle
+  enMain="Tell us what you're looking"
+  enEm="for."
+  esMain="Cuéntanos qué estás"
+  esEm="buscando."
+/>
 
             <p>Share your acquisition criteria or upload an existing buy box. We’ll use it to identify relevant off-market opportunities before they are broadly marketed.</p>
             <div className="builder-points">
