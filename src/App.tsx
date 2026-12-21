@@ -1547,16 +1547,16 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
           <div className="notranslate"><Logo /></div>
           <p style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.3rem)', lineHeight: 1.15 }}>We find the land.<br />Builders create the future.</p>
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
-        </div>
-      <div className="footer-grid" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.8fr)' }}>
+      </div>
+      <div className="footer-grid">
         <div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <span>Contact</span>
           <a href="tel:+19545462467">(954) 546-2467</a>
-          <p style={{ margin: '10px 0 2px', fontSize: '0.82rem', opacity: 0.75 }}>Landowners &amp; General</p>
-          <a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
-          <p style={{ margin: '10px 0 2px', fontSize: '0.82rem', opacity: 0.75 }}>Builders</p>
-          <a href="mailto:dispo@parcelithcapitalgroup.com">dispo@parcelithcapitalgroup.com</a>
+          <p style={{ margin: '10px 0 0', fontSize: '0.82rem', opacity: 0.75, lineHeight: 1.2 }}>Landowners &amp; General</p>
+          <a href="mailto:info@parcelithcapitalgroup.com" style={{ marginTop: 0, paddingTop: 0 }}>info@parcelithcapitalgroup.com</a>
+          <p style={{ margin: '10px 0 0', fontSize: '0.82rem', opacity: 0.75, lineHeight: 1.2 }}>Builders</p>
+          <a href="mailto:dispo@parcelithcapitalgroup.com" style={{ marginTop: 0, paddingTop: 0 }}>dispo@parcelithcapitalgroup.com</a>
 
              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', gap: '14px', marginTop: '12px', width: '100%' }}>
               <a
