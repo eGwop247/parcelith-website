@@ -741,14 +741,14 @@ disclosure_text_snapshot:
 </a>
               
             </div>
-            <p className="hero-note">No seller commissions · No obligation · Direct communication</p>
+            <p className="hero-note">No seller commissions / fees · No obligation · Direct communication</p>
           </div>
           
         </section>
 
         <section className="trust-bar" aria-label="Service highlights">
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
-          <div><strong>$0</strong><span>Seller commissions</span></div>
+          <div><strong>$0</strong><span>Seller commissions / fees</span></div>
           <div><strong>Direct</strong><span>No brokerage fees</span></div>
           <div><strong>Off-Market</strong><span>Pre-vetted deal flow</span></div>
         </section>
