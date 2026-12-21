@@ -1016,13 +1016,12 @@ disclosure_text_snapshot:
         <section className="about section-pad" id="about">
           <div className="about-copy">
             <p className="eyebrow light"><span /> About Parcelith</p>
-                     <h2 className="notranslate">
-            {lang === 'es' ? (
-              <>Construido en torno al<br /><em>terreno mismo.</em></>
-            ) : (
-              <>Built around the<br /><em>land itself.</em></>
-            )}
-          </h2>
+<AnimatedTitle
+  enMain="Built around the"
+  enEm="land itself."
+  esMain="Construido en torno al"
+  esEm="terreno mismo."
+/>
 
             <p>Parcelith Capital Group LLC is a Fort Lauderdale-based principal land acquisition firm. We work directly with owners, builders, and development partners to create a more disciplined path from off-market parcel to development opportunity.</p>
             <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
