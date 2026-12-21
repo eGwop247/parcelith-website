@@ -1548,7 +1548,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
           <p style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.3rem)', lineHeight: 1.15 }}>We find the land.<br />Builders create the future.</p>
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
-        <div className="footer-grid">
+      <div className="footer-grid" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.8fr)' }}>
         <div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
         <div><span>Hours</span><p>Monday to Friday<br />9:00 AM – 6:00 PM<br />Saturday<br />10:00 AM – 2:00 PM<br />Sunday Closed</p></div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
