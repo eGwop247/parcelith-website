@@ -1610,7 +1610,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
               </a>
             </div>
           </div>
-        <div><span>Hours</span><p>Monday to Friday<br />9:00 AM – 6:00 PM<br />Saturday<br />10:00 AM – 2:00 PM<br />Sunday Closed</p></div>
+        <div><span>Hours</span><p>Monday to Friday<br />9:00 AM – 6:00 PM EST<br />Saturday<br />10:00 AM – 2:00 PM EST<br />Sunday Closed</p></div>
 
           <div><span>Navigate</span><a href="#landowners">Landowners</a><a href="#landowners">Builders</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#legal">Legal</a></div>
         </div>
