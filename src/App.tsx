@@ -1612,7 +1612,7 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
           </div>
         <div><span>Hours</span><p>Monday to Friday<br />9:00 AM – 6:00 PM EST<br />Saturday<br />10:00 AM – 2:00 PM EST<br />Sunday Closed</p></div>
 
-        <div><span>Navigate</span><a href="/landowners">Landowners</a><a href="/builders">Builders</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="#legal">Legal</a></div>
+        <div><span>Navigate</span><a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>Landowners</a><a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>Builders</a><a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a><a href="/about#faq" onClick={(e) => { e.preventDefault(); navigate('/about'); setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 100); }}>FAQ</a><a href="#legal" onClick={(e) => { if (window.location.hash === '#legal') { e.preventDefault(); window.location.reload(); } }}>Legal</a></div>
         </div>
         <div
             className="footer-disclosures"
