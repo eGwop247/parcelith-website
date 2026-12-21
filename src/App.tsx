@@ -1549,11 +1549,13 @@ I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding ma
           <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
         </div>
         <div className="footer-grid">
-        <div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-            <span>Contact</span>
-            <a href="tel:+19545462467">(954) 546-2467</a>
-            <a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
+<div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p><span style={{ marginTop: '12px', display: 'block' }}>Hours</span><p>Monday to Friday<br />9:00 AM – 6:00 PM<br />Saturday<br />10:00 AM – 2:00 PM<br />Sunday Closed</p></div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+          <span>Contact</span>
+          <a href="tel:+19545462467">(954) 546-2467</a>
+          <a href="mailto:info@parcelithcapitalgroup.com">Sellers &amp; General: info@parcelithcapitalgroup.com</a>
+          <a href="mailto:dispo@parcelithcapitalgroup.com">Builders: dispo@parcelithcapitalgroup.com</a>
+
              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', gap: '14px', marginTop: '12px', width: '100%' }}>
               <a
                 href="https://www.instagram.com/parcelithcapitalgroup/"
