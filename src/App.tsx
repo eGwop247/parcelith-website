@@ -629,8 +629,8 @@ setBuilderSubmitting(true)
               sms_checkbox_checked: builderSmsConsent,
 disclosure_version_id: 'DISC-V1.2',
 disclosure_text_snapshot:
-  'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our Privacy Policy and Terms of Service.',
-
+        'I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and direct-to-owner acquisition opportunities. ' +
+        'Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.'
             }),
           })
         );
@@ -750,7 +750,7 @@ disclosure_text_snapshot:
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions / fees</span></div>
           <div><strong>Direct</strong><span>No brokerage fees</span></div>
-          <div><strong>Off-Market</strong><span>Pre-vetted deal flow</span></div>
+        <div><strong>Direct-Source</strong><span>Pre-vetted deal flow</span></div>
         </section>
 
         <section className="pathways section-pad" id="landowners">
@@ -789,8 +789,7 @@ disclosure_text_snapshot:
               <div className="card-number">02</div>
               <MiniIcon type="builder" />
               <p className="card-kicker">For builders & development partners</p>
-              <h3>Access sites that match how you build.</h3>
-              <p>Share your buy box and receive relevant off-market opportunities screened against practical development criteria.</p>
+              <h3>Access sites that match how you build.</h3><p>Share your buy box and receive relevant direct-to-owner opportunities screened against practical development criteria.</p>
               <ul>
                 <li>Buy-box matched deal flow</li>
                 <li>Pre-screened for buildability and utility access</li>
@@ -1232,8 +1231,8 @@ disclosure_text_snapshot:
   esEm="buscando."
 />
 
-            <p>Share your acquisition criteria or upload an existing buy box. We’ll use it to identify relevant off-market opportunities before they are broadly marketed.</p>
-            <div className="builder-points">
+          <p>Share your acquisition criteria or upload an existing buy box. We'll use it to identify relevant direct-to-owner opportunities before they are broadly marketed.</p>
+          <div className="builder-points">
               <span>Buy-box matched opportunities</span>
               <span>Direct disposition communication</span>
               <span>No broker markups</span>
@@ -1417,8 +1416,7 @@ disclosure_text_snapshot:
       style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
     />
 <span>
-I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and off-market acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our{' '}
-
+                      I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and direct-to-owner acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our{' '}
   <a
     href="/privacy-policy"
     onClick={(e) => {
