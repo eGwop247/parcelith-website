@@ -1053,8 +1053,8 @@ disclosure_text_snapshot:
           <AnimatedTitle
             enMain="Let's take a look at"
             enEm="your land."
-            esMain="Echemos un vistazo a"
-            esEm="tu terreno."
+            esMain="Echemos un vistazo"
+            esEm="a tu terreno."
           />
 
             <p>Enter your property address or parcel folio number below to receive a direct, no-obligation offer within 48 hours.</p>
