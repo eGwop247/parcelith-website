@@ -370,7 +370,8 @@ function ConstructionTitle() {
           {renderBricks('Cuéntanos qué', 0)}
           <br />
           {renderBricks('estás ', 10)}
-          <em style={{ display: 'inline' }}>{renderBricks('buscando.', 15)}</em>
+          <em>{renderBricks('buscando.', 15)}</em>
+
         </>
       ) : (
         <>
