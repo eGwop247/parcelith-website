@@ -1075,6 +1075,19 @@ disclosure_text_snapshot:
             </div>
           ) : (
             <form onSubmit={submitLandowner}>
+                                  <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+                      <label htmlFor="landowner_company_url">Company Website</label>
+                      <input
+                        type="text"
+                        id="landowner_company_url"
+                        name="company_url"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
+
               <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
               <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
               <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
@@ -1253,6 +1266,19 @@ disclosure_text_snapshot:
             </div>
           ) : (
             <form className="builder-form" onSubmit={submitBuilder}>
+                                  <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+                      <label htmlFor="builder_company_url">Company Website</label>
+                      <input
+                        type="text"
+                        id="builder_company_url"
+                        name="company_url"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
+
               <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
               <div className="field"><label htmlFor="firm">Builder / acquisition firm *</label><input id="firm" required placeholder="Company name" /></div>
               <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
