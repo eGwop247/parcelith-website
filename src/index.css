@@ -915,3 +915,40 @@ footer .logo img { height: 55px; width: 60px; }
   color: var(--white, #fffefa);
 }
 
+/* Dark variant for light backgrounds (Left Card) */
+.pill-cta-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 10px 14px 10px 24px;
+  border: 1px solid rgba(12, 48, 48, 0.45);
+  border-radius: 9999px;
+  color: var(--ink, #0c3030);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.pill-cta-btn-dark .pill-cta-icon {
+  border-color: rgba(12, 48, 48, 0.45);
+  color: var(--ink, #0c3030);
+}
+
+.pill-cta-btn-dark:hover {
+  border-color: var(--ink, #0c3030);
+  background-color: var(--ink, #0c3030);
+  color: var(--white, #fffefa);
+}
+
+.pill-cta-btn-dark:hover .pill-cta-icon {
+  border-color: var(--white, #fffefa);
+  background-color: var(--white, #fffefa);
+  color: var(--ink, #0c3030);
+}
+
