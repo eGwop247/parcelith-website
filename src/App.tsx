@@ -725,25 +725,36 @@ disclosure_text_snapshot:
         <p className="hero-copy">We acquire direct-to-owner land parcels and prepare build-ready infill sites for residential builders.</p>
 
             <div className="hero-actions">
-<a
-  className="button button-primary"
+
+              <a
   href="/sell-land"
+  className="pill-cta-btn-mint"
   onClick={(e) => {
     e.preventDefault();
     navigate('/sell-land');
   }}
 >
-  Get a cash offer <Arrow />
+  <span>Get a cash offer</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
 </a>
 <a
-  className="button button-ghost"
   href="/builders"
+  className="pill-cta-btn"
   onClick={(e) => {
     e.preventDefault();
     navigate('/builders');
   }}
 >
-  Join the Buyers List <Arrow />
+  <span>Join the Buyers List</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
 </a>
               
             </div>
