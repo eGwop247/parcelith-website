@@ -1293,9 +1293,13 @@ disclosure_text_snapshot:
   </span>
 </label>
 
-
-                <button className="button button-dark" type="submit" disabled={landownerSubmitting}>
-  {landownerSubmitting ? 'Submitting...' : <>Request review <Arrow /></>}
+<button className="pill-cta-btn-submit" type="submit" disabled={landownerSubmitting}>
+  <span>{landownerSubmitting ? 'Submitting...' : 'Request review'}</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
 </button>
 
               </div>
@@ -1597,8 +1601,13 @@ disclosure_text_snapshot:
     </span>
   </label>
 
-                <button className="button button-dark" type="submit" disabled={builderSubmitting}>
-  {builderSubmitting ? 'Submitting...' : <>Submit buy box <Arrow /></>}
+<button className="pill-cta-btn-submit" type="submit" disabled={builderSubmitting}>
+  <span>{builderSubmitting ? 'Submitting...' : 'Submit buy box'}</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
 </button>
 
               </div>
