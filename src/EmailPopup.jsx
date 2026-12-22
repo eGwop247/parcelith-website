@@ -1,13 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function EmailPopup({ isOpen, onClose }) {
   const [result, setResult] = useState("");
   const [isSending, setIsSending] = useState(false);
+    const [honeypot, setHoneypot] = useState("");
+  const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (isOpen) {
+      setFormLoadedAt(Date.now());
+      setHoneypot("");
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+        if (honeypot.trim() !== "" || Date.now() - formLoadedAt < 2000) return;
+
     setIsSending(true);
     setResult("Sending email...");
 
@@ -58,6 +69,19 @@ export default function EmailPopup({ isOpen, onClose }) {
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <input type="checkbox" name="botcheck" style={{ display: "none" }} />
+                    <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+            <label htmlFor="popup_company_url">Company Website</label>
+            <input
+              type="text"
+              id="popup_company_url"
+              name="company_url"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </div>
+
           <div style={styles.fieldRow}>
             <span style={styles.label}>To:</span>
             <span style={styles.recipientChip}>Parcelith Capital Group</span>
