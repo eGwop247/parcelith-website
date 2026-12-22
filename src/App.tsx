@@ -1050,13 +1050,12 @@ disclosure_text_snapshot:
         <section className="offer section-pad" id="offer">
           <div className="offer-copy">
             <p className="eyebrow"><span /> Confidential parcel review</p>
-<AnimatedTitle
-  enMain="Let's take a look at your"
-  enEm="land."
-  esMain="Echemos un vistazo a tu"
-  esEm="terreno."
-  inlineEm
-/>
+          <AnimatedTitle
+            enMain="Let's take a look at"
+            enEm="your land."
+            esMain="Echemos un vistazo a"
+            esEm="tu terreno."
+          />
 
             <p>Enter your property address or parcel folio number below to receive a direct, no-obligation offer within 48 hours.</p>
             <p style={{ marginTop: '0.5rem', fontWeight: 500 }}>100% direct review — no call centers, no auto-dialers, and $0 seller commissions / fees.</p>
