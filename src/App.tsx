@@ -829,7 +829,6 @@ disclosure_text_snapshot:
               enEm="hassle-free."
               esMain="Venda su terreno no deseado"
               esEm="sin complicaciones."
-  inlineEm={true}
 />
 
           </div>
