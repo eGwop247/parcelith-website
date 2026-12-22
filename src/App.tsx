@@ -1242,12 +1242,12 @@ disclosure_text_snapshot:
           <div className="builder-form-copy">
             <p className="eyebrow"><span /> Builder & buyer onboarding</p>
 
-<AnimatedTitle
-  enMain="Tell us what you're looking"
-  enEm="for."
-  esMain="Cuéntanos qué estás"
-  esEm="buscando."
-/>
+          <AnimatedTitle
+            enMain="Tell us what you're"
+            enEm="looking for."
+            esMain="Cuéntanos qué"
+            esEm="estás buscando."
+          />
 
           <p>Share your acquisition criteria or upload an existing buy box. We'll use it to identify relevant direct-to-owner opportunities before they are broadly marketed.</p>
           <div className="builder-points">
