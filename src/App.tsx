@@ -1037,7 +1037,7 @@ disclosure_text_snapshot:
           </div>
          <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
             
-            <p>“Clear terms. Careful review. Direct communication.”</p>
+          <p>“Clear terms. Careful review. Built on integrity.”</p>
             <span>Our operating standard</span>
           </blockquote>
         </section>
