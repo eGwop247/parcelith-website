@@ -1030,3 +1030,42 @@ footer .logo img { height: 55px; width: 60px; }
   margin-top: 0;
 }
 
+/* Compact filled dark-teal pill variant for the top navigation header */
+.pill-cta-btn-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+  padding: 8px 10px 8px 20px;
+  border: 1px solid var(--ink, #0c3030);
+  border-radius: 9999px;
+  background-color: var(--ink, #0c3030);
+  color: var(--white, #fffefa);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.pill-cta-btn-header .pill-cta-icon {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(255, 254, 250, 0.45);
+  color: var(--white, #fffefa);
+}
+
+.pill-cta-btn-header:hover {
+  background-color: transparent;
+  border-color: var(--ink, #0c3030);
+  color: var(--ink, #0c3030);
+}
+
+.pill-cta-btn-header:hover .pill-cta-icon {
+  border-color: var(--ink, #0c3030);
+  background-color: var(--ink, #0c3030);
+  color: var(--white, #fffefa);
+}
+
