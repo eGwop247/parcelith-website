@@ -391,6 +391,8 @@ export default function App() {
   const [builderVisible, setBuilderVisible] = useState(false);
   const [showBuyBoxUpload, setShowBuyBoxUpload] = useState(false);
   const [route, setRoute] = useState<PageRoute>(() => getCurrentRoute());
+  const [honeypot, setHoneypot] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
 
   useEffect(() => {
     const onPopState = () => setRoute(getCurrentRoute());
@@ -496,6 +498,7 @@ useEffect(() => {
     const A2P_LOG_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyOw7lGlhqSQvaUGHMw0OKeCQfupJlyVEt1KNvzJqKwJ_62_O28yZ89lFDKSXCfmHMzqA/exec';
     const submitLandowner = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+          if (honeypot.trim() !== '' || Date.now() - formLoadedAt < 2000) return;
     if (landownerSubmitting) return
     setLandownerSubmitting(true)
 
@@ -565,6 +568,7 @@ useEffect(() => {
 
    const submitBuilder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+         if (honeypot.trim() !== '' || Date.now() - formLoadedAt < 2000) return;
     if (builderSubmitting) return
 setBuilderSubmitting(true)
  
