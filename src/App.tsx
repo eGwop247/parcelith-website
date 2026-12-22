@@ -699,7 +699,38 @@ disclosure_text_snapshot:
           <a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>For Builders</a>
           <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          {route === '/builders' ? <a className="nav-cta" href="#builder-form" onClick={() => setMenuOpen(false)}>Submit Buy Box <Arrow /></a> : <a className="nav-cta" href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>Get A Cash Offer <Arrow /></a>}
+
+          {route === '/builders' ? (
+  <a
+    className="pill-cta-btn-header"
+    href="#builder-form"
+    onClick={() => setMenuOpen(false)}
+  >
+    <span>Submit Buy Box</span>
+    <span className="pill-cta-icon">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </span>
+  </a>
+) : (
+  <a
+    className="pill-cta-btn-header"
+    href="/sell-land"
+    onClick={(e) => {
+      e.preventDefault();
+      navigate('/sell-land');
+    }}
+  >
+    <span>Get A Cash Offer</span>
+    <span className="pill-cta-icon">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </span>
+  </a>
+)}
+          
         </nav>
     
         <button
