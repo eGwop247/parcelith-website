@@ -923,9 +923,9 @@ disclosure_text_snapshot:
                   <p className="corridor-tag">01 · Florida &amp; Southeast</p>
                   <h4>High-Growth Sunbelt Infill</h4>
                   <ul className="corridor-list">
-                    <li><strong>Florida:</strong> Fort Lauderdale, Orlando, Tampa Bay, Ocala, Palm Coast, Cape Coral, Fort Myers, Port St. Lucie</li>
-                    <li><strong>Georgia:</strong> Atlanta Metro, Savannah, Augusta</li>
-                    <li><strong>Carolinas &amp; TN:</strong> Charlotte, Raleigh-Durham, Nashville, Knoxville</li>
+              <li><strong>Florida:</strong> Fort Lauderdale, Orlando, Poinciana, Winter Park, Polk County, Indian Lake Estates, Tampa, Pasco County, Pinellas County, Inverness, Pine Ridge, Spring Hill, Citrus Springs, Royal Highlands, Sugar Mill Woods, Ocala, Palm Coast, Marion Oaks, Jacksonville, Daytona Park, Palm Bay, Sebastian, Vero Beach, Port St. John, Port St. Lucie, LaBelle, Cape Coral, Fort Myers, North Port, Deep Creek, Lehigh Acres, Port Charlotte</li>
+              <li><strong>Georgia:</strong> Atlanta Metro, Savannah, Augusta</li>
+              <li><strong>Carolinas &amp; TN:</strong> Charlotte, Raleigh-Durham, Nashville, Knoxville</li>
                   </ul>
                 </div>
 
