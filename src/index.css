@@ -873,3 +873,45 @@ footer .logo img { height: 55px; width: 60px; }
     gap: 1.5rem;
   }
 }
+
+.pill-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 10px 14px 10px 24px;
+  border: 1px solid rgba(255, 254, 250, 0.85);
+  border-radius: 9999px;
+  color: var(--white, #fffefa);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.pill-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 254, 250, 0.85);
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+.pill-cta-btn:hover {
+  border-color: var(--ink, #0c3030);
+  color: var(--ink, #0c3030);
+}
+
+.pill-cta-btn:hover .pill-cta-icon {
+  border-color: var(--ink, #0c3030);
+  background-color: var(--ink, #0c3030);
+  color: var(--white, #fffefa);
+}
+
