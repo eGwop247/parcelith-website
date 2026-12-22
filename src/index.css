@@ -952,3 +952,39 @@ footer .logo img { height: 55px; width: 60px; }
   color: var(--ink, #0c3030);
 }
 
+/* Mint-green filled pill variant for the primary hero CTA */
+.pill-cta-btn-mint {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px 10px 24px;
+  border: 1px solid var(--mint, #64d6ac);
+  border-radius: 9999px;
+  background-color: var(--mint, #64d6ac);
+  color: var(--ink, #0c3030);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.pill-cta-btn-mint .pill-cta-icon {
+  border-color: rgba(12, 48, 48, 0.45);
+  color: var(--ink, #0c3030);
+}
+
+.pill-cta-btn-mint:hover {
+  background-color: var(--white, #fffefa);
+  border-color: var(--white, #fffefa);
+  color: var(--ink, #0c3030);
+}
+
+.pill-cta-btn-mint:hover .pill-cta-icon {
+  border-color: var(--ink, #0c3030);
+  background-color: var(--ink, #0c3030);
+  color: var(--white, #fffefa);
+}
+
