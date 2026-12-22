@@ -773,7 +773,7 @@ disclosure_text_snapshot:
               <MiniIcon type="owner" />
               <p className="card-kicker">For property owners</p>
               <h3>Turn your land into a straightforward sale.</h3>
-              <p>Receive a direct, no-obligation evaluation without listing delays, open houses, or broker commissions.</p>
+              <p>Receive a direct, no-obligation evaluation without listing delays, signage, or broker commissions.</p>
               <ul>
                 <li>As-is purchase with zero realtor commissions</li>
                 <li>Standard title &amp; closing costs covered</li>
