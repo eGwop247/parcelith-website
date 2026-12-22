@@ -780,15 +780,22 @@ disclosure_text_snapshot:
                 <li>Standard title &amp; closing costs covered</li>
                 <li>Flexible closing timelines &amp; one point of contact</li>
               </ul>
-            <a
-              href="/sell-land"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/sell-land');
-              }}
-            >
-              Get A Cash Offer <Arrow />
-            </a>
+              
+<a
+  href="/sell-land"
+  className="pill-cta-btn-dark"
+  onClick={(e) => {
+    e.preventDefault();
+    navigate('/sell-land');
+  }}
+>
+  <span>Get A Cash Offer</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
+</a>
 
             </article>
             <article className="path-card builder-card" id="builders">
@@ -801,15 +808,22 @@ disclosure_text_snapshot:
                 <li>Pre-screened for buildability and utility access</li>
                 <li>Clear disposition terms</li>
               </ul>
-            <a
-              href="/builders"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/builders');
-              }}
-            >
-              Submit your buy box <Arrow />
-            </a>
+
+              <a
+  href="/builders"
+  className="pill-cta-btn"
+  onClick={(e) => {
+    e.preventDefault();
+    navigate('/builders');
+  }}
+>
+  <span>Submit your buy box</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
+</a>
 
             </article>
           </div>
