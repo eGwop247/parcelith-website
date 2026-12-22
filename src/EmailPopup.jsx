@@ -129,9 +129,16 @@ export default function EmailPopup({ isOpen, onClose }) {
           />
 
           <div style={styles.footer}>
-            <button type="submit" disabled={isSending} style={styles.sendBtn}>
-              {isSending ? "Sending..." : "Send Email"}
-            </button>
+
+<button className="pill-cta-btn-submit" type="submit" disabled={isSending}>
+  <span>{isSending ? "Sending..." : "Send Email"}</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
+</button>
+
             {result && <span style={styles.status}>{result}</span>}
           </div>
         </form>
