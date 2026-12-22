@@ -717,7 +717,8 @@ disclosure_text_snapshot:
           <div className="hero-content">
             <p className="eyebrow light"><span /> Nationwide land acquisition</p>
           <h1>Direct land acquisitions,<br /><em>built for what comes next.</em></h1>
-            <p className="hero-copy">We purchase land directly from owners and connect initially vetted development sites with qualified residential builders.</p>
+        <p className="hero-copy">We acquire direct-to-owner land parcels and prepare build-ready infill sites for residential builders.</p>
+
             <div className="hero-actions">
 <a
   className="button button-primary"
