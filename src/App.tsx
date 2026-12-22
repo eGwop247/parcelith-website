@@ -1033,7 +1033,22 @@ disclosure_text_snapshot:
 />
 
         <p>Parcelith Capital Group LLC is a Fort Lauderdale-based land acquisition and advisory company. We work directly with owners, builders, and development partners to create a more disciplined path from underutilized parcels to development opportunity.</p>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); setIsPopupOpen(true); }}>Start a conversation <Arrow /></a>
+<a
+  href="#contact"
+  className="pill-cta-btn"
+  onClick={(e) => {
+    e.preventDefault();
+    setIsPopupOpen(true);
+  }}
+>
+  <span>Start a conversation</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
+</a>
+
           </div>
          <blockquote style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', alignSelf: 'center' }}> 
             
