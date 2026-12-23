@@ -1041,11 +1041,10 @@ disclosure_text_snapshot:
               />
             </div>
             <div className="collage-caption">
-              <span>
-                {landownerSlides[activeSlide % landownerSlides.length].stage} / 08 ·{' '}
-                {landownerSlides[activeSlide % landownerSlides.length].label}
-              </span>
-              <strong>{landownerSlides[activeSlide % landownerSlides.length].title}</strong>
+<span>
+  {landownerSlides[activeSlide % landownerSlides.length].label}
+</span>
+<strong>{landownerSlides[activeSlide % landownerSlides.length].title}</strong>
             </div>
           </div>
             
@@ -1151,7 +1150,7 @@ disclosure_text_snapshot:
               </div>
 
               <div className="collage-caption">
-                <span>{processSlides[activeSlide].stage} / 04 · {processSlides[activeSlide].label}</span>
+<span>{processSlides[activeSlide].label}</span>
                 <strong>{processSlides[activeSlide].title}</strong>
               </div>      
             </div>
