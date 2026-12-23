@@ -446,6 +446,17 @@ const closeLegalModal = () => {
   });
 };
 
+  useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('scroll') === 'contact') {
+    window.history.replaceState({}, '', window.location.pathname);
+    setTimeout(() => {
+      const target = document.getElementById('contact') || document.querySelector('footer');
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
+}, []);
+
 useEffect(() => {
   const el = document.getElementById('landowners');
   if (!el) return;
@@ -739,13 +750,13 @@ disclosure_text_snapshot:
 >
   About
 </button>
-<button
+
+          <button
   type="button"
   className="nav-link-btn"
   onClick={() => {
     setMenuOpen(false);
-    window.location.hash = 'contact';
-    window.location.reload();
+    window.location.href = `${window.location.pathname}?scroll=contact`;
   }}
 >
   Contact
