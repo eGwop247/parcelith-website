@@ -1194,5 +1194,48 @@ footer .logo img { height: 55px; width: 60px; }
   opacity: 0.75;
 }
 
+/* Landowner slideshow inside From parcel to possibility */
+.process-intro .process-collage {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 28px;
+}
+
+.process-intro .collage-main {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.process-intro .collage-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.process-intro .collage-caption {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--white, #fffefa);
+}
+
+.process-intro .collage-caption span {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.process-intro .collage-caption strong {
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
 
   
