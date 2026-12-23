@@ -39,14 +39,14 @@ const processSlides = [
 ];
 
 const landownerSlides = [
-  { image: '/landowner-01.jpg', stage: '01', label: 'Inherited or Unwanted Land', title: 'Turning inherited property into clean cash' },
-  { image: '/landowner-02.jpg', stage: '02', label: 'Inherited or Unwanted Land', title: 'No cleanup, listing, or long-distance upkeep' },
-  { image: '/landowner-03.jpg', stage: '03', label: 'Back Taxes & Code Liens', title: 'Resolving delinquent balances at closing' },
-  { image: '/landowner-04.jpg', stage: '04', label: 'Back Taxes & Code Liens', title: 'Preventing mounting municipal fines' },
-  { image: '/landowner-05.jpg', stage: '05', label: 'Out-of-State Ownership', title: 'Digital closing from anywhere in the country' },
-  { image: '/landowner-06.jpg', stage: '06', label: 'Out-of-State Ownership', title: 'Mobile notary & remote coordination' },
-  { image: '/landowner-07.jpg', stage: '07', label: 'Stalled Plans or Tired of Holding', title: 'Exiting stalled projects without carry costs' },
-  { image: '/landowner-08.jpg', stage: '08', label: 'Stalled Plans or Tired of Holding', title: 'Eliminating ongoing taxes & HOA dues' },
+  { image: '/download (1).jpeg', stage: '01', label: 'Inherited or Unwanted Land', title: 'Turning inherited property into clean cash' },
+  { image: '/download (2).jpeg', stage: '02', label: 'Inherited or Unwanted Land', title: 'No cleanup, listing, or long-distance upkeep' },
+  { image: '/download (3).jpeg', stage: '03', label: 'Back Taxes & Code Liens', title: 'Resolving delinquent balances at closing' },
+  { image: '/download (5).jpeg', stage: '04', label: 'Back Taxes & Code Liens', title: 'Preventing mounting municipal fines' },
+  { image: '/download (9).jpeg', stage: '05', label: 'Out-of-State Ownership', title: 'Digital closing from anywhere in the country' },
+  { image: '/download (10).jpeg', stage: '06', label: 'Out-of-State Ownership', title: 'Mobile notary & remote coordination' },
+  { image: '/download (11).jpeg', stage: '07', label: 'Stalled Plans or Tired of Holding', title: 'Exiting stalled projects without carry costs' },
+  { image: '/download (12).jpeg', stage: '08', label: 'Stalled Plans or Tired of Holding', title: 'Eliminating ongoing taxes & HOA dues' },
 ];
 
 const Arrow = ({ down = false }: { down?: boolean }) => (
