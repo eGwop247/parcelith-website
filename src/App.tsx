@@ -446,14 +446,20 @@ const closeLegalModal = () => {
   });
 };
 
-  useEffect(() => {
+useEffect(() => {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('scroll') === 'contact') {
+  const scrollTarget = params.get('scroll');
+  if (scrollTarget === 'contact') {
     window.history.replaceState({}, '', window.location.pathname);
     setTimeout(() => {
       const target = document.getElementById('contact') || document.querySelector('footer');
       target?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
+  } else if (scrollTarget === 'legal' || scrollTarget === 'faq') {
+    window.history.replaceState({}, '', window.location.pathname);
+    setTimeout(() => {
+      document.getElementById(scrollTarget)?.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
   }
 }, []);
 
@@ -1866,7 +1872,7 @@ disclosure_text_snapshot:
     type="button"
     className="footer-link-btn"
     onClick={() => {
-      window.location.href = '/about#faq';
+      window.location.href = '/about?scroll=faq';
     }}
   >
     FAQ
@@ -1875,7 +1881,7 @@ disclosure_text_snapshot:
     type="button"
     className="footer-link-btn"
     onClick={() => {
-      window.location.href = '/about#legal';
+      window.location.href = '/about?scroll=legal';
     }}
   >
     Legal
