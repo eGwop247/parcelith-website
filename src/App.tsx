@@ -28,25 +28,25 @@ function getCurrentRoute(): PageRoute {
 }
 
 const processSlides = [
-  { image: processLand, stage: '01', label: 'The opportunity', title: 'Buildable lots' },
-  { image: '/Staked infill lot.jpeg', stage: '02', label: 'The acquisition', title: 'Site assembly & mapping' },
-  { image: processReview, stage: '03', label: 'The review', title: 'Due diligence' },
-  { image: '/Architectural plans.jpeg', stage: '04', label: 'The approvals', title: 'Site plans & permitting' },
-  { image: processBuild, stage: '05', label: 'The work', title: 'Modern builds' },
-  { image: '/Daytime completed townhomes.jpeg', stage: '06', label: 'The finishes', title: 'Exterior facade & streetscape' },
-  { image: processFinish, stage: '07', label: 'The outcome', title: 'In-demand homes' },
-  { image: '/Occupied twilight townhomes.jpeg', stage: '08', label: 'The community', title: 'Thriving neighborhoods' },
+  { image: processLand, stage: '01', label: '', title: 'Buildable lots' },
+  { image: '/Staked infill lot.jpeg', stage: '02', label: '', title: 'Site assembly & mapping' },
+  { image: processReview, stage: '03', label: '', title: 'Due diligence' },
+  { image: '/Architectural plans.jpeg', stage: '04', label: '', title: 'Site plans & permitting' },
+  { image: processBuild, stage: '05', label: '', title: 'Modern builds' },
+  { image: '/Daytime completed townhomes.jpeg', stage: '06', label: '', title: 'Exterior facade & streetscape' },
+  { image: processFinish, stage: '07', label: '', title: 'In-demand homes' },
+  { image: '/Occupied twilight townhomes.jpeg', stage: '08', label: '', title: 'Thriving neighborhoods' },
 ];
 
 const landownerSlides = [
-  { image: '/download (1).jpeg', stage: '01', label: 'Inherited or Unwanted Land', title: 'Clean cash for inherited land' },
-  { image: '/download (2).jpeg', stage: '02', label: 'Inherited or Unwanted Land', title: 'Zero cleanup, listing, or upkeep' },
-  { image: '/download (3).jpeg', stage: '03', label: 'Back Taxes & Code Liens', title: 'Delinquent balances resolved at closing' },
-  { image: '/download (5).jpeg', stage: '04', label: 'Back Taxes & Code Liens', title: 'Preventing mounting municipal fines' },
-  { image: '/download (9).jpeg', stage: '05', label: 'Local or Out-of-State Owners', title: 'Convenient closing from any location' },
-  { image: '/download (10).jpeg', stage: '06', label: 'Flexible Closing Options', title: 'In-person or mobile notary coordination' },
-  { image: '/download (11).jpeg', stage: '07', label: 'Stalled Plans or Tired of Holding', title: 'Exit stalled projects cleanly' },
-  { image: '/download (12).jpeg', stage: '08', label: 'Stalled Plans or Tired of Holding', title: 'Eliminating ongoing taxes & HOA dues' },
+  { image: '/download (1).jpeg', stage: '01', label: '', title: 'Clean cash for inherited land' },
+  { image: '/download (2).jpeg', stage: '02', label: '', title: 'Zero cleanup, listing, or upkeep' },
+  { image: '/download (3).jpeg', stage: '03', label: '', title: 'Delinquent balances resolved at closing' },
+  { image: '/download (5).jpeg', stage: '04', label: '', title: 'Preventing mounting municipal fines' },
+  { image: '/download (9).jpeg', stage: '05', label: '', title: 'Convenient closing from any location' },
+  { image: '/download (10).jpeg', stage: '06', label: '', title: 'In-person or mobile notary coordination' },
+  { image: '/download (11).jpeg', stage: '07', label: '', title: 'Exit stalled projects cleanly' },
+  { image: '/download (12).jpeg', stage: '08', label: '', title: 'Eliminating ongoing taxes & HOA dues' },
 ];
 
 const Arrow = ({ down = false }: { down?: boolean }) => (
