@@ -1260,29 +1260,28 @@ disclosure_text_snapshot:
                 />
                 <span>
                   I agree to receive non-marketing SMS/text messages from Parcelith Capital Group LLC regarding my parcel submission, desktop site review, and acquisition offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. View our{' '}
-                  <a
-                    href="/privacy-policy"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setLegalModal('privacy');
-                    }}
-                    style={{ textDecoration: 'underline', color: 'inherit' }}
-                  >
-                    Privacy Policy
-                  </a>{' '}
-                  and{' '}
-                  <a
-                    href="/terms-of-service"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setLegalModal('terms');
-                    }}
-                    style={{ textDecoration: 'underline', color: 'inherit' }}
-                  >
-                    Terms of Service
-                  </a>
+
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('privacy');
+  }}
+>
+  Privacy Policy
+</button>{' '}
+and{' '}
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('terms');
+  }}
+>
+  Terms of Service
+</button>
                   .
                 </span>
               </label>
@@ -1336,28 +1335,29 @@ disclosure_text_snapshot:
   />
   <span>
     I agree to the{' '}
-              <a
-                href="/privacy-policy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setLegalModal('privacy');
-                }}
-                style={{ textDecoration: 'underline', color: 'inherit' }}
-              >
-                Privacy Policy
-              </a>{' '}
-              and{' '}
-              <a
-                href="/terms-of-service"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setLegalModal('terms');
-                }}
-                style={{ textDecoration: 'underline', color: 'inherit' }}
-              >
-                Terms of Service
+
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('privacy');
+  }}
+>
+  Privacy Policy
+</button>{' '}
+and{' '}
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('terms');
+  }}
+>
+  Terms of Service
+</button>
+
               </a>
 
     .
@@ -1593,28 +1593,29 @@ disclosure_text_snapshot:
     />
 <span>
                       I agree to receive SMS/text alerts from Parcelith Capital Group LLC regarding matching land deals and direct-to-owner acquisition opportunities. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. Consent is not a condition of purchase. Your mobile information will not be shared with third parties for marketing purposes. View our{' '}
-  <a
-    href="/privacy-policy"
-    onClick={(e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setLegalModal('privacy');
-    }}
-    style={{ textDecoration: 'underline', color: 'inherit' }}
-  >
-    Privacy Policy
-  </a>{' '}
-  and{' '}
-  <a
-    href="/terms-of-service"
-    onClick={(e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setLegalModal('terms');
-    }}
-    style={{ textDecoration: 'underline', color: 'inherit' }}
-  >
-    Terms of Service
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('privacy');
+  }}
+>
+  Privacy Policy
+</button>{' '}
+and{' '}
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('terms');
+  }}
+>
+  Terms of Service
+</button>
+
+
   </a>
   .
 </span>
@@ -1644,29 +1645,27 @@ disclosure_text_snapshot:
     />
     <span>
       I agree to the{' '}
-              <a
-                href="/privacy-policy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setLegalModal('privacy');
-                }}
-                style={{ textDecoration: 'underline', color: 'inherit' }}
-              >
-                Privacy Policy
-              </a>{' '}
-              and{' '}
-              <a
-                href="/terms-of-service"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setLegalModal('terms');
-                }}
-                style={{ textDecoration: 'underline', color: 'inherit' }}
-              >
-                Terms of Service
-              </a>
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('privacy');
+  }}
+>
+  Privacy Policy
+</button>{' '}
+and{' '}
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    setLegalModal('terms');
+  }}
+>
+  Terms of Service
+</button>
 
       .
     </span>
