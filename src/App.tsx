@@ -38,6 +38,17 @@ const processSlides = [
   { image: '/Occupied twilight townhomes.jpeg', stage: '08', label: 'The community', title: 'Thriving neighborhoods' },
 ];
 
+const landownerSlides = [
+  { image: '/landowner-01.jpg', stage: '01', label: 'Inherited or Unwanted Land', title: 'Turning inherited property into clean cash' },
+  { image: '/landowner-02.jpg', stage: '02', label: 'Inherited or Unwanted Land', title: 'No cleanup, listing, or long-distance upkeep' },
+  { image: '/landowner-03.jpg', stage: '03', label: 'Back Taxes & Code Liens', title: 'Resolving delinquent balances at closing' },
+  { image: '/landowner-04.jpg', stage: '04', label: 'Back Taxes & Code Liens', title: 'Preventing mounting municipal fines' },
+  { image: '/landowner-05.jpg', stage: '05', label: 'Out-of-State Ownership', title: 'Digital closing from anywhere in the country' },
+  { image: '/landowner-06.jpg', stage: '06', label: 'Out-of-State Ownership', title: 'Mobile notary & remote coordination' },
+  { image: '/landowner-07.jpg', stage: '07', label: 'Stalled Plans or Tired of Holding', title: 'Exiting stalled projects without carry costs' },
+  { image: '/landowner-08.jpg', stage: '08', label: 'Stalled Plans or Tired of Holding', title: 'Eliminating ongoing taxes & HOA dues' },
+];
+
 const Arrow = ({ down = false }: { down?: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d={down ? 'M6 9l6 6 6-6' : 'M5 12h14m-5-5 5 5-5 5'} />
@@ -1020,6 +1031,24 @@ disclosure_text_snapshot:
 />
 
             <p>Our process is designed to surface important questions early and keep every party informed.</p>
+
+          <div className="process-collage" style={{ marginTop: '28px' }}>
+            <div className="collage-main">
+              <img
+                key={`landowner-${activeSlide % landownerSlides.length}`}
+                src={landownerSlides[activeSlide % landownerSlides.length].image}
+                alt={landownerSlides[activeSlide % landownerSlides.length].title}
+              />
+            </div>
+            <div className="collage-caption">
+              <span>
+                {landownerSlides[activeSlide % landownerSlides.length].stage} / 08 ·{' '}
+                {landownerSlides[activeSlide % landownerSlides.length].label}
+              </span>
+              <strong>{landownerSlides[activeSlide % landownerSlides.length].title}</strong>
+            </div>
+          </div>
+            
           </div>
           <div className="process-steps">
           {[
