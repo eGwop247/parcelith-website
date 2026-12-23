@@ -749,10 +749,15 @@ disclosure_text_snapshot:
 </button>
 
           {route === '/builders' ? (
-  <a
+
+  <button
+    type="button"
     className="pill-cta-btn-header"
-    href="#builder-form"
-    onClick={() => setMenuOpen(false)}
+    onClick={() => {
+      setMenuOpen(false);
+      window.location.hash = 'builder-form';
+      window.location.reload();
+    }}
   >
     <span>Submit Buy Box</span>
     <span className="pill-cta-icon">
@@ -760,14 +765,14 @@ disclosure_text_snapshot:
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
       </svg>
     </span>
-  </a>
+  </button>
 ) : (
-  <a
+  <button
+    type="button"
     className="pill-cta-btn-header"
-    href="/sell-land"
-    onClick={(e) => {
-      e.preventDefault();
-      navigate('/sell-land');
+    onClick={() => {
+      setMenuOpen(false);
+      window.location.href = '/sell-land';
     }}
   >
     <span>Get A Cash Offer</span>
@@ -776,7 +781,8 @@ disclosure_text_snapshot:
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
       </svg>
     </span>
-  </a>
+  </button>
+  
 )}
           
         </nav>
