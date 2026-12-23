@@ -1136,16 +1136,23 @@ footer .logo img { height: 55px; width: 60px; }
   opacity: 0.7;
 }
 
+.footer-top .footer-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: auto;
+  margin-left: auto;
+}
+
 .footer-link-btn svg {
-  width: 14px;
-  height: 14px;
-  margin-left: 8px;
+  position: static !important;
+  width: 12px;
+  height: 12px;
+  margin: 0;
   flex-shrink: 0;
   color: var(--white, #fffefa);
   fill: currentColor;
   stroke: currentColor;
   transform: rotate(180deg);
 }
-
-
-
