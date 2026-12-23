@@ -1143,9 +1143,7 @@ footer .logo img { height: 55px; width: 60px; }
   gap: 8px;
   width: auto;
   margin-left: auto;
-}
-
-.footer-link-btn svg {
+.footer-top .footer-link-btn svg {
   position: static !important;
   width: 12px;
   height: 12px;
@@ -1156,3 +1154,5 @@ footer .logo img { height: 55px; width: 60px; }
   stroke: currentColor;
   transform: rotate(180deg);
 }
+
+  
