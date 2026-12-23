@@ -1358,8 +1358,6 @@ and{' '}
   Terms of Service
 </button>
 
-              </a>
-
     .
   </span>
 </label>
