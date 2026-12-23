@@ -1156,4 +1156,43 @@ footer .logo img { height: 55px; width: 60px; }
   transform: rotate(180deg);
 }
 
+/* Underlined inline legal links inside forms */
+.legal-inline-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.legal-inline-btn:hover {
+  opacity: 0.7;
+}
+
+/* Plain un-underlined links & social icons in the footer */
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.footer-link-btn:hover {
+  opacity: 0.75;
+}
+
+
   
