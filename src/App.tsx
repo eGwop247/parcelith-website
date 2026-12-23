@@ -1708,73 +1708,166 @@ disclosure_text_snapshot:
         <div className="footer-top">
           <div className="notranslate"><Logo /></div>
           <p style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.3rem)', lineHeight: 1.15 }}>We find the land.<br />Builders create the future.</p>
-          <a href="#top" aria-label="Back to top">Back to top <Arrow down /></a>
-      </div>
+
+          <button
+  type="button"
+  className="footer-link-btn"
+  aria-label="Back to top"
+  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+>
+  Back to top <Arrow down />
+</button>
+                </div>
       <div className="footer-grid">
         <div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <span>Contact</span>
-          <a href="tel:+19545462467">(954) 546-2467</a>
+          <button
+            type="button"
+            className="footer-link-btn"
+            onClick={() => {
+              window.location.href = 'tel:+19545462467';
+            }}
+          >
+            (954) 546-2467
+          </button>
           <p style={{ margin: '10px 0 0', fontSize: '0.82rem', opacity: 0.75, lineHeight: 1.2 }}>Landowners &amp; General</p>
-          <a href="mailto:info@parcelithcapitalgroup.com" style={{ marginTop: 0, paddingTop: 0 }}>info@parcelithcapitalgroup.com</a>
+          <button
+            type="button"
+            className="footer-link-btn"
+            style={{ marginTop: 0, paddingTop: 0 }}
+            onClick={() => {
+              window.location.href = 'mailto:info@parcelithcapitalgroup.com';
+            }}
+          >
+            info@parcelithcapitalgroup.com
+          </button>
           <p style={{ margin: '10px 0 0', fontSize: '0.82rem', opacity: 0.75, lineHeight: 1.2 }}>Builders</p>
-          <a href="mailto:dispo@parcelithcapitalgroup.com" style={{ marginTop: 0, paddingTop: 0 }}>dispo@parcelithcapitalgroup.com</a>
+          <button
+            type="button"
+            className="footer-link-btn"
+            style={{ marginTop: 0, paddingTop: 0 }}
+            onClick={() => {
+              window.location.href = 'mailto:dispo@parcelithcapitalgroup.com';
+            }}
+          >
+            dispo@parcelithcapitalgroup.com
+          </button>
 
              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', gap: '14px', marginTop: '12px', width: '100%' }}>
-              <a
-                href="https://www.instagram.com/parcelithcapitalgroup/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-              <a
-               href="https://www.facebook.com/share/1E7gwuniGL/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-              >
+<button
+  type="button"
+  className="footer-link-btn"
+  aria-label="Instagram"
+  style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
+  onClick={() => window.open('https://instagram.com', '_blank', 'noopener,noreferrer')}
+>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+</button>
+
+<button
+  type="button"
+  className="footer-link-btn"
+  aria-label="Facebook"
+  style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
+  onClick={() => window.open('https://facebook.com', '_blank', 'noopener,noreferrer')}
+>
+
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                 </svg>
-              </a>
-                <a
-                  href="https://www.linkedin.com/company/parcelithcapitalgroup/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-                >
+              </button>
+<button
+  type="button"
+  className="footer-link-btn"
+  aria-label="LinkedIn"
+  style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
+  onClick={() => window.open('https://linkedin.com', '_blank', 'noopener,noreferrer')}
+>
+
+ >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                     <rect x="2" y="9" width="4" height="12" />
                     <circle cx="4" cy="4" r="2" />
                   </svg>
-                </a>
-                <a
-                  href="https://x.com/ParcelithGroup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X"
-                  style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-                >
+                </button>
+<button
+  type="button"
+  className="footer-link-btn"
+  aria-label="X"
+  style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
+  onClick={() => window.open('https://x.com', '_blank', 'noopener,noreferrer')}
+>
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+</button>
 
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
             </div>
           </div>
         <div><span>Hours</span><p>Monday to Friday<br />9:00 AM – 6:00 PM EST<br />Saturday<br />10:00 AM – 2:00 PM EST<br />Sunday Closed</p></div>
-
-        <div><span>Navigate</span><a href="/" onClick={(e) => { e.preventDefault(); navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Home</a><a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>Landowners</a><a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>Builders</a><a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a><a href="/about#faq" onClick={(e) => { e.preventDefault(); navigate('/about'); setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 100); }}>FAQ</a><a href="#legal" onClick={(e) => { if (window.location.hash === '#legal') { e.preventDefault(); window.location.reload(); } }}>Legal</a></div>
+<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+  <span>Navigate</span>
+  <button
+    type="button"
+    className="footer-link-btn"
+    onClick={() => {
+      window.location.href = '/';
+    }}
+  >
+    Home
+  </button>
+  <button
+    type="button"
+    className="footer-link-btn"
+    onClick={() => {
+      window.location.href = '/sell-land';
+    }}
+  >
+    Landowners
+  </button>
+  <button
+    type="button"
+    className="footer-link-btn"
+    onClick={() => {
+      window.location.href = '/builders';
+    }}
+  >
+    Builders
+  </button>
+  <button
+    type="button"
+    className="footer-link-btn"
+    onClick={() => {
+      window.location.href = '/about';
+    }}
+  >
+    About
+  </button>
+  <button
+    type="button"
+    className="footer-link-btn"
+    onClick={() => {
+      window.location.href = '/about#faq';
+    }}
+  >
+    FAQ
+  </button>
+  <button
+    type="button"
+    className="footer-link-btn"
+    onClick={() => {
+      window.location.href = '/about#legal';
+    }}
+  >
+    Legal
+  </button>
+</div>
 
       </div>
         <div
@@ -1800,28 +1893,27 @@ disclosure_text_snapshot:
         <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
   <span className="notranslate">Parcelith Capital Group LLC • All rights reserved.</span>
   <div style={{ display: 'flex', gap: '1.5rem' }}>
-    <a
-      href="/privacy-policy"
-      onClick={(e) => {
-        e.preventDefault();
-        window.history.pushState({}, '', '/privacy-policy');
-        setLegalModal('privacy');
-      }}
-      style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
-    >
-      Privacy Policy
-    </a>
-    <a
-      href="/terms-of-service"
-      onClick={(e) => {
-        e.preventDefault();
-        window.history.pushState({}, '', '/terms-of-service');
-        setLegalModal('terms');
-      }}
-      style={{ textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
-    >
-      Terms of Service
-    </a>
+
+    <button
+  type="button"
+  className="legal-inline-btn"
+  onClick={() => {
+    window.history.pushState({}, '', '/privacy-policy');
+    setLegalModal('privacy');
+  }}
+>
+  Privacy Policy
+</button>
+<button
+  type="button"
+  className="legal-inline-btn"
+  onClick={() => {
+    window.history.pushState({}, '', '/terms-of-service');
+    setLegalModal('terms');
+  }}
+>
+  Terms of Service
+</button>
 
   </div>
 </div>
