@@ -1208,8 +1208,10 @@ footer .logo img { height: 55px; width: 60px; }
   transform: none !important;
   display: block !important;
   width: 100%;
-  max-width: 440px;
-  margin-top: 28px;
+  max-width: 420px;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-top: 24px;
 }
 
 .process-intro .collage-main {
@@ -1217,8 +1219,11 @@ footer .logo img { height: 55px; width: 60px; }
   top: auto !important;
   left: auto !important;
   transform: none !important;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  width: 100% !important;
+  height: 240px !important;
+  min-height: 240px !important;
+  max-height: 240px !important;
+  aspect-ratio: auto !important;
   border-radius: 14px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.08);
@@ -1226,8 +1231,10 @@ footer .logo img { height: 55px; width: 60px; }
 
 .process-intro .collage-main img {
   position: relative !important;
-  width: 100%;
-  height: 100%;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  height: 100% !important;
   object-fit: cover;
   display: block;
 }
@@ -1239,14 +1246,17 @@ footer .logo img { height: 55px; width: 60px; }
   right: auto !important;
   bottom: auto !important;
   transform: none !important;
-  margin-top: 12px;
-  display: flex;
+  margin-top: 12px !important;
+  display: flex !important;
   flex-direction: column;
   gap: 4px;
   color: var(--white, #fffefa);
 }
 
 .process-intro .collage-caption span {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1254,6 +1264,11 @@ footer .logo img { height: 55px; width: 60px; }
 }
 
 .process-intro .collage-caption strong {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
   font-size: 0.98rem;
   font-weight: 500;
 }
+
+
