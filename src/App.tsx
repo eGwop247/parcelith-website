@@ -682,23 +682,71 @@ disclosure_text_snapshot:
       `}</style>
 
       <header className="site-header">
-        <a
-          className="notranslate"
-          href="/"
-          aria-label="Parcelith Capital Group Home"
-          onClick={(e) => {
-            e.preventDefault();
-            navigate('/');
-          }}
-        >
-          <Logo />
-        </a>
+
+<button
+  type="button"
+  className="notranslate nav-link-btn"
+  aria-label="Parcelith Capital Group Home"
+  onClick={() => {
+    window.location.href = '/';
+  }}
+>
+  <Logo />
+</button>
+        
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="/sell-land" onClick={(e) => { e.preventDefault(); navigate('/sell-land'); }}>For Landowners</a>
-          <a href="/builders" onClick={(e) => { e.preventDefault(); navigate('/builders'); }}>For Builders</a>
-          <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }}>About</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+
+          <button
+  type="button"
+  className="nav-link-btn"
+  onClick={() => {
+    setMenuOpen(false);
+    window.location.href = '/';
+  }}
+>
+  Home
+</button>
+<button
+  type="button"
+  className="nav-link-btn"
+  onClick={() => {
+    setMenuOpen(false);
+    window.location.href = '/sell-land';
+  }}
+>
+  For Landowners
+</button>
+<button
+  type="button"
+  className="nav-link-btn"
+  onClick={() => {
+    setMenuOpen(false);
+    window.location.href = '/builders';
+  }}
+>
+  For Builders
+</button>
+<button
+  type="button"
+  className="nav-link-btn"
+  onClick={() => {
+    setMenuOpen(false);
+    window.location.href = '/about';
+  }}
+>
+  About
+</button>
+<button
+  type="button"
+  className="nav-link-btn"
+  onClick={() => {
+    setMenuOpen(false);
+    window.location.hash = 'contact';
+    window.location.reload();
+  }}
+>
+  Contact
+</button>
 
           {route === '/builders' ? (
   <a
