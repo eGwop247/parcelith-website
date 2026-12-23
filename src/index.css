@@ -1139,7 +1139,13 @@ footer .logo img { height: 55px; width: 60px; }
 .footer-link-btn svg {
   width: 14px;
   height: 14px;
-  margin-left: 6px;
+  margin-left: 8px;
   flex-shrink: 0;
+  color: var(--white, #fffefa);
+  fill: currentColor;
+  stroke: currentColor;
+  transform: rotate(180deg);
 }
+
+
 
