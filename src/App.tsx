@@ -1781,7 +1781,8 @@ and{' '}
             }}
           >
             info@parcelithcapitalgroup.com
-          </button><p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Landowners &amp; General</span></p>
+          </button>
+<p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Builders</span></p>
           <button
             type="button"
             className="footer-link-btn"
