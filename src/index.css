@@ -1302,3 +1302,17 @@ footer .logo img { height: 55px; width: 60px; }
   padding-bottom: 24px;
   min-height: auto;
 }
+
+.process-intro .collage-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 24, 0.92) 0%, rgba(8, 24, 24, 0.42) 45%, transparent 75%);
+  pointer-events: none;
+}
+
+.process-intro .collage-caption span,
+.process-intro .collage-caption strong {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
