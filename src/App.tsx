@@ -431,17 +431,20 @@ export default function App() {
     if (window.location.pathname === "/terms" || window.location.pathname === "/terms-of-service") return "terms";
     return null;
   });
-  const closeLegalModal = () => {
-    setLegalModal(null);
-    if (
-      window.location.pathname === '/privacy-policy' ||
-      window.location.pathname === '/terms' ||
-      window.location.pathname === '/terms-of-service'
-    ) {
-      navigate('/');
-    }
-
-  };
+const closeLegalModal = () => {
+  const savedScrollY = window.scrollY;
+  setLegalModal(null);
+  if (
+    window.location.pathname === '/privacy-policy' ||
+    window.location.pathname === '/terms' ||
+    window.location.pathname === '/terms-of-service'
+  ) {
+    window.history.replaceState({}, '', '/');
+  }
+  requestAnimationFrame(() => {
+    window.scrollTo(0, savedScrollY);
+  });
+};
 
 useEffect(() => {
   const el = document.getElementById('landowners');
