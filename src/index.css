@@ -1286,3 +1286,19 @@ footer .logo img { height: 55px; width: 60px; }
   color: #ffffff;
 }
 
+/* Normalize height on /sell-land top section without changing 4-column layout */
+.seller-situations.section-pad {
+  padding-top: 44px;
+  padding-bottom: 52px;
+  min-height: auto;
+}
+
+.seller-situations .section-heading {
+  margin-bottom: 32px;
+}
+
+.seller-situations article {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  min-height: auto;
+}
