@@ -1771,7 +1771,7 @@ and{' '}
           >
             (954) 546-2467
           </button>
-          <p style={{ margin: '10px 0 0', fontSize: '0.82rem', opacity: 0.75, lineHeight: 1.2 }}>Landowners &amp; General</p>
+<p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Landowners &amp; General</span></p>
           <button
             type="button"
             className="footer-link-btn"
@@ -1781,8 +1781,7 @@ and{' '}
             }}
           >
             info@parcelithcapitalgroup.com
-          </button>
-          <p style={{ margin: '10px 0 0', fontSize: '0.82rem', opacity: 0.75, lineHeight: 1.2 }}>Builders</p>
+          </button><p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Landowners &amp; General</span></p>
           <button
             type="button"
             className="footer-link-btn"
