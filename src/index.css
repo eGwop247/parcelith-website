@@ -106,16 +106,17 @@ html { scroll-behavior: smooth; }
 .path-card { min-height: 555px; overflow: hidden; padding: clamp(32px, 4vw, 60px); position: relative; }
 .owner-card {
   background:
-    linear-gradient(rgba(255, 254, 250, 0.90), rgba(255, 254, 250, 0.92)),
-    url('/owner-card-bg.png') center / cover no-repeat;
+    linear-gradient(rgba(255, 254, 250, 0.78), rgba(255, 254, 250, 0.82)),
+    url('/owner-card-bg.jpg.jpeg') center / cover no-repeat;
   border: 1px solid var(--line);
 }
 
 .builder-card {
   background:
-    linear-gradient(rgba(17, 56, 47, 0.88), rgba(17, 56, 47, 0.92)),
-    url('/builder-card-bg.png') center / cover no-repeat;
+    linear-gradient(rgba(8, 40, 50, 0.76), rgba(8, 40, 50, 0.82)),
+    url('/builder-card-bg.jpg.jpeg') center / cover no-repeat;
   color: white;
+}
 }
 
 .card-number { font-family: 'Instrument Serif', serif; font-size: 180px; opacity: .075; position: absolute; right: -4px; top: -35px; pointer-events: none; }
