@@ -405,16 +405,21 @@ export default function App() {
   const [route, setRoute] = useState<PageRoute>(() => getCurrentRoute());
   const [honeypot, setHoneypot] = useState('');
   const [formLoadedAt] = useState(() => Date.now());
-  const [isSpanish, setIsSpanish] = useState(() =>
-    typeof document !== 'undefined' && document.cookie.includes('googtrans=/en/es')
-  );
+  const [isSpanish, setIsSpanish] = useState(false);
 
   useEffect(() => {
     const checkLang = () => {
-      const es = document.cookie.includes('googtrans=/en/es');
-      setIsSpanish((prev) => (prev !== es ? es : prev));
+      const combo = document.querySelector<HTMLSelectElement>('.goog-te-combo');
+      const activeBtn = document.querySelector('.gtranslate_wrapper a.gt-current-lang');
+      const es =
+        combo?.value === 'es' ||
+        activeBtn?.textContent?.trim().toLowerCase() === 'es' ||
+        document.documentElement.lang === 'es' ||
+        document.cookie.includes('googtrans=/en/es');
+      setIsSpanish((prev) => (prev !== Boolean(es) ? Boolean(es) : prev));
     };
-    const interval = setInterval(checkLang, 300);
+    checkLang();
+    const interval = setInterval(checkLang, 250);
     return () => clearInterval(interval);
   }, []);
 
