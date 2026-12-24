@@ -1316,3 +1316,72 @@ footer .logo img { height: 55px; width: 60px; }
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
+/* Inline Header Language Switcher */
+.desktop-gt {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-left: 16px !important;
+  padding-left: 16px !important;
+  border-left: 1px solid rgba(51, 65, 85, 0.25) !important;
+}
+
+.mobile-gt {
+  display: none !important;
+}
+
+/* Split EN | ES Box Styling */
+.gtranslate_wrapper .glink,
+.gtranslate_wrapper a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 8px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  border: 1px solid #334155 !important;
+  color: #334155 !important;
+  background-color: transparent !important;
+  margin: 0 !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+/* Connect the two boxes cleanly into one split pill */
+.gtranslate_wrapper a:first-of-type {
+  border-radius: 3px 0 0 3px !important;
+  border-right: none !important;
+}
+
+.gtranslate_wrapper a:last-of-type {
+  border-radius: 0 3px 3px 0 !important;
+}
+
+/* Active language highlight (inverted solid box) */
+.gtranslate_wrapper a.gt-current-lang {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+.gtranslate_wrapper a:hover:not(.gt-current-lang) {
+  background-color: rgba(51, 65, 85, 0.08) !important;
+}
+
+/* Mobile Header Switcher */
+@media (max-width: 900px) {
+  .desktop-gt {
+    display: none !important;
+  }
+  .mobile-gt {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: 10px !important;
+  }
+  .mobile-gt a {
+    padding: 4px 6px !important;
+    font-size: 0.7rem !important;
+  }
+}
