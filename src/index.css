@@ -1426,11 +1426,10 @@ header img,
     display: none !important;
   }
 
-  .mobile-menu .pill-cta-btn-header,
-  .mobile-nav .pill-cta-btn-header,
-  .nav-drawer .pill-cta-btn-header,
-  header nav a[href="/sell-land"],
-  .site-header nav a[href="/sell-land"] {
+  header nav .pill-cta-btn-header,
+  .site-header nav .pill-cta-btn-header,
+  .nav .pill-cta-btn-header,
+  button.pill-cta-btn-header {
     width: fit-content !important;
     max-width: max-content !important;
     min-width: 0 !important;
