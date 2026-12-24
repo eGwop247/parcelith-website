@@ -104,9 +104,21 @@ html { scroll-behavior: smooth; }
 .section-heading > p { color: #5d6d70; line-height: 1.7; margin: 0; max-width: 460px; }
 .path-grid { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
 .path-card { min-height: 555px; overflow: hidden; padding: clamp(32px, 4vw, 60px); position: relative; }
-.owner-card { background: var(--white); border: 1px solid var(--line); }
-.builder-card { background: var(--deep); color: white; }
-.card-number { font-family: 'Instrument Serif', serif; font-size: 180px; opacity: .035; position: absolute; right: -4px; top: -35px; }
+.owner-card {
+  background:
+    linear-gradient(rgba(255, 254, 250, 0.90), rgba(255, 254, 250, 0.92)),
+    url('/owner-card-bg.png') center / cover no-repeat;
+  border: 1px solid var(--line);
+}
+
+.builder-card {
+  background:
+    linear-gradient(rgba(17, 56, 47, 0.88), rgba(17, 56, 47, 0.92)),
+    url('/builder-card-bg.png') center / cover no-repeat;
+  color: white;
+}
+
+.card-number { font-family: 'Instrument Serif', serif; font-size: 180px; opacity: .075; position: absolute; right: -4px; top: -35px; pointer-events: none; }
 .mini-icon { fill: none; height: 34px; stroke: var(--teal); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.3; width: 34px; }
 .builder-card .mini-icon, .process .mini-icon { stroke: var(--mint); }
 .card-kicker { color: var(--teal); font-size: 10px; font-weight: 600; letter-spacing: .18em; margin: 34px 0 16px; text-transform: uppercase; }
