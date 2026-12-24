@@ -1245,7 +1245,7 @@ disclosure_text_snapshot:
             <p style={{ marginTop: '0.5rem', fontWeight: 500 }}>100% direct review — no call centers, no auto-dialers, and $0 seller commissions / fees.</p>
 <div className="contact-details">
   <a href="tel:+19545462467">(954) 546-2467</a>
-  <a href="mailto:info@parcelithcapitalgroup.com">info@parcelithcapitalgroup.com</a>
+<a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
 </div>
       
           </div>
@@ -1254,7 +1254,7 @@ disclosure_text_snapshot:
               <span>Submission prepared</span>
               <h3>Thank you for sharing your parcel.</h3>
               <p>Your property details have been logged with our acquisitions team for an initial desktop review.</p>
-              <a className="button button-dark" href="mailto:info@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
+<a className="button button-dark" href="mailto:acquisitions@parcelithcapitalgroup.com">Email acquisitions <Arrow /></a>
             </div>
           ) : (
             <form onSubmit={submitLandowner}>
