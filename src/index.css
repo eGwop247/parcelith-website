@@ -1409,3 +1409,14 @@ header,
   height: auto !important;
 }
 
+/* Crisp, High-Contrast Header Logo (Keeps Slim Header) */
+header img,
+.site-header img,
+.header-inner img,
+.brand-logo {
+  width: auto !important;
+  object-fit: contain !important;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.12) saturate(1.08);
+}
+
