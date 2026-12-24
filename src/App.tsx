@@ -858,7 +858,7 @@ disclosure_text_snapshot:
 
 <button
   type="button"
-  className="pill-cta-btn"
+className="button button-primary"
   onClick={() => navigate('/sell-land')}
 >
   <span>Get a cash offer</span>
@@ -871,7 +871,7 @@ disclosure_text_snapshot:
 
 <button
   type="button"
-  className="pill-cta-btn"
+className="button button-ghost"
   onClick={() => navigate('/builders')}
 >
   <span>Join the Buyers List</span>
