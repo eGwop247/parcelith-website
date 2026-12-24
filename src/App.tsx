@@ -405,6 +405,18 @@ export default function App() {
   const [route, setRoute] = useState<PageRoute>(() => getCurrentRoute());
   const [honeypot, setHoneypot] = useState('');
   const [formLoadedAt] = useState(() => Date.now());
+  const [isSpanish, setIsSpanish] = useState(() =>
+    typeof document !== 'undefined' && document.cookie.includes('googtrans=/en/es')
+  );
+
+  useEffect(() => {
+    const checkLang = () => {
+      const es = document.cookie.includes('googtrans=/en/es');
+      setIsSpanish((prev) => (prev !== es ? es : prev));
+    };
+    const interval = setInterval(checkLang, 300);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setRoute(getCurrentRoute());
@@ -725,97 +737,95 @@ disclosure_text_snapshot:
   <Logo />
 </button>
         
-        <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
+              <nav className={menuOpen ? 'nav open notranslate' : 'nav notranslate'} translate="no" aria-label="Main navigation">
+                <button
+                  type="button"
+                  className="nav-link-btn"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.location.href = '/';
+                  }}
+                >
+                  {isSpanish ? 'Inicio' : 'Home'}
+                </button>
+                <button
+                  type="button"
+                  className="nav-link-btn"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.location.href = '/sell-land';
+                  }}
+                >
+                  {isSpanish ? 'Propietarios' : 'For Landowners'}
+                </button>
+                <button
+                  type="button"
+                  className="nav-link-btn"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.location.href = '/builders';
+                  }}
+                >
+                  {isSpanish ? 'Constructores' : 'For Builders'}
+                </button>
+                <button
+                  type="button"
+                  className="nav-link-btn"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.location.href = '/about';
+                  }}
+                >
+                  {isSpanish ? 'Nosotros' : 'About'}
+                </button>
+                <button
+                  type="button"
+                  className="nav-link-btn"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    window.location.href = `${window.location.pathname}?scroll=contact`;
+                  }}
+                >
+                  {isSpanish ? 'Contacto' : 'Contact'}
+                </button>
 
-          <button
-  type="button"
-  className="nav-link-btn"
-  onClick={() => {
-    setMenuOpen(false);
-    window.location.href = '/';
-  }}
->
-  Home
-</button>
-<button
-  type="button"
-  className="nav-link-btn"
-  onClick={() => {
-    setMenuOpen(false);
-    window.location.href = '/sell-land';
-  }}
->
-  For Landowners
-</button>
-<button
-  type="button"
-  className="nav-link-btn"
-  onClick={() => {
-    setMenuOpen(false);
-    window.location.href = '/builders';
-  }}
->
-  For Builders
-</button>
-<button
-  type="button"
-  className="nav-link-btn"
-  onClick={() => {
-    setMenuOpen(false);
-    window.location.href = '/about';
-  }}
->
-  About
-</button>
-
-          <button
-  type="button"
-  className="nav-link-btn"
-  onClick={() => {
-    setMenuOpen(false);
-    window.location.href = `${window.location.pathname}?scroll=contact`;
-  }}
->
-  Contact
-</button>
-
-          {route === '/builders' ? (
-
-  <button
-    type="button"
-    className="pill-cta-btn-header"
-    onClick={() => {
-      setMenuOpen(false);
-      window.location.hash = 'builder-form';
-      window.location.reload();
-    }}
-  >
-    <span>Submit Buy Box</span>
-    <span className="pill-cta-icon">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </span>
-  </button>
-) : (
-  <button
-    type="button"
-    className="pill-cta-btn-header"
-    onClick={() => {
-      setMenuOpen(false);
-      window.location.href = '/sell-land';
-    }}
-  >
-    <span>Get A Cash Offer</span>
-    <span className="pill-cta-icon">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </span>
-  </button>
-                  )}
+                {route === '/builders' ? (
+                  <button
+                    type="button"
+                    className="pill-cta-btn-header"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      window.location.hash = 'builder-form';
+                      window.location.reload();
+                    }}
+                  >
+                    <span>{isSpanish ? 'Enviar Criterios' : 'Submit Buy Box'}</span>
+                    <span className="pill-cta-icon">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="pill-cta-btn-header"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      window.location.href = '/sell-land';
+                    }}
+                  >
+                    <span>{isSpanish ? 'Oferta en Efectivo' : 'Get A Cash Offer'}</span>
+                    <span className="pill-cta-icon">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </button>
+                )}
                 <div className="gtranslate_wrapper desktop-gt notranslate" translate="no" />
               </nav>
+
               <div className="gtranslate_wrapper mobile-gt notranslate" translate="no" />
               <button
                 className={menuOpen ? 'menu-button active' : 'menu-button'}
