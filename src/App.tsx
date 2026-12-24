@@ -858,7 +858,7 @@ disclosure_text_snapshot:
 
 <button
   type="button"
-  className="pill-cta-btn-light"
+  className="pill-cta-btn"
   onClick={() => navigate('/sell-land')}
 >
   <span>Get a cash offer</span>
