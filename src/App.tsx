@@ -881,15 +881,6 @@ disclosure_text_snapshot:
     </svg>
   </span>
 </button>
-
->
-  <span>Join the Buyers List</span>
-  <span className="pill-cta-icon">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-    </svg>
-  </span>
-</a>
               
             </div>
             <p className="hero-note">No seller commissions / fees · No obligation · Direct communication</p>
