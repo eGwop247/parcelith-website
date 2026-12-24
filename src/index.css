@@ -1399,3 +1399,13 @@ footer .logo img { height: 55px; width: 60px; }
   gap: 20px !important;
 }
 
+/* Slim Header Band Without Shrinking Logo */
+header,
+.site-header,
+.header-inner {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
