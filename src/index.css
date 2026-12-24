@@ -1439,6 +1439,12 @@ header img,
     justify-content: center !important;
     align-self: center !important;
   }
+    header nav,
+  .site-header nav,
+  .nav {
+    top: 100% !important;
+    margin-top: 0 !important;
+  }
 }
 
 
