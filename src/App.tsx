@@ -1771,17 +1771,29 @@ and{' '}
           >
             (954) 546-2467
           </button>
-<p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Landowners &amp; General</span></p>
-          <button
-            type="button"
-            className="footer-link-btn"
-            style={{ marginTop: 0, paddingTop: 0 }}
-            onClick={() => {
-              window.location.href = 'mailto:info@parcelithcapitalgroup.com';
-            }}
-          >
-            info@parcelithcapitalgroup.com
-          </button>
+                <p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>General</span></p>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  style={{ marginTop: 0, paddingTop: 0 }}
+                  onClick={() => {
+                    window.location.href = 'mailto:info@parcelithcapitalgroup.com';
+                  }}
+                >
+                  info@parcelithcapitalgroup.com
+                </button>
+                <p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Landowners</span></p>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  style={{ marginTop: 0, paddingTop: 0 }}
+                  onClick={() => {
+                    window.location.href = 'mailto:acquisitions@parcelithcapitalgroup.com';
+                  }}
+                >
+                  acquisitions@parcelithcapitalgroup.com
+                </button>
+
 <p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>Builders</span></p>
           <button
             type="button"
