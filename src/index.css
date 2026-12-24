@@ -1420,3 +1420,21 @@ header img,
   filter: contrast(1.12) saturate(1.08);
 }
 
+/* Reposition & Scale Mint-Green Hero Parcel Diagram on Mobile */
+@media (max-width: 680px) {
+  .hero svg,
+  .hero-visual svg,
+  .hero-diagram,
+  .parcel-diagram {
+    width: 240px !important;
+    height: auto !important;
+    right: 16px !important;
+    bottom: 24px !important;
+    top: auto !important;
+    left: auto !important;
+    opacity: 0.85 !important;
+    pointer-events: none !important;
+    transform: none !important;
+  }
+}
+
