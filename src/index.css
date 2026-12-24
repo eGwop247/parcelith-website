@@ -1467,9 +1467,9 @@ header img,
 }
 
 .path-grid .builder-card .pill-cta-btn {
-  background: #f6f5f0;
-  color: #11382f;
-  border-color: #f6f5f0;
+  background: var(--mint);
+  color: var(--deep);
+  border-color: var(--mint);
 }
 
 .path-grid .builder-card .pill-cta-btn .pill-cta-icon {
