@@ -1420,23 +1420,9 @@ header img,
   filter: contrast(1.12) saturate(1.08);
 }
 
-/* Reposition & Scale Mint-Green Hero Parcel Diagram (.survey-shape) on Mobile */
+/* Hide Mint-Green Hero Parcel Diagram (.survey-shape) on Mobile Only */
 @media (max-width: 680px) {
-  .hero {
-    padding-bottom: 220px !important;
-  }
-
   .hero .survey-shape {
-    width: 240px !important;
-    height: 155px !important;
-    right: 20px !important;
-    bottom: 28px !important;
-    top: auto !important;
-    left: auto !important;
-    opacity: 0.9 !important;
-    pointer-events: none !important;
+    display: none !important;
   }
 }
-
-
-
