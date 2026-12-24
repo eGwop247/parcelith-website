@@ -856,13 +856,10 @@ disclosure_text_snapshot:
 
             <div className="hero-actions">
 
-              <a
-  href="/sell-land"
-  className="pill-cta-btn-mint"
-  onClick={(e) => {
-    e.preventDefault();
-    navigate('/sell-land');
-  }}
+<button
+  type="button"
+  className="pill-cta-btn-light"
+  onClick={() => navigate('/sell-land')}
 >
   <span>Get a cash offer</span>
   <span className="pill-cta-icon">
@@ -870,14 +867,21 @@ disclosure_text_snapshot:
       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
     </svg>
   </span>
-</a>
-<a
-  href="/builders"
+</button>
+
+<button
+  type="button"
   className="pill-cta-btn"
-  onClick={(e) => {
-    e.preventDefault();
-    navigate('/builders');
-  }}
+  onClick={() => navigate('/builders')}
+>
+  <span>Join the Buyers List</span>
+  <span className="pill-cta-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
+</button>
+
 >
   <span>Join the Buyers List</span>
   <span className="pill-cta-icon">
