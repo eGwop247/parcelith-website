@@ -1388,4 +1388,14 @@ footer .logo img { height: 55px; width: 60px; }
   }
 }
 
+/* Lock Single-Line Header Links & CTA Pill */
+.nav-link-btn,
+.pill-cta-btn-header {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.nav {
+  gap: 20px !important;
+}
 
