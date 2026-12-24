@@ -1420,9 +1420,26 @@ header img,
   filter: contrast(1.12) saturate(1.08);
 }
 
-/* Hide Mint-Green Hero Parcel Diagram (.survey-shape) on Mobile Only */
+/* Mobile Hero Diagram & Dropdown CTA Button Fixes */
 @media (max-width: 680px) {
   .hero .survey-shape {
     display: none !important;
   }
+
+  .mobile-menu .pill-cta-btn-header,
+  .mobile-nav .pill-cta-btn-header,
+  .nav-drawer .pill-cta-btn-header,
+  header nav a[href="/sell-land"],
+  .site-header nav a[href="/sell-land"] {
+    width: fit-content !important;
+    max-width: max-content !important;
+    min-width: 0 !important;
+    margin: 12px auto 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+  }
 }
+
+
