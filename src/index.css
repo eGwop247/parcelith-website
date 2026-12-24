@@ -1481,4 +1481,10 @@ header img,
   border-color: #ffffff;
 }
 
+/* Ensure <button> hero CTAs match <a> font and cursor */
+.hero-actions button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
 
