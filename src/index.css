@@ -291,8 +291,8 @@ footer .logo img { height: 55px; width: 60px; }
   .hero-content { padding: 88px 20px 45px; }
   .hero h1 { font-size: 53px; line-height: .95; }
   .hero-copy { font-size: 18px; max-width: 340px; }
-  .hero-actions { align-items: stretch; flex-direction: column; }
-  .button { justify-content: space-between; width: 100%; }
+  .hero-actions { align-items: center; flex-direction: row; flex-wrap: wrap; }
+  .button { width: auto; }
   .survey-shape { bottom: 50px; height: 145px; right: -20%; top: auto; width: 68%; }
   .hero-index { display: none; }
   .trust-bar { padding: 0 18px; }
