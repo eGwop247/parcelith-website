@@ -813,21 +813,20 @@ disclosure_text_snapshot:
       </svg>
     </span>
   </button>
-  
-)}
-          
-        </nav>
-    
-        <button
-          className={menuOpen ? 'menu-button active' : 'menu-button'}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-        >
-          <span /><span />
-        </button>
-      </header>
-
+                  )}
+                <div className="gtranslate_wrapper desktop-gt notranslate" translate="no" />
+              </nav>
+              <div className="gtranslate_wrapper mobile-gt notranslate" translate="no" />
+              <button
+                className={menuOpen ? 'menu-button active' : 'menu-button'}
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle navigation"
+                aria-expanded={menuOpen}
+              >
+                <span /><span />
+              </button>
+            </header>
+ 
       <main>
               {route === '/' && (
         <>
