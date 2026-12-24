@@ -1420,21 +1420,23 @@ header img,
   filter: contrast(1.12) saturate(1.08);
 }
 
-/* Reposition & Scale Mint-Green Hero Parcel Diagram on Mobile */
+/* Reposition & Scale Mint-Green Hero Parcel Diagram (.survey-shape) on Mobile */
 @media (max-width: 680px) {
-  .hero svg,
-  .hero-visual svg,
-  .hero-diagram,
-  .parcel-diagram {
+  .hero {
+    padding-bottom: 220px !important;
+  }
+
+  .hero .survey-shape {
     width: 240px !important;
-    height: auto !important;
-    right: 16px !important;
-    bottom: 24px !important;
+    height: 155px !important;
+    right: 20px !important;
+    bottom: 28px !important;
     top: auto !important;
     left: auto !important;
-    opacity: 0.85 !important;
+    opacity: 0.9 !important;
     pointer-events: none !important;
-    transform: none !important;
   }
 }
+
+
 
