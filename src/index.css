@@ -1447,4 +1447,37 @@ header img,
   }
 }
 
+/* Reverse button colors in the .path-grid section only */
+.path-grid .owner-card .pill-cta-btn-dark {
+  background: #11382f;
+  color: #ffffff;
+  border-color: #11382f;
+}
+
+.path-grid .owner-card .pill-cta-btn-dark .pill-cta-icon {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.path-grid .owner-card .pill-cta-btn-dark:hover {
+  background: #0b2620;
+  border-color: #0b2620;
+}
+
+.path-grid .builder-card .pill-cta-btn {
+  background: #f6f5f0;
+  color: #11382f;
+  border-color: #f6f5f0;
+}
+
+.path-grid .builder-card .pill-cta-btn .pill-cta-icon {
+  border-color: rgba(17, 56, 47, 0.3);
+  color: #11382f;
+}
+
+.path-grid .builder-card .pill-cta-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
 
