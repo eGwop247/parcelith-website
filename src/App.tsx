@@ -917,21 +917,18 @@ className="button button-ghost"
                 <li>Flexible closing timelines &amp; one point of contact</li>
               </ul>
               
-<a
-  href="/sell-land"
+<button
+  type="button"
   className="pill-cta-btn-dark"
-  onClick={(e) => {
-    e.preventDefault();
-    navigate('/sell-land');
-  }}
+  onClick={() => navigate('/sell-land')}
 >
-  <span>Get A Cash Offer</span>
+  <span>Get a Cash Offer</span>
   <span className="pill-cta-icon">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
     </svg>
   </span>
-</a>
+</button>
 
             </article>
             <article className="path-card builder-card" id="builders">
@@ -945,21 +942,18 @@ className="button button-ghost"
                 <li>Clear disposition terms</li>
               </ul>
 
-              <a
-  href="/builders"
-  className="pill-cta-btn"
-  onClick={(e) => {
-    e.preventDefault();
-    navigate('/builders');
-  }}
->
-  <span>Submit your buy box</span>
-  <span className="pill-cta-icon">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-    </svg>
-  </span>
-</a>
+                <button
+                  type="button"
+                  className="pill-cta-btn"
+                  onClick={() => navigate('/builders')}
+                >
+                  <span>Submit your buy box</span>
+                  <span className="pill-cta-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </button>
 
             </article>
           </div>
