@@ -107,16 +107,15 @@ html { scroll-behavior: smooth; }
 .owner-card {
   background:
     linear-gradient(rgba(255, 254, 250, 0.78), rgba(255, 254, 250, 0.82)),
-    url('/owner-card-bg.jpg.jpeg') center / cover no-repeat;
+    url('/owner-card-bg.jpeg') center / cover no-repeat;
   border: 1px solid var(--line);
 }
 
 .builder-card {
   background:
     linear-gradient(rgba(8, 40, 50, 0.76), rgba(8, 40, 50, 0.82)),
-    url('/builder-card-bg.jpg.jpeg') center / cover no-repeat;
+    url('/builder-card-bg.jpeg') center / cover no-repeat;
   color: white;
-}
 }
 
 .card-number { font-family: 'Instrument Serif', serif; font-size: 180px; opacity: .075; position: absolute; right: -4px; top: -35px; pointer-events: none; }
