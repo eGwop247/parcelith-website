@@ -437,6 +437,21 @@
         document.body.appendChild(s);
       });
     </script>
+    <script>
+      (function () {
+        function stripGTranslateHrefs() {
+          document.querySelectorAll('.gtranslate_wrapper a[href]').forEach(function (el) {
+            el.removeAttribute('href');
+          });
+        }
+        stripGTranslateHrefs();
+        new MutationObserver(stripGTranslateHrefs).observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      })();
+    </script>
+
 
   </body>
 </html>
