@@ -1507,8 +1507,3 @@ header img,
   text-align: left;
   cursor: pointer;
 }
-
-.contact-details button:hover {
-  text-decoration: underline;
-}
-
