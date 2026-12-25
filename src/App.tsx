@@ -1232,9 +1232,24 @@ className="button button-ghost"
 
             <p>Enter your property address or parcel folio number below to receive a direct, no-obligation offer within 48 hours.</p>
             <p style={{ marginTop: '0.5rem', fontWeight: 500 }}>100% direct review — no call centers, no auto-dialers, and $0 seller commissions / fees.</p>
-<div className="contact-details">
-  <a href="tel:+19545462467">(954) 546-2467</a>
-<a href="mailto:acquisitions@parcelithcapitalgroup.com">acquisitions@parcelithcapitalgroup.com</a>
+
+            <div className="contact-details">
+  <button
+    type="button"
+    onClick={() => {
+      window.location.href = 'tel:+19545462467';
+    }}
+  >
+    (954) 546-2467
+  </button>
+  <button
+    type="button"
+    onClick={() => {
+      window.location.href = 'mailto:acquisitions@parcelithcapitalgroup.com';
+    }}
+  >
+    acquisitions@parcelithcapitalgroup.com
+  </button>
 </div>
       
           </div>
