@@ -105,9 +105,7 @@ html { scroll-behavior: smooth; }
 .path-grid { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
 .path-card { min-height: 0; overflow: hidden; padding: 36px clamp(28px, 3.5vw, 48px); position: relative; }
 .owner-card {
-  background:
-    linear-gradient(180deg, rgba(255, 254, 250, 0.45) 0%, rgba(255, 254, 250, 0.78) 45%, rgba(255, 254, 250, 0.88) 100%),
-    url('/owner-card-bg.jpeg') center / cover no-repeat;
+  background: var(--white);
   border: 1px solid var(--line);
 }
 
