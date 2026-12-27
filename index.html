@@ -452,18 +452,57 @@
   })();
   </script>
 
-  <script
-    id="retell-widget"
-    src="https://dashboard.retellai.com/retell-widget-v2.js"
-    data-public-key="public_key_0249207e9c748ab5a1ee3"
-    data-agent-id="agent_df55bc88ac01c500c8c03dd038"
-    data-title="Parcelith Capital Group LLC"
-    data-color="#0d9488"
-    data-bot-name="Parcelith Assistant"
-    data-popup-message="Have land to sell or looking for build-ready lots? Chat with us!"
-    data-show-ai-popup="true"
-    data-show-ai-popup-time="5"
-  ></script>
+    <script
+      id="retell-widget"
+      src="https://dashboard.retellai.com/retell-widget-v2.js"
+      data-public-key="public_key_0249207e9c748ab5a1ee3"
+      data-agent-id="agent_df55bc88ac01c500c8c03dd038"
+      data-title="Parcelith Capital Group LLC"
+      data-theme-color="#11382f"
+      data-component-color="#4fd1b5"
+      data-fab-text="Ask Parcelith"
+      data-show-ai-popup="false"
+    ></script>
+
+    <script>
+      (function () {
+        const styleGlassPill = () => {
+          const widget = document.querySelector('retell-widget');
+          if (!widget || !widget.shadowRoot) return false;
+          if (widget.shadowRoot.getElementById('parcelith-glass-style')) return true;
+
+          const style = document.createElement('style');
+          style.id = 'parcelith-glass-style';
+          style.textContent = `
+            button {
+              background: rgba(17, 56, 47, 0.65) !important;
+              backdrop-filter: blur(12px) !important;
+              -webkit-backdrop-filter: blur(12px) !important;
+              border: 1px solid rgba(79, 209, 181, 0.45) !important;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+              border-radius: 9999px !important;
+              padding: 10px 18px !important;
+              font-size: 13px !important;
+              letter-spacing: 0.03em !important;
+              transition: all 0.25s ease !important;
+            }
+            button:hover {
+              background: rgba(17, 56, 47, 0.88) !important;
+              border-color: #4fd1b5 !important;
+              transform: translateY(-1px) !important;
+            }
+          `;
+          widget.shadowRoot.appendChild(style);
+          return true;
+        };
+
+        const timer = setInterval(() => {
+          if (styleGlassPill()) clearInterval(timer);
+        }, 250);
+        setTimeout(() => clearInterval(timer), 10000);
+      })();
+    </script>
+
 </body>
 </html>
 
