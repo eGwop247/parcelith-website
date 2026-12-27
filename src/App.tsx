@@ -1240,7 +1240,7 @@ className="button button-ghost"
       window.location.href = 'tel:+19545462467';
     }}
   >
-    (954) 546-2467
+    (954) 799-9698
   </button>
   <button
     type="button"
@@ -1747,7 +1747,7 @@ and{' '}
               ['What should builders include in a buy box?', 'Include target markets, product type, lot dimensions, zoning preferences, price range, annual volume, utility requirements, and any underwriting thresholds that determine fit.'],
               ['Does an initial site review guarantee development approval?', 'No. Our review is preliminary and informational. Buyers must conduct independent due diligence and confirm zoning, utilities, environmental conditions, title, access, and development feasibility with qualified professionals and governing authorities.'],
               ['How can I verify Parcelith Capital Group LLC before moving forward?',
-    'Parcelith Capital Group LLC is an active, registered Florida Limited Liability Company headquartered at 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301. You can verify our business registration directly on the Florida Department of State (Sunbiz) portal, and call our Fort Lauderdale desk at (954) 546-2467 (Mon–Fri, 9:00 AM – 6:00 PM EST; Sat, 10:00 AM – 2:00 PM EST) to speak directly with our acquisition team during your 48-hour desktop review.',
+    'Parcelith Capital Group LLC is an active, registered Florida Limited Liability Company headquartered at 300 SE 2nd Street, Suite 600, Fort Lauderdale, FL 33301. You can verify our business registration directly on the Florida Department of State (Sunbiz) portal, and call our Fort Lauderdale desk at (954) 799-9698 (Mon–Fri, 9:00 AM – 6:00 PM EST; Sat, 10:00 AM – 2:00 PM EST) to speak directly with our acquisition team during your 48-hour desktop review.',
   ],
             ].map(([question, answer]) => (
               <details key={question}>
@@ -1787,7 +1787,7 @@ and{' '}
               window.location.href = 'tel:+19545462467';
             }}
           >
-            (954) 546-2467
+            (954) 799-9698
           </button>
                 <p style={{ margin: '10px 0 0', fontSize: '0.82rem', lineHeight: 1.2 }}><span style={{ textTransform: 'none', letterSpacing: 'normal', fontSize: 'inherit' }}>General</span></p>
                 <button
@@ -1954,7 +1954,7 @@ and{' '}
 
               </p>
               <p style={{ margin: 0 }}>
-          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" className="notranslate">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" className="notranslate">(954) 546-2467</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
+          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" className="notranslate">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" className="notranslate">(954) 799-9698</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
               </p>
             </div>
           </div>
@@ -2077,7 +2077,7 @@ and{' '}
           </p>
           <h4>2. SMS &amp; Electronic Communications</h4>
 <p>
-  Reply STOP to cancel or Reply HELP for Help at info@parcelithcapitalgroup.com or (954) 546-2467. Carriers are not liable for delayed or undelivered messages. Message and data rates may apply. Message frequency varies.
+  Reply STOP to cancel or Reply HELP for Help at info@parcelithcapitalgroup.com or (954) 799-9698. Carriers are not liable for delayed or undelivered messages. Message and data rates may apply. Message frequency varies.
 </p>
           <h4>3. Intellectual Property &amp; Governing Law</h4>
           <p>
