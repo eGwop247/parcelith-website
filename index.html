@@ -444,15 +444,29 @@
             el.removeAttribute('href');
           });
         }
-        stripGTranslateHrefs();
-        new MutationObserver(stripGTranslateHrefs).observe(document.body, {
-          childList: true,
-          subtree: true
-        });
-      })();
-    </script>
+    stripGTranslateHrefs();
+    new MutationObserver(stripGTranslateHrefs).observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  })();
+  </script>
 
-
-  </body>
+  <script
+    id="retell-widget"
+    src="https://dashboard.retellai.com/retell-widget-v2.js"
+    data-public-key="public_key_0249207e9c748ab5a1ee3"
+    data-agent-id="agent_df55bc88ac01c500c8c03dd038"
+    data-title="Parcelith Capital Group LLC"
+    data-color="#0d9488"
+    data-bot-name="Parcelith Assistant"
+    data-popup-message="Have land to sell or looking for build-ready lots? Chat with us!"
+    data-show-ai-popup="true"
+    data-show-ai-popup-time="5"
+  ></script>
+</body>
 </html>
+
+
+
 
