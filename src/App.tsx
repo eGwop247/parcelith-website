@@ -1237,7 +1237,7 @@ className="button button-ghost"
   <button
     type="button"
     onClick={() => {
-      window.location.href = 'tel:+19545462467';
+      window.location.href = 'tel:+19547999698';
     }}
   >
     (954) 799-9698
@@ -1784,7 +1784,7 @@ and{' '}
             type="button"
             className="footer-link-btn"
             onClick={() => {
-              window.location.href = 'tel:+19545462467';
+              window.location.href = 'tel:+19547999698';
             }}
           >
             (954) 799-9698
@@ -1954,7 +1954,7 @@ and{' '}
 
               </p>
               <p style={{ margin: 0 }}>
-          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" className="notranslate">info@parcelithcapitalgroup.com</a> or <a href="tel:+19545462467" translate="no" className="notranslate">(954) 799-9698</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
+          <strong>Terms of Service (Effective November 2026):</strong> By accessing or using the Parcelith Capital Group LLC website, you agree to these Terms of Service. Parcelith Capital Group LLC is a land acquistions and real estate consulting firm acting as a principal buyer for its own account, not as a real estate broker; website content does not constitute legal, tax, or financial advice, nor does submitting a form create a binding contract until a formal written agreement is executed by both parties. <strong>SMS &amp; Electronic Communications:</strong> Reply STOP to cancel or Reply HELP for help at <a href="mailto:info@parcelithcapitalgroup.com" translate="no" className="notranslate">info@parcelithcapitalgroup.com</a> or <a href="tel:+19547999698" translate="no" className="notranslate">(954) 799-9698</a>. Message frequency varies. Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. All trademarks, logos, text, and website materials belong to Parcelith Capital Group LLC and are governed by the laws of the State of Florida. This website is provided on an "as-is" basis without liability for indirect or consequential damages.
               </p>
             </div>
           </div>
