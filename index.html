@@ -490,18 +490,32 @@
             .parcelith-hide {
               display: none !important;
             }
-            .parcelith-header-bar {
-              background: #11382f !important;
-              border-bottom: 2px solid #4fd1b5 !important;
-              min-height: 46px !important;
+            .parcelith-top-bar {
+              width: 100%;
+              height: 46px;
+              background: #11382f;
+              border-bottom: 2px solid #4fd1b5;
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+              padding: 0 14px;
+              box-sizing: border-box;
+              flex-shrink: 0;
             }
-            .parcelith-header-bar img,
-            .parcelith-header-bar span,
-            .parcelith-header-bar p,
-            .parcelith-header-bar h1,
-            .parcelith-header-bar h2,
-            .parcelith-header-bar h3 {
-              display: none !important;
+            .parcelith-top-close {
+              background: transparent;
+              border: none;
+              color: #4fd1b5;
+              font-size: 22px;
+              line-height: 1;
+              cursor: pointer;
+              padding: 4px 6px;
+              border-radius: 6px;
+              transition: background 0.2s ease, color 0.2s ease;
+            }
+            .parcelith-top-close:hover {
+              background: rgba(79, 209, 181, 0.14);
+              color: #ffffff;
             }
             a[href*="retell" i],
             [class*="powered" i],
@@ -513,19 +527,21 @@
         }
 
         const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
+        let launcherBtn = null;
         buttons.forEach((btn) => {
           if (btn.textContent && btn.textContent.includes('Ask Parcelith')) {
             btn.classList.add('parcelith-fab');
+            launcherBtn = btn;
           }
         });
 
+        // Find the main chat dialog box and ensure it has our clean #11382f top header bar
         const allDivs = Array.from(root.querySelectorAll('div'));
         allDivs.forEach((div) => {
           const rect = div.getBoundingClientRect();
           const bg = getComputedStyle(div).backgroundColor;
-          if (rect.width >= 300 && rect.height >= 40 && rect.height <= 76 && rect.top >= 0 && rect.top < 160 && bg === 'rgb(17, 56, 47)') {
-            div.classList.add('parcelith-header-bar');
-          }
+
+          // Hide any leftover small white square in the top area
           if (
             rect.width >= 20 &&
             rect.width <= 54 &&
@@ -537,21 +553,34 @@
           ) {
             div.classList.add('parcelith-hide');
           }
-        });
 
-        const topButtons = buttons.filter((btn) => {
-          if (btn.classList.contains('parcelith-fab')) return false;
-          const rect = btn.getBoundingClientRect();
-          return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 0 && rect.top < 160;
-        });
-
-        topButtons.forEach((btn) => {
-          const rect = btn.getBoundingClientRect();
-          if (rect.left < window.innerWidth - 140) {
-            btn.classList.add('parcelith-hide');
-          } else {
-            btn.style.setProperty('display', 'inline-flex', 'important');
-            btn.style.setProperty('color', '#4fd1b5', 'important');
+          // Inject our clean #11382f top bar onto the open chat window container
+          if (
+            rect.width >= 300 &&
+            rect.height >= 360 &&
+            !div.querySelector('.parcelith-top-bar') &&
+            div.parentElement &&
+            div.parentElement.getBoundingClientRect().height < rect.height + 80
+          ) {
+            const bar = document.createElement('div');
+            bar.className = 'parcelith-top-bar';
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'parcelith-top-close';
+            closeBtn.setAttribute('aria-label', 'Close chat');
+            closeBtn.innerHTML = '&times;';
+            closeBtn.onclick = () => {
+              // Click Retell's bottom-right collapse chevron or launcher button
+              const bottomClose = buttons.find((b) => {
+                if (b === launcherBtn || b.classList.contains('parcelith-top-close')) return false;
+                const r = b.getBoundingClientRect();
+                return r.width > 0 && r.top > 300 && r.left > window.innerWidth - 140;
+              });
+              if (bottomClose) bottomClose.click();
+              else if (launcherBtn) launcherBtn.click();
+            };
+            bar.appendChild(closeBtn);
+            div.insertBefore(bar, div.firstChild);
           }
         });
       };
