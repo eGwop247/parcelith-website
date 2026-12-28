@@ -478,38 +478,11 @@
       } catch (e) {}
     };
 
-    const resetRetellWidget = () => {
-      clearRetellStorage();
-      const oldScript = document.getElementById('retell-widget');
-      if (!oldScript) return;
-
-      // Remove existing Retell widget host nodes so it remounts cleanly
-      document.querySelectorAll('*').forEach((el) => {
-        if (el.shadowRoot && (el.id?.toLowerCase().includes('retell') || el.tagName?.toLowerCase().includes('retell') || el.shadowRoot.querySelector('.parcelith-fab'))) {
-          el.remove();
-        }
-      });
-
-      // Re-inject a fresh clone of the Retell widget script
-      const freshScript = document.createElement('script');
-      Array.from(oldScript.attributes).forEach((attr) => {
-        freshScript.setAttribute(attr.name, attr.value);
-      });
-      oldScript.replaceWith(freshScript);
-    };
+    // Always clear any saved chat session on page load so visitors start fresh
+    clearRetellStorage();
 
     let wasOpen = false;
-    let resetScheduled = false;
-
-    const scheduleReset = (delayMs = 350) => {
-      if (resetScheduled) return;
-      resetScheduled = true;
-      setTimeout(() => {
-        resetRetellWidget();
-        wasOpen = false;
-        resetScheduled = false;
-      }, delayMs);
-    };
+    let autoStartTriggered = false;
 
     const updateWidget = (root) => {
       if (!root.getElementById('parcelith-glass-style')) {
@@ -614,17 +587,33 @@
       const chatBox = candidates[0];
       const isOpen = Boolean(chatBox && chatBox.offsetHeight > 0);
 
-      // 1) Auto-reset if the box was open and just closed (via top × or bottom chevron)
+      // 1) When the chat reaches "Chat ended", automatically click Retell's "Start a new conversation" button after 2 seconds
+      if (isOpen && root.textContent && root.textContent.includes('Chat ended') && !autoStartTriggered) {
+        const newConvBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
+        if (newConvBtn) {
+          autoStartTriggered = true;
+          setTimeout(() => {
+            clearRetellStorage();
+            newConvBtn.click();
+            autoStartTriggered = false;
+          }, 2000);
+        }
+      }
+
+      // 2) Whenever the user closes the chat box (via top × or bottom chevron), clear storage and reset cleanly
       if (wasOpen && !isOpen) {
-        scheduleReset(250);
+        wasOpen = false;
+        clearRetellStorage();
+        // Trigger Retell's internal new-chat state if a "Start a new conversation" button exists, otherwise reload silently
+        const hiddenNewBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
+        if (hiddenNewBtn) {
+          hiddenNewBtn.click();
+        } else {
+          window.location.reload();
+        }
         return;
       }
       wasOpen = isOpen;
-
-      // 2) Auto-reset shortly after "Chat ended" appears so the next open starts fresh
-      if (isOpen && root.textContent && root.textContent.includes('Chat ended')) {
-        scheduleReset(2500);
-      }
 
       // Inject our clean #11382f header bar with mint × close button
       const existingBar = root.querySelector('.parcelith-top-bar');
@@ -650,15 +639,11 @@
             if (bottomChevron) bottomChevron.click();
             else if (launcherBtn) launcherBtn.click();
           }
-          scheduleReset(250);
         };
         bar.appendChild(closeBtn);
         chatBox.insertBefore(bar, chatBox.firstChild);
       }
     };
-
-    // Clear any leftover session on initial page load too
-    clearRetellStorage();
 
     const attach = () => {
       document.querySelectorAll('*').forEach((el) => {
