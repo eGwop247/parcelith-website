@@ -467,6 +467,50 @@
 
 <script>
   (function () {
+    const clearRetellStorage = () => {
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.toLowerCase().includes('retell')) localStorage.removeItem(k);
+        });
+        Object.keys(sessionStorage).forEach((k) => {
+          if (k.toLowerCase().includes('retell')) sessionStorage.removeItem(k);
+        });
+      } catch (e) {}
+    };
+
+    const resetRetellWidget = () => {
+      clearRetellStorage();
+      const oldScript = document.getElementById('retell-widget');
+      if (!oldScript) return;
+
+      // Remove existing Retell widget host nodes so it remounts cleanly
+      document.querySelectorAll('*').forEach((el) => {
+        if (el.shadowRoot && (el.id?.toLowerCase().includes('retell') || el.tagName?.toLowerCase().includes('retell') || el.shadowRoot.querySelector('.parcelith-fab'))) {
+          el.remove();
+        }
+      });
+
+      // Re-inject a fresh clone of the Retell widget script
+      const freshScript = document.createElement('script');
+      Array.from(oldScript.attributes).forEach((attr) => {
+        freshScript.setAttribute(attr.name, attr.value);
+      });
+      oldScript.replaceWith(freshScript);
+    };
+
+    let wasOpen = false;
+    let resetScheduled = false;
+
+    const scheduleReset = (delayMs = 350) => {
+      if (resetScheduled) return;
+      resetScheduled = true;
+      setTimeout(() => {
+        resetRetellWidget();
+        wasOpen = false;
+        resetScheduled = false;
+      }, delayMs);
+    };
+
     const updateWidget = (root) => {
       if (!root.getElementById('parcelith-glass-style')) {
         const style = document.createElement('style');
@@ -504,7 +548,6 @@
             flex-shrink: 0 !important;
             z-index: 10 !important;
           }
-          /* Square off the top corners of the white chat body so it sits flush under the header */
           .parcelith-top-bar + div,
           .parcelith-top-bar ~ div {
             border-top-left-radius: 0 !important;
@@ -544,6 +587,7 @@
         }
       });
 
+      // Hide Retell's inner top row (the white strip with ☰ and × icons)
       const topInnerButtons = buttons.filter((btn) => {
         if (btn === launcherBtn || btn.classList.contains('parcelith-top-close')) return false;
         const r = btn.getBoundingClientRect();
@@ -561,42 +605,60 @@
         }
       }
 
+      // Detect open chat box
+      const candidates = Array.from(root.querySelectorAll('div')).filter((div) => {
+        const r = div.getBoundingClientRect();
+        const bg = getComputedStyle(div).backgroundColor;
+        return r.width >= 300 && r.height >= 360 && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
+      });
+      const chatBox = candidates[0];
+      const isOpen = Boolean(chatBox && chatBox.offsetHeight > 0);
+
+      // 1) Auto-reset if the box was open and just closed (via top × or bottom chevron)
+      if (wasOpen && !isOpen) {
+        scheduleReset(250);
+        return;
+      }
+      wasOpen = isOpen;
+
+      // 2) Auto-reset shortly after "Chat ended" appears so the next open starts fresh
+      if (isOpen && root.textContent && root.textContent.includes('Chat ended')) {
+        scheduleReset(2500);
+      }
+
+      // Inject our clean #11382f header bar with mint × close button
       const existingBar = root.querySelector('.parcelith-top-bar');
-      if (!existingBar || existingBar.offsetHeight === 0) {
+      if (isOpen && (!existingBar || existingBar.offsetHeight === 0)) {
         if (existingBar) existingBar.remove();
-        const candidates = Array.from(root.querySelectorAll('div')).filter((div) => {
-          const r = div.getBoundingClientRect();
-          const bg = getComputedStyle(div).backgroundColor;
-          return r.width >= 300 && r.height >= 360 && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
-        });
-        const chatBox = candidates[0];
-        if (chatBox) {
-          chatBox.style.setProperty('overflow', 'hidden', 'important');
-          const bar = document.createElement('div');
-          bar.className = 'parcelith-top-bar';
-          const closeBtn = document.createElement('button');
-          closeBtn.type = 'button';
-          closeBtn.className = 'parcelith-top-close';
-          closeBtn.setAttribute('aria-label', 'Close chat');
-          closeBtn.innerHTML = '&times;';
-          closeBtn.onclick = () => {
-            if (nativeCloseBtn) {
-              nativeCloseBtn.click();
-            } else {
-              const bottomChevron = Array.from(root.querySelectorAll('button, [role="button"]')).find((b) => {
-                if (b === launcherBtn || b.classList.contains('parcelith-top-close')) return false;
-                const r = b.getBoundingClientRect();
-                return r.width > 0 && r.top > 300 && r.left > window.innerWidth - 140;
-              });
-              if (bottomChevron) bottomChevron.click();
-              else if (launcherBtn) launcherBtn.click();
-            }
-          };
-          bar.appendChild(closeBtn);
-          chatBox.insertBefore(bar, chatBox.firstChild);
-        }
+        chatBox.style.setProperty('overflow', 'hidden', 'important');
+        const bar = document.createElement('div');
+        bar.className = 'parcelith-top-bar';
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'parcelith-top-close';
+        closeBtn.setAttribute('aria-label', 'Close chat');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.onclick = () => {
+          if (nativeCloseBtn) {
+            nativeCloseBtn.click();
+          } else {
+            const bottomChevron = Array.from(root.querySelectorAll('button, [role="button"]')).find((b) => {
+              if (b === launcherBtn || b.classList.contains('parcelith-top-close')) return false;
+              const r = b.getBoundingClientRect();
+              return r.width > 0 && r.top > 300 && r.left > window.innerWidth - 140;
+            });
+            if (bottomChevron) bottomChevron.click();
+            else if (launcherBtn) launcherBtn.click();
+          }
+          scheduleReset(250);
+        };
+        bar.appendChild(closeBtn);
+        chatBox.insertBefore(bar, chatBox.firstChild);
       }
     };
+
+    // Clear any leftover session on initial page load too
+    clearRetellStorage();
 
     const attach = () => {
       document.querySelectorAll('*').forEach((el) => {
