@@ -468,55 +468,73 @@
 
   <script>
     (function () {
-      const glassCSS = `
-        button, [role="button"] {
-          background: rgba(17, 56, 47, 0.78) !important;
-          backdrop-filter: blur(14px) !important;
-          -webkit-backdrop-filter: blur(14px) !important;
-          border: 1px solid rgba(79, 209, 181, 0.55) !important;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
-          border-radius: 9999px !important;
-          color: #ffffff !important;
-          transition: all 0.25s ease !important;
+      const updateWidget = (root) => {
+        if (!root.getElementById('parcelith-glass-style')) {
+          const style = document.createElement('style');
+          style.id = 'parcelith-glass-style';
+          style.textContent = `
+            .parcelith-fab {
+              background: rgba(17, 56, 47, 0.78) !important;
+              backdrop-filter: blur(14px) !important;
+              -webkit-backdrop-filter: blur(14px) !important;
+              border: 1px solid rgba(79, 209, 181, 0.55) !important;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+              border-radius: 9999px !important;
+              color: #ffffff !important;
+              transition: all 0.25s ease !important;
+            }
+            .parcelith-fab:hover {
+              background: rgba(17, 56, 47, 0.92) !important;
+              border-color: #4fd1b5 !important;
+              transform: translateY(-1px) !important;
+            }
+            .parcelith-hide-menu {
+              display: none !important;
+            }
+          `;
+          root.appendChild(style);
         }
-        button:hover, [role="button"]:hover {
-          background: rgba(17, 56, 47, 0.92) !important;
-          border-color: #4fd1b5 !important;
-          transform: translateY(-1px) !important;
-        }
-      `;
 
-      const applyGlass = () => {
-        let applied = false;
-        document.querySelectorAll('*').forEach((el) => {
-          if (el.shadowRoot && !el.shadowRoot.getElementById('parcelith-glass-style')) {
-            const style = document.createElement('style');
-            style.id = 'parcelith-glass-style';
-            style.textContent = glassCSS;
-            el.shadowRoot.appendChild(style);
-            applied = true;
+        const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
+        buttons.forEach((btn) => {
+          if (btn.textContent && btn.textContent.includes('Ask Parcelith')) {
+            btn.classList.add('parcelith-fab');
           }
         });
-        const host = document.querySelector('[id*="retell"], [class*="retell"]');
-        if (host && !document.getElementById('parcelith-host-glass')) {
-          const style = document.createElement('style');
-          style.id = 'parcelith-host-glass';
-          style.textContent = `[id*="retell"] button, [class*="retell"] button {
-            background: rgba(17, 56, 47, 0.42) !important;
-            backdrop-filter: blur(14px) !important;
-            -webkit-backdrop-filter: blur(14px) !important;
-            border: 1px solid rgba(79, 209, 181, 0.55) !important;
-            border-radius: 9999px !important;
-          }`;
-          document.head.appendChild(style);
-          applied = true;
+
+        const topButtons = buttons.filter((btn) => {
+          if (btn.classList.contains('parcelith-fab')) return false;
+          const rect = btn.getBoundingClientRect();
+          return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top < 140;
+        });
+
+        if (topButtons.length >= 2) {
+          topButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+          topButtons[0].classList.add('parcelith-hide-menu');
         }
-        return applied;
+      };
+
+      const attach = () => {
+        let found = false;
+        document.querySelectorAll('*').forEach((el) => {
+          if (el.shadowRoot) {
+            updateWidget(el.shadowRoot);
+            if (!el.dataset.parcelithObserved) {
+              el.dataset.parcelithObserved = 'true';
+              new MutationObserver(() => updateWidget(el.shadowRoot)).observe(el.shadowRoot, {
+                childList: true,
+                subtree: true
+              });
+            }
+            found = true;
+          }
+        });
+        return found;
       };
 
       const timer = setInterval(() => {
-        if (applyGlass()) clearInterval(timer);
-      }, 300);
+        if (attach()) clearInterval(timer);
+      }, 250);
       setTimeout(() => clearInterval(timer), 12000);
     })();
   </script>
