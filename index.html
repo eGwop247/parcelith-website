@@ -465,150 +465,154 @@
     data-show-ai-popup="false"
   ></script>
 
-  <script>
-    (function () {
-      const updateWidget = (root) => {
-        if (!root.getElementById('parcelith-glass-style')) {
-          const style = document.createElement('style');
-          style.id = 'parcelith-glass-style';
-          style.textContent = `
-            .parcelith-fab {
-              background: rgba(17, 56, 47, 0.78) !important;
-              backdrop-filter: blur(14px) !important;
-              -webkit-backdrop-filter: blur(14px) !important;
-              border: 1px solid rgba(79, 209, 181, 0.55) !important;
-              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
-              border-radius: 9999px !important;
-              color: #ffffff !important;
-              transition: all 0.25s ease !important;
-            }
-            .parcelith-fab:hover {
-              background: rgba(17, 56, 47, 0.92) !important;
-              border-color: #4fd1b5 !important;
-              transform: translateY(-1px) !important;
-            }
-            .parcelith-hide {
-              display: none !important;
-            }
-            .parcelith-top-bar {
-              width: 100%;
-              height: 46px;
-              background: #11382f;
-              border-bottom: 2px solid #4fd1b5;
-              display: flex;
-              align-items: center;
-              justify-content: flex-end;
-              padding: 0 14px;
-              box-sizing: border-box;
-              flex-shrink: 0;
-            }
-            .parcelith-top-close {
-              background: transparent;
-              border: none;
-              color: #4fd1b5;
-              font-size: 22px;
-              line-height: 1;
-              cursor: pointer;
-              padding: 4px 6px;
-              border-radius: 6px;
-              transition: background 0.2s ease, color 0.2s ease;
-            }
-            .parcelith-top-close:hover {
-              background: rgba(79, 209, 181, 0.14);
-              color: #ffffff;
-            }
-            a[href*="retell" i],
-            [class*="powered" i],
-            [class*="brand" i] {
-              display: none !important;
-            }
-          `;
-          root.appendChild(style);
+<script>
+  (function () {
+    const updateWidget = (root) => {
+      if (!root.getElementById('parcelith-glass-style')) {
+        const style = document.createElement('style');
+        style.id = 'parcelith-glass-style';
+        style.textContent = `
+          .parcelith-fab {
+            background: rgba(17, 56, 47, 0.78) !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            border: 1px solid rgba(79, 209, 181, 0.55) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+            border-radius: 9999px !important;
+            color: #ffffff !important;
+            transition: all 0.25s ease !important;
+          }
+          .parcelith-fab:hover {
+            background: rgba(17, 56, 47, 0.92) !important;
+            border-color: #4fd1b5 !important;
+            transform: translateY(-1px) !important;
+          }
+          .parcelith-hide {
+            display: none !important;
+          }
+          .parcelith-top-bar {
+            width: 100%;
+            height: 46px;
+            background: #11382f;
+            border-bottom: 2px solid #4fd1b5;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 14px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+          }
+          .parcelith-top-close {
+            background: transparent;
+            border: none;
+            color: #4fd1b5;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+          }
+          .parcelith-top-close:hover {
+            background: rgba(79, 209, 181, 0.14);
+            color: #ffffff;
+          }
+          a[href*="retell" i],
+          [class*="powered" i],
+          [class*="brand" i] {
+            display: none !important;
+          }
+        `;
+        root.appendChild(style);
+      }
+
+      const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
+      let launcherBtn = null;
+      buttons.forEach((btn) => {
+        if (btn.textContent && btn.textContent.includes('Ask Parcelith')) {
+          btn.classList.add('parcelith-fab');
+          launcherBtn = btn;
         }
+      });
 
-        const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
-        let launcherBtn = null;
-        buttons.forEach((btn) => {
-          if (btn.textContent && btn.textContent.includes('Ask Parcelith')) {
-            btn.classList.add('parcelith-fab');
-            launcherBtn = btn;
-          }
-        });
+      // Hide Retell's inner top row (the white strip with ☰ and × icons)
+      const topInnerButtons = buttons.filter((btn) => {
+        if (btn === launcherBtn || btn.classList.contains('parcelith-top-close')) return false;
+        const r = btn.getBoundingClientRect();
+        return r.width > 0 && r.width <= 48 && r.height <= 48 && r.top >= 40 && r.top < 180;
+      });
+      let nativeCloseBtn = null;
+      if (topInnerButtons.length >= 2) {
+        topInnerButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        nativeCloseBtn = topInnerButtons[topInnerButtons.length - 1];
+        const rowDiv = topInnerButtons[0].parentElement;
+        if (rowDiv && rowDiv.getBoundingClientRect().height <= 64) {
+          rowDiv.classList.add('parcelith-hide');
+        } else {
+          topInnerButtons.forEach((b) => b.classList.add('parcelith-hide'));
+        }
+      }
 
-        // Find the main chat dialog box and ensure it has our clean #11382f top header bar
-        const allDivs = Array.from(root.querySelectorAll('div'));
-        allDivs.forEach((div) => {
-          const rect = div.getBoundingClientRect();
+      // Inject ONLY ONE clean #11382f top header bar onto the inner chat frame
+      if (!root.querySelector('.parcelith-top-bar')) {
+        const candidates = Array.from(root.querySelectorAll('div')).filter((div) => {
+          const r = div.getBoundingClientRect();
           const bg = getComputedStyle(div).backgroundColor;
-
-          // Hide any leftover small white square in the top area
-          if (
-            rect.width >= 20 &&
-            rect.width <= 54 &&
-            rect.height >= 20 &&
-            rect.height <= 54 &&
-            rect.top >= 0 &&
-            rect.top < 160 &&
-            (bg === 'rgb(255, 255, 255)' || bg === 'rgba(255, 255, 255, 1)')
-          ) {
-            div.classList.add('parcelith-hide');
-          }
-
-          // Inject our clean #11382f top bar onto the open chat window container
-          if (
-            rect.width >= 300 &&
-            rect.height >= 360 &&
-            !div.querySelector('.parcelith-top-bar') &&
-            div.parentElement &&
-            div.parentElement.getBoundingClientRect().height < rect.height + 80
-          ) {
-            const bar = document.createElement('div');
-            bar.className = 'parcelith-top-bar';
-            const closeBtn = document.createElement('button');
-            closeBtn.type = 'button';
-            closeBtn.className = 'parcelith-top-close';
-            closeBtn.setAttribute('aria-label', 'Close chat');
-            closeBtn.innerHTML = '&times;';
-            closeBtn.onclick = () => {
-              // Click Retell's bottom-right collapse chevron or launcher button
-              const bottomClose = buttons.find((b) => {
+          return r.width >= 300 && r.height >= 360 && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
+        });
+        // Pick the innermost chat box container (last in DOM order)
+        const chatBox = candidates[candidates.length - 1];
+        if (chatBox) {
+          const bar = document.createElement('div');
+          bar.className = 'parcelith-top-bar';
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'parcelith-top-close';
+          closeBtn.setAttribute('aria-label', 'Close chat');
+          closeBtn.innerHTML = '&times;';
+          closeBtn.onclick = () => {
+            if (nativeCloseBtn) {
+              nativeCloseBtn.click();
+            } else {
+              const bottomChevron = Array.from(root.querySelectorAll('button, [role="button"]')).find((b) => {
                 if (b === launcherBtn || b.classList.contains('parcelith-top-close')) return false;
                 const r = b.getBoundingClientRect();
                 return r.width > 0 && r.top > 300 && r.left > window.innerWidth - 140;
               });
-              if (bottomClose) bottomClose.click();
+              if (bottomChevron) bottomChevron.click();
               else if (launcherBtn) launcherBtn.click();
-            };
-            bar.appendChild(closeBtn);
-            div.insertBefore(bar, div.firstChild);
-          }
-        });
-      };
-
-      const attach = () => {
-        let found = false;
-        document.querySelectorAll('*').forEach((el) => {
-          if (el.shadowRoot) {
-            updateWidget(el.shadowRoot);
-            if (!el.dataset.parcelithObserved) {
-              el.dataset.parcelithObserved = 'true';
-              new MutationObserver(() => updateWidget(el.shadowRoot)).observe(el.shadowRoot, {
-                childList: true,
-                subtree: true
-              });
             }
-            found = true;
-          }
-        });
-        return found;
-      };
+          };
+          bar.appendChild(closeBtn);
+          chatBox.insertBefore(bar, chatBox.firstChild);
+        }
+      }
+    };
 
-      const timer = setInterval(() => {
-        if (attach()) clearInterval(timer);
-      }, 250);
-      setTimeout(() => clearInterval(timer), 12000);
-    })();
-  </script>
+    const attach = () => {
+      let found = false;
+      document.querySelectorAll('*').forEach((el) => {
+        if (el.shadowRoot) {
+          updateWidget(el.shadowRoot);
+          if (!el.dataset.parcelithObserved) {
+            el.dataset.parcelithObserved = 'true';
+            new MutationObserver(() => updateWidget(el.shadowRoot)).observe(el.shadowRoot, {
+              childList: true,
+              subtree: true
+            });
+          }
+          found = true;
+        }
+      });
+      return found;
+    };
+
+    const timer = setInterval(() => {
+      if (attach()) clearInterval(timer);
+    }, 250);
+    setTimeout(() => clearInterval(timer), 12000);
+  })();
+</script>
 
 </body>
 </html>
