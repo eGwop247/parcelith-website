@@ -504,6 +504,13 @@
             flex-shrink: 0 !important;
             z-index: 10 !important;
           }
+          /* Square off the top corners of the white chat body so it sits flush under the header */
+          .parcelith-top-bar + div,
+          .parcelith-top-bar ~ div {
+            border-top-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+            margin-top: 0 !important;
+          }
           .parcelith-top-close {
             background: transparent !important;
             border: none !important;
@@ -537,7 +544,6 @@
         }
       });
 
-      // Hide Retell's inner top row (the white strip with ☰ and × icons)
       const topInnerButtons = buttons.filter((btn) => {
         if (btn === launcherBtn || btn.classList.contains('parcelith-top-close')) return false;
         const r = btn.getBoundingClientRect();
@@ -555,7 +561,6 @@
         }
       }
 
-      // Inject ONE clean #11382f top header bar onto the visible chat window
       const existingBar = root.querySelector('.parcelith-top-bar');
       if (!existingBar || existingBar.offsetHeight === 0) {
         if (existingBar) existingBar.remove();
@@ -564,7 +569,6 @@
           const bg = getComputedStyle(div).backgroundColor;
           return r.width >= 300 && r.height >= 360 && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
         });
-        // Pick the outermost visible chat card (first in DOM order)
         const chatBox = candidates[0];
         if (chatBox) {
           chatBox.style.setProperty('overflow', 'hidden', 'important');
