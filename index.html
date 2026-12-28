@@ -466,7 +466,7 @@
     data-show-ai-popup="false"
   ></script>
 
- <script>
+  <script>
     (function () {
       const updateWidget = (root) => {
         if (!root.getElementById('parcelith-glass-style')) {
@@ -498,6 +498,7 @@
               border: 1px solid rgba(17, 56, 47, 0.16) !important;
               box-shadow: 0 18px 44px rgba(17, 56, 47, 0.22) !important;
             }
+            /* Clean #11382f header with mint accent line & no white logo box */
             header,
             [class*="header" i] {
               background: #11382f !important;
@@ -506,10 +507,24 @@
             }
             header img,
             [class*="header" i] img,
+            header [class*="avatar" i],
+            header [class*="logo" i],
+            header > div > div:first-child:not(:has(button)),
             header h1, header h2, header h3, header span, header p,
             [class*="header" i] [class*="title" i] {
               display: none !important;
             }
+            header button,
+            [class*="header" i] button {
+              color: #ffffff !important;
+              margin-left: auto !important;
+            }
+            header button svg,
+            [class*="header" i] button svg {
+              stroke: #4fd1b5 !important;
+              color: #4fd1b5 !important;
+            }
+            /* Airy off-white canvas & hide all profile pictures */
             main,
             [class*="messages" i],
             [class*="body" i] {
@@ -519,6 +534,7 @@
             [class*="messages" i] img {
               display: none !important;
             }
+            /* Crisp assistant & visitor message bubbles */
             [class*="bot" i] [class*="bubble" i],
             [class*="assistant" i] [class*="bubble" i],
             [class*="agent" i] [class*="bubble" i] {
@@ -533,6 +549,7 @@
               color: #ffffff !important;
               border-radius: 14px 14px 4px 14px !important;
             }
+            /* Rounded pill message input & hide Powered by Retell */
             footer,
             [class*="footer" i],
             [class*="input-container" i] {
@@ -555,6 +572,11 @@
               border-color: #4fd1b5 !important;
               outline: none !important;
             }
+            a[href*="retell" i],
+            [class*="powered" i],
+            [class*="brand" i] {
+              display: none !important;
+            }
           `;
           root.appendChild(style);
         }
@@ -566,15 +588,20 @@
           }
         });
 
-        const topButtons = buttons.filter((btn) => {
-          if (btn.classList.contains('parcelith-fab')) return false;
-          const rect = btn.getBoundingClientRect();
-          return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top < 140;
-        });
-
-        if (topButtons.length >= 2) {
-          topButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-          topButtons[0].classList.add('parcelith-hide-menu');
+        // Hide only the left-side menu button if there are 2+ header buttons, never the close button
+        const header = root.querySelector('header, [class*="header" i]');
+        if (header) {
+          const headerBtns = Array.from(header.querySelectorAll('button, [role="button"]'));
+          if (headerBtns.length >= 2) {
+            headerBtns.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+            headerBtns[0].classList.add('parcelith-hide-menu');
+          }
+          // Hide any empty white avatar wrapper div in the header
+          header.querySelectorAll('div').forEach((d) => {
+            if (!d.querySelector('button') && d.offsetWidth > 0 && d.offsetWidth <= 48 && d.offsetHeight <= 48) {
+              d.style.setProperty('display', 'none', 'important');
+            }
+          });
         }
       };
 
