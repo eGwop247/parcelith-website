@@ -457,7 +457,7 @@
     src="https://dashboard.retellai.com/retell-widget-v2.js"
     data-public-key="public_key_0249207e9c748ab5a1ee3"
     data-agent-id="agent_df55bc88ac01c500c8c03dd038"
-    data-title="Parcelith Capital Group LLC"
+    data-title=""
     data-theme-color="#11382f"
     data-component-color="#4fd1b5"
     data-fab-text="Ask Parcelith"
@@ -466,7 +466,7 @@
     data-show-ai-popup="false"
   ></script>
 
-  <script>
+ <script>
     (function () {
       const updateWidget = (root) => {
         if (!root.getElementById('parcelith-glass-style')) {
@@ -490,6 +490,70 @@
             }
             .parcelith-hide-menu {
               display: none !important;
+            }
+            [class*="chat-window" i],
+            [class*="container" i][role="dialog"] {
+              border-radius: 16px !important;
+              overflow: hidden !important;
+              border: 1px solid rgba(17, 56, 47, 0.16) !important;
+              box-shadow: 0 18px 44px rgba(17, 56, 47, 0.22) !important;
+            }
+            header,
+            [class*="header" i] {
+              background: #11382f !important;
+              border-bottom: 2px solid #4fd1b5 !important;
+              min-height: 48px !important;
+            }
+            header img,
+            [class*="header" i] img,
+            header h1, header h2, header h3, header span, header p,
+            [class*="header" i] [class*="title" i] {
+              display: none !important;
+            }
+            main,
+            [class*="messages" i],
+            [class*="body" i] {
+              background: #f7faf9 !important;
+            }
+            [class*="avatar" i],
+            [class*="messages" i] img {
+              display: none !important;
+            }
+            [class*="bot" i] [class*="bubble" i],
+            [class*="assistant" i] [class*="bubble" i],
+            [class*="agent" i] [class*="bubble" i] {
+              background: #ffffff !important;
+              color: #11382f !important;
+              border: 1px solid rgba(17, 56, 47, 0.12) !important;
+              border-radius: 14px 14px 14px 4px !important;
+              box-shadow: 0 2px 6px rgba(17, 56, 47, 0.05) !important;
+            }
+            [class*="user" i] [class*="bubble" i] {
+              background: #11382f !important;
+              color: #ffffff !important;
+              border-radius: 14px 14px 4px 14px !important;
+            }
+            footer,
+            [class*="footer" i],
+            [class*="input-container" i] {
+              background: #f7faf9 !important;
+              border-top: none !important;
+              padding: 10px 12px 14px !important;
+            }
+            footer textarea,
+            footer input,
+            [class*="footer" i] textarea,
+            [class*="footer" i] input {
+              background: #ffffff !important;
+              color: #11382f !important;
+              border: 1.5px solid rgba(17, 56, 47, 0.22) !important;
+              border-radius: 999px !important;
+              padding: 10px 16px !important;
+            }
+            footer textarea:focus,
+            footer input:focus {
+              border-color: #4fd1b5 !important;
+              outline: none !important;
             }
           `;
           root.appendChild(style);
