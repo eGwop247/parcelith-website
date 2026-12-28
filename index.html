@@ -491,23 +491,9 @@
           .parcelith-hide {
             display: none !important;
           }
-          .parcelith-header-close {
+          .parcelith-align-right {
             margin-left: auto !important;
-            background: transparent !important;
-            border: none !important;
-            color: #ffffff !important;
-            font-size: 22px !important;
-            line-height: 1 !important;
-            cursor: pointer !important;
-            padding: 4px 8px !important;
-            border-radius: 6px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            transition: background 0.2s ease !important;
-          }
-          .parcelith-header-close:hover {
-            background: rgba(255, 255, 255, 0.14) !important;
+            margin-right: 10px !important;
           }
         `;
         root.appendChild(style);
@@ -522,25 +508,10 @@
         }
       });
 
-      // Hide the top-left menu button if present
-      const topButtons = buttons.filter((btn) => {
-        if (btn === launcherBtn || btn.classList.contains('parcelith-header-close')) return false;
-        const rect = btn.getBoundingClientRect();
-        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top < 140;
-      });
-
-      if (topButtons.length >= 2) {
-        topButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-        topButtons[0].classList.add('parcelith-hide');
-      }
-
-      // Find the dark forest-green header bar, hide the white rounded logo box, and add a white × on the far right
-      const allDivs = Array.from(root.querySelectorAll('div'));
-      allDivs.forEach((div) => {
+      // Hide the small white rounded logo square inside the top area
+      Array.from(root.querySelectorAll('div')).forEach((div) => {
         const rect = div.getBoundingClientRect();
         const bg = getComputedStyle(div).backgroundColor;
-
-        // 1) Hide the small white rounded square inside the header
         if (
           rect.width >= 20 &&
           rect.width <= 56 &&
@@ -552,34 +523,34 @@
         ) {
           div.classList.add('parcelith-hide');
         }
-
-        // 2) Add the white × close button on the far right of the dark green header bar
-        if (
-          rect.width >= 280 &&
-          rect.height >= 40 &&
-          rect.height <= 80 &&
-          bg === 'rgb(17, 56, 47)' &&
-          !div.querySelector('.parcelith-header-close')
-        ) {
-          div.style.setProperty('display', 'flex', 'important');
-          div.style.setProperty('align-items', 'center', 'important');
-          const closeBtn = document.createElement('button');
-          closeBtn.type = 'button';
-          closeBtn.className = 'parcelith-header-close';
-          closeBtn.setAttribute('aria-label', 'Close chat');
-          closeBtn.innerHTML = '&times;';
-          closeBtn.onclick = () => {
-            const bottomChevron = Array.from(root.querySelectorAll('button, [role="button"]')).find((b) => {
-              if (b === launcherBtn || b.classList.contains('parcelith-header-close')) return false;
-              const r = b.getBoundingClientRect();
-              return r.width > 0 && r.top > 300 && r.left > window.innerWidth - 140;
-            });
-            if (bottomChevron) bottomChevron.click();
-            else if (launcherBtn) launcherBtn.click();
-          };
-          div.appendChild(closeBtn);
-        }
       });
+
+      // Hide the left-side menu button and push the native × close button straight above the bottom-right send button
+      const topButtons = buttons.filter((btn) => {
+        if (btn === launcherBtn) return false;
+        const rect = btn.getBoundingClientRect();
+        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top < 180;
+      });
+
+      if (topButtons.length >= 2) {
+        topButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        topButtons[0].classList.add('parcelith-hide');
+        const closeBtn = topButtons[topButtons.length - 1];
+        closeBtn.classList.add('parcelith-align-right');
+        if (closeBtn.parentElement) {
+          closeBtn.parentElement.style.setProperty('width', '100%', 'important');
+          closeBtn.parentElement.style.setProperty('display', 'flex', 'important');
+          closeBtn.parentElement.style.setProperty('justify-content', 'flex-end', 'important');
+        }
+      } else if (topButtons.length === 1) {
+        const closeBtn = topButtons[0];
+        closeBtn.classList.add('parcelith-align-right');
+        if (closeBtn.parentElement) {
+          closeBtn.parentElement.style.setProperty('width', '100%', 'important');
+          closeBtn.parentElement.style.setProperty('display', 'flex', 'important');
+          closeBtn.parentElement.style.setProperty('justify-content', 'flex-end', 'important');
+        }
+      }
     };
 
     const attach = () => {
