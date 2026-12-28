@@ -478,7 +478,6 @@
       } catch (e) {}
     };
 
-    // Always clear any saved chat session on page load so visitors start fresh
     clearRetellStorage();
 
     let wasOpen = false;
@@ -507,10 +506,19 @@
           .parcelith-hide {
             display: none !important;
           }
+          .parcelith-chat-frame {
+            position: relative !important;
+            overflow: hidden !important;
+            padding-top: 46px !important;
+            box-sizing: border-box !important;
+          }
           .parcelith-top-bar {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
             width: 100% !important;
             height: 46px !important;
-            min-height: 46px !important;
             background: #11382f !important;
             border-bottom: 2px solid #4fd1b5 !important;
             display: flex !important;
@@ -518,14 +526,16 @@
             justify-content: flex-end !important;
             padding: 0 14px !important;
             box-sizing: border-box !important;
-            flex-shrink: 0 !important;
-            z-index: 10 !important;
+            z-index: 20 !important;
           }
           .parcelith-top-bar + div,
           .parcelith-top-bar ~ div {
             border-top-left-radius: 0 !important;
             border-top-right-radius: 0 !important;
             margin-top: 0 !important;
+            height: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
           }
           .parcelith-top-close {
             background: transparent !important;
@@ -587,7 +597,7 @@
       const chatBox = candidates[0];
       const isOpen = Boolean(chatBox && chatBox.offsetHeight > 0);
 
-      // 1) When the chat reaches "Chat ended", automatically click Retell's "Start a new conversation" button after 2 seconds
+      // 1) When the chat reaches "Chat ended", automatically click "Start a new conversation" after 2 seconds
       if (isOpen && root.textContent && root.textContent.includes('Chat ended') && !autoStartTriggered) {
         const newConvBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
         if (newConvBtn) {
@@ -600,11 +610,10 @@
         }
       }
 
-      // 2) Whenever the user closes the chat box (via top × or bottom chevron), clear storage and reset cleanly
+      // 2) Whenever the user closes the chat box, clear storage and reset cleanly
       if (wasOpen && !isOpen) {
         wasOpen = false;
         clearRetellStorage();
-        // Trigger Retell's internal new-chat state if a "Start a new conversation" button exists, otherwise reload silently
         const hiddenNewBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
         if (hiddenNewBtn) {
           hiddenNewBtn.click();
@@ -615,11 +624,11 @@
       }
       wasOpen = isOpen;
 
-      // Inject our clean #11382f header bar with mint × close button
+      // Mount our clean #11382f header bar with mint × close button without clipping the bottom input bar
       const existingBar = root.querySelector('.parcelith-top-bar');
       if (isOpen && (!existingBar || existingBar.offsetHeight === 0)) {
         if (existingBar) existingBar.remove();
-        chatBox.style.setProperty('overflow', 'hidden', 'important');
+        chatBox.classList.add('parcelith-chat-frame');
         const bar = document.createElement('div');
         bar.className = 'parcelith-top-bar';
         const closeBtn = document.createElement('button');
