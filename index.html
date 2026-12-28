@@ -527,7 +527,21 @@
             border-bottom: 2px solid #4fd1b5 !important;
             display: flex !important;
             align-items: center !important;
-           .parcelith-top-close {
+            justify-content: flex-end !important;
+            padding: 0 14px !important;
+            box-sizing: border-box !important;
+            z-index: 20 !important;
+          }
+          .parcelith-top-bar + div,
+          .parcelith-top-bar ~ div {
+            border-top-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+            margin-top: 0 !important;
+            height: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
+          }
+          .parcelith-top-close {
             background: transparent !important;
             border: none !important;
             color: #ffffff !important;
@@ -542,7 +556,6 @@
             background: rgba(255, 255, 255, 0.14) !important;
             color: #ffffff !important;
           }
-          /* Warm off-white chat canvas matching your site background so the white input bar pops */
           .parcelith-chat-frame > div:not(.parcelith-top-bar),
           .parcelith-chat-frame [class*="body" i],
           .parcelith-chat-frame [class*="messages" i],
@@ -551,7 +564,6 @@
           .parcelith-chat-frame [class*="input" i]:not(input):not(textarea) {
             background-color: #f6f5f0 !important;
           }
-          /* Crisp white typing bar with subtle forest-green border */
           .parcelith-chat-frame input,
           .parcelith-chat-frame textarea {
             background-color: #ffffff !important;
@@ -565,12 +577,19 @@
             border-color: #4fd1b5 !important;
             outline: none !important;
           }
-          /* Visitor message bubble in dark forest green (#11382f) matching the header */
           .parcelith-user-bubble {
             background-color: #11382f !important;
             background: #11382f !important;
             color: #ffffff !important;
           }
+          a[href*="retell" i],
+          [class*="powered" i],
+          [class*="brand" i] {
+            display: none !important;
+          }
+        `;
+        root.appendChild(style);
+      }
 
       const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
       let launcherBtn = null;
@@ -580,14 +599,14 @@
           launcherBtn = btn;
         }
       });
-        root.querySelectorAll('div, p, span').forEach((el) => {
-          const bg = getComputedStyle(el).backgroundColor;
-          if (bg === 'rgb(55, 65, 81)' || bg === 'rgb(63, 63, 70)' || bg === 'rgb(51, 65, 85)' || bg === 'rgb(75, 85, 99)') {
-            el.classList.add('parcelith-user-bubble');
-          }
-        });
 
-      // Hide Retell's inner top row (the white strip with ☰ and × icons)
+      root.querySelectorAll('div, p, span').forEach((el) => {
+        const bg = getComputedStyle(el).backgroundColor;
+        if (bg === 'rgb(55, 65, 81)' || bg === 'rgb(63, 63, 70)' || bg === 'rgb(51, 65, 85)' || bg === 'rgb(75, 85, 99)') {
+          el.classList.add('parcelith-user-bubble');
+        }
+      });
+
       const topInnerButtons = buttons.filter((btn) => {
         if (btn === launcherBtn || btn.classList.contains('parcelith-top-close')) return false;
         const r = btn.getBoundingClientRect();
@@ -605,7 +624,6 @@
         }
       }
 
-      // Detect open chat box
       const candidates = Array.from(root.querySelectorAll('div')).filter((div) => {
         const r = div.getBoundingClientRect();
         const bg = getComputedStyle(div).backgroundColor;
@@ -614,7 +632,6 @@
       const chatBox = candidates[0];
       const isOpen = Boolean(chatBox && chatBox.offsetHeight > 0);
 
-      // 1) When the chat reaches "Chat ended", automatically click "Start a new conversation" after 2 seconds
       if (isOpen && root.textContent && root.textContent.includes('Chat ended') && !autoStartTriggered) {
         const newConvBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
         if (newConvBtn) {
@@ -627,7 +644,6 @@
         }
       }
 
-      // 2) Whenever the user closes the chat box, clear storage and reset cleanly
       if (wasOpen && !isOpen) {
         wasOpen = false;
         clearRetellStorage();
@@ -641,7 +657,6 @@
       }
       wasOpen = isOpen;
 
-      // Mount our clean #11382f header bar with mint × close button without clipping the bottom input bar
       const existingBar = root.querySelector('.parcelith-top-bar');
       if (isOpen && (!existingBar || existingBar.offsetHeight === 0)) {
         if (existingBar) existingBar.remove();
