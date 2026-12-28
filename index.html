@@ -546,13 +546,10 @@
           .parcelith-inner-rim {
             border: 1.5px solid #11382f !important;
             border-radius: 9999px !important;
-            box-shadow: none !important;
           }
-          .parcelith-inner-rim:focus-within,
-          .parcelith-inner-rim:focus {
+          .parcelith-inner-rim:focus-within {
             border-color: #11382f !important;
             box-shadow: 0 0 0 2px rgba(79, 209, 181, 0.4) !important;
-            outline: none !important;
           }
         `;
         root.appendChild(style);
@@ -580,16 +577,15 @@
         bumpActivity();
       }
 
-      // Target the inner "Type your message..." pill rim (and clear any outer wrapper border)
+      // Find the inner rounded pill container that wraps BOTH the text input and the send button
       const inputEl = root.querySelector('input, textarea');
       if (inputEl) {
-        const innerPill = inputEl.parentElement;
-        if (innerPill) {
-          innerPill.classList.add('parcelith-inner-rim');
-          if (innerPill.parentElement) {
-            innerPill.parentElement.style.setProperty('border', 'none', 'important');
-            innerPill.parentElement.style.setProperty('box-shadow', 'none', 'important');
-          }
+        let pill = inputEl.parentElement;
+        while (pill && pill !== root && !pill.querySelector('button')) {
+          pill = pill.parentElement;
+        }
+        if (pill && pill !== root) {
+          pill.classList.add('parcelith-inner-rim');
         }
       }
 
@@ -615,11 +611,11 @@
         }
       }
 
-      // 3) Keep left-side menu button hidden and × close button aligned on the right
+      // 3) Hide left-side ☰ menu button at ANY scroll position and keep × aligned on the right
       const topButtons = buttons.filter((btn) => {
         if (btn === launcherBtn || btn.classList.contains('parcelith-hide')) return false;
         const rect = btn.getBoundingClientRect();
-        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 120 && rect.top < 300;
+        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 0 && rect.top < 320;
       });
 
       if (topButtons.length >= 2) {
