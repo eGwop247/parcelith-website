@@ -452,56 +452,73 @@
   })();
   </script>
 
-    <script
-      id="retell-widget"
-      src="https://dashboard.retellai.com/retell-widget-v2.js"
-      data-public-key="public_key_0249207e9c748ab5a1ee3"
-      data-agent-id="agent_df55bc88ac01c500c8c03dd038"
-      data-title="Parcelith Capital Group LLC"
-      data-theme-color="#11382f"
-      data-component-color="#4fd1b5"
-      data-fab-text="Ask Parcelith"
-      data-show-ai-popup="false"
-    ></script>
+  <script
+    id="retell-widget"
+    src="https://dashboard.retellai.com/retell-widget-v2.js"
+    data-public-key="public_key_0249207e9c748ab5a1ee3"
+    data-agent-id="agent_df55bc88ac01c500c8c03dd038"
+    data-title="Parcelith Capital Group LLC"
+    data-theme-color="#11382f"
+    data-component-color="#4fd1b5"
+    data-fab-text="Ask Parcelith"
+    data-logo-url="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"
+    data-show-ai-popup="false"
+  ></script>
 
-    <script>
-      (function () {
-        const styleGlassPill = () => {
-          const widget = document.querySelector('retell-widget');
-          if (!widget || !widget.shadowRoot) return false;
-          if (widget.shadowRoot.getElementById('parcelith-glass-style')) return true;
+  <script>
+    (function () {
+      const glassCSS = `
+        button, [role="button"] {
+          background: rgba(17, 56, 47, 0.42) !important;
+          backdrop-filter: blur(14px) !important;
+          -webkit-backdrop-filter: blur(14px) !important;
+          border: 1px solid rgba(79, 209, 181, 0.55) !important;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+          border-radius: 9999px !important;
+          color: #ffffff !important;
+          transition: all 0.25s ease !important;
+        }
+        button:hover, [role="button"]:hover {
+          background: rgba(17, 56, 47, 0.78) !important;
+          border-color: #4fd1b5 !important;
+          transform: translateY(-1px) !important;
+        }
+      `;
 
+      const applyGlass = () => {
+        let applied = false;
+        document.querySelectorAll('*').forEach((el) => {
+          if (el.shadowRoot && !el.shadowRoot.getElementById('parcelith-glass-style')) {
+            const style = document.createElement('style');
+            style.id = 'parcelith-glass-style';
+            style.textContent = glassCSS;
+            el.shadowRoot.appendChild(style);
+            applied = true;
+          }
+        });
+        const host = document.querySelector('[id*="retell"], [class*="retell"]');
+        if (host && !document.getElementById('parcelith-host-glass')) {
           const style = document.createElement('style');
-          style.id = 'parcelith-glass-style';
-          style.textContent = `
-            button {
-              background: rgba(255, 255, 255, 0.08) !important;
-              backdrop-filter: blur(12px) !important;
-              -webkit-backdrop-filter: blur(12px) !important;
-              border: 1px solid rgba(79, 209, 181, 0.45) !important;
-              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
-              border-radius: 9999px !important;
-              padding: 10px 18px !important;
-              font-size: 13px !important;
-              letter-spacing: 0.03em !important;
-              transition: all 0.25s ease !important;
-            }
-            button:hover {
-              background: rgba(255, 255, 255, 0.16) !important;
-              border-color: #4fd1b5 !important;
-              transform: translateY(-1px) !important;
-            }
-          `;
-          widget.shadowRoot.appendChild(style);
-          return true;
-        };
+          style.id = 'parcelith-host-glass';
+          style.textContent = `[id*="retell"] button, [class*="retell"] button {
+            background: rgba(17, 56, 47, 0.42) !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            border: 1px solid rgba(79, 209, 181, 0.55) !important;
+            border-radius: 9999px !important;
+          }`;
+          document.head.appendChild(style);
+          applied = true;
+        }
+        return applied;
+      };
 
-        const timer = setInterval(() => {
-          if (styleGlassPill()) clearInterval(timer);
-        }, 250);
-        setTimeout(() => clearInterval(timer), 10000);
-      })();
-    </script>
+      const timer = setInterval(() => {
+        if (applyGlass()) clearInterval(timer);
+      }, 300);
+      setTimeout(() => clearInterval(timer), 12000);
+    })();
+  </script>
 
 </body>
 </html>
