@@ -461,254 +461,150 @@
     data-theme-color="#11382f"
     data-component-color="#4fd1b5"
     data-fab-text="Ask Parcelith"
-    data-fab-icon-url="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"  
+    data-fab-icon-url="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"
+    data-logo-url="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="    
     data-show-ai-popup="false"
   ></script>
 
-<script>
-  (function () {
-    const clearRetellStorage = () => {
-      try {
-        Object.keys(localStorage).forEach((k) => {
-          if (k.toLowerCase().includes('retell')) localStorage.removeItem(k);
+ <script>
+    (function () {
+      const updateWidget = (root) => {
+        if (!root.getElementById('parcelith-glass-style')) {
+          const style = document.createElement('style');
+          style.id = 'parcelith-glass-style';
+          style.textContent = `
+            .parcelith-fab {
+              background: rgba(17, 56, 47, 0.78) !important;
+              backdrop-filter: blur(14px) !important;
+              -webkit-backdrop-filter: blur(14px) !important;
+              border: 1px solid rgba(79, 209, 181, 0.55) !important;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+              border-radius: 9999px !important;
+              color: #ffffff !important;
+              transition: all 0.25s ease !important;
+            }
+            .parcelith-fab:hover {
+              background: rgba(17, 56, 47, 0.92) !important;
+              border-color: #4fd1b5 !important;
+              transform: translateY(-1px) !important;
+            }
+            .parcelith-hide-menu {
+              display: none !important;
+            }
+            [class*="chat-window" i],
+            [class*="container" i][role="dialog"] {
+              border-radius: 16px !important;
+              overflow: hidden !important;
+              border: 1px solid rgba(17, 56, 47, 0.16) !important;
+              box-shadow: 0 18px 44px rgba(17, 56, 47, 0.22) !important;
+            }
+            header,
+            [class*="header" i] {
+              background: #11382f !important;
+              border-bottom: 2px solid #4fd1b5 !important;
+              min-height: 48px !important;
+            }
+            header img,
+            [class*="header" i] img,
+            header h1, header h2, header h3, header span, header p,
+            [class*="header" i] [class*="title" i] {
+              display: none !important;
+            }
+            main,
+            [class*="messages" i],
+            [class*="body" i] {
+              background: #f7faf9 !important;
+            }
+            [class*="avatar" i],
+            [class*="messages" i] img {
+              display: none !important;
+            }
+            [class*="bot" i] [class*="bubble" i],
+            [class*="assistant" i] [class*="bubble" i],
+            [class*="agent" i] [class*="bubble" i] {
+              background: #ffffff !important;
+              color: #11382f !important;
+              border: 1px solid rgba(17, 56, 47, 0.12) !important;
+              border-radius: 14px 14px 14px 4px !important;
+              box-shadow: 0 2px 6px rgba(17, 56, 47, 0.05) !important;
+            }
+            [class*="user" i] [class*="bubble" i] {
+              background: #11382f !important;
+              color: #ffffff !important;
+              border-radius: 14px 14px 4px 14px !important;
+            }
+            footer,
+            [class*="footer" i],
+            [class*="input-container" i] {
+              background: #f7faf9 !important;
+              border-top: none !important;
+              padding: 10px 12px 14px !important;
+            }
+            footer textarea,
+            footer input,
+            [class*="footer" i] textarea,
+            [class*="footer" i] input {
+              background: #ffffff !important;
+              color: #11382f !important;
+              border: 1.5px solid rgba(17, 56, 47, 0.22) !important;
+              border-radius: 999px !important;
+              padding: 10px 16px !important;
+            }
+            footer textarea:focus,
+            footer input:focus {
+              border-color: #4fd1b5 !important;
+              outline: none !important;
+            }
+          `;
+          root.appendChild(style);
+        }
+
+        const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
+        buttons.forEach((btn) => {
+          if (btn.textContent && btn.textContent.includes('Ask Parcelith')) {
+            btn.classList.add('parcelith-fab');
+          }
         });
-        Object.keys(sessionStorage).forEach((k) => {
-          if (k.toLowerCase().includes('retell')) sessionStorage.removeItem(k);
+
+        const topButtons = buttons.filter((btn) => {
+          if (btn.classList.contains('parcelith-fab')) return false;
+          const rect = btn.getBoundingClientRect();
+          return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top < 140;
         });
-      } catch (e) {}
-    };
 
-    clearRetellStorage();
-
-    let wasOpen = false;
-    let autoStartTriggered = false;
-
-    const updateWidget = (root) => {
-      if (!root.getElementById('parcelith-glass-style')) {
-        const style = document.createElement('style');
-        style.id = 'parcelith-glass-style';
-        style.textContent = `
-          .parcelith-fab {
-            background: rgba(17, 56, 47, 0.78) !important;
-            backdrop-filter: blur(14px) !important;
-            -webkit-backdrop-filter: blur(14px) !important;
-            border: 1px solid rgba(79, 209, 181, 0.55) !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
-            border-radius: 9999px !important;
-            color: #ffffff !important;
-            transition: all 0.25s ease !important;
-          }
-          .parcelith-fab:hover {
-            background: rgba(17, 56, 47, 0.92) !important;
-            border-color: #4fd1b5 !important;
-            transform: translateY(-1px) !important;
-          }
-          .parcelith-hide {
-            display: none !important;
-          }
-          .parcelith-chat-frame {
-            position: fixed !important;
-            bottom: 72px !important;
-            top: auto !important;
-            right: 24px !important;
-            max-height: calc(100vh - 100px) !important;
-            overflow: hidden !important;
-            padding-top: 46px !important;
-            box-sizing: border-box !important;
-          }
-          .parcelith-top-bar {
-            position: absolute !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
-            height: 46px !important;
-            background: #11382f !important;
-            border-bottom: 2px solid #4fd1b5 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: flex-end !important;
-            padding: 0 14px !important;
-            box-sizing: border-box !important;
-            z-index: 20 !important;
-          }
-          .parcelith-top-bar + div,
-          .parcelith-top-bar ~ div {
-            border-top-left-radius: 0 !important;
-            border-top-right-radius: 0 !important;
-            margin-top: 0 !important;
-            height: 100% !important;
-            max-height: 100% !important;
-            box-sizing: border-box !important;
-          }
-          .parcelith-top-close {
-            background: transparent !important;
-            border: none !important;
-            color: #ffffff !important;
-            font-size: 22px !important;
-            line-height: 1 !important;
-            cursor: pointer !important;
-            padding: 4px 8px !important;
-            border-radius: 6px !important;
-            transition: background 0.2s ease, opacity 0.2s ease !important;
-          }
-          .parcelith-top-close:hover {
-            background: rgba(255, 255, 255, 0.14) !important;
-            color: #ffffff !important;
-          }
-          .parcelith-chat-frame > div:not(.parcelith-top-bar),
-          .parcelith-chat-frame [class*="body" i],
-          .parcelith-chat-frame [class*="messages" i],
-          .parcelith-chat-frame [class*="scroll" i],
-          .parcelith-chat-frame [class*="footer" i],
-          .parcelith-chat-frame [class*="input" i]:not(input):not(textarea) {
-            background-color: #f6f5f0 !important;
-          }
-          .parcelith-chat-frame input,
-          .parcelith-chat-frame textarea {
-            background-color: #ffffff !important;
-            color: #11382f !important;
-            border: 1.5px solid rgba(17, 56, 47, 0.22) !important;
-            border-radius: 9999px !important;
-            box-shadow: 0 2px 6px rgba(17, 56, 47, 0.06) !important;
-          }
-          .parcelith-chat-frame input:focus,
-          .parcelith-chat-frame textarea:focus {
-            border-color: #4fd1b5 !important;
-            outline: none !important;
-          }
-          .parcelith-user-bubble {
-            background-color: #11382f !important;
-            background: #11382f !important;
-            color: #ffffff !important;
-          }
-          a[href*="retell" i],
-          [class*="powered" i],
-          [class*="brand" i] {
-            display: none !important;
-          }
-        `;
-        root.appendChild(style);
-      }
-
-      const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
-      let launcherBtn = null;
-      buttons.forEach((btn) => {
-        if (btn.textContent && btn.textContent.includes('Ask Parcelith')) {
-          btn.classList.add('parcelith-fab');
-          launcherBtn = btn;
+        if (topButtons.length >= 2) {
+          topButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+          topButtons[0].classList.add('parcelith-hide-menu');
         }
-      });
+      };
 
-      root.querySelectorAll('div, p, span').forEach((el) => {
-        const bg = getComputedStyle(el).backgroundColor;
-        if (bg === 'rgb(55, 65, 81)' || bg === 'rgb(63, 63, 70)' || bg === 'rgb(51, 65, 85)' || bg === 'rgb(75, 85, 99)') {
-          el.classList.add('parcelith-user-bubble');
-        }
-      });
-
-      const topInnerButtons = buttons.filter((btn) => {
-        if (btn === launcherBtn || btn.classList.contains('parcelith-top-close')) return false;
-        const r = btn.getBoundingClientRect();
-        return r.width > 0 && r.width <= 48 && r.height <= 48 && r.top >= 20 && r.top < 180;
-      });
-      let nativeCloseBtn = null;
-      if (topInnerButtons.length >= 2) {
-        topInnerButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-        nativeCloseBtn = topInnerButtons[topInnerButtons.length - 1];
-        const rowDiv = topInnerButtons[0].parentElement;
-        if (rowDiv && rowDiv.getBoundingClientRect().height <= 64) {
-          rowDiv.classList.add('parcelith-hide');
-        } else {
-          topInnerButtons.forEach((b) => b.classList.add('parcelith-hide'));
-        }
-      }
-
-      const candidates = Array.from(root.querySelectorAll('div')).filter((div) => {
-        const r = div.getBoundingClientRect();
-        const bg = getComputedStyle(div).backgroundColor;
-        return r.width >= 300 && r.height >= 360 && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
-      });
-      const chatBox = candidates[0];
-      const isOpen = Boolean(chatBox && chatBox.offsetHeight > 0);
-
-      if (isOpen && root.textContent && root.textContent.includes('Chat ended') && !autoStartTriggered) {
-        const newConvBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
-        if (newConvBtn) {
-          autoStartTriggered = true;
-          setTimeout(() => {
-            clearRetellStorage();
-            newConvBtn.click();
-            autoStartTriggered = false;
-          }, 2000);
-        }
-      }
-
-      if (wasOpen && !isOpen) {
-        wasOpen = false;
-        clearRetellStorage();
-        const hiddenNewBtn = buttons.find((b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation'));
-        if (hiddenNewBtn) {
-          hiddenNewBtn.click();
-        } else {
-          window.location.reload();
-        }
-        return;
-      }
-      wasOpen = isOpen;
-
-      const existingBar = root.querySelector('.parcelith-top-bar');
-      if (isOpen && (!existingBar || existingBar.offsetHeight === 0)) {
-        if (existingBar) existingBar.remove();
-        chatBox.classList.add('parcelith-chat-frame');
-        const bar = document.createElement('div');
-        bar.className = 'parcelith-top-bar';
-        const closeBtn = document.createElement('button');
-        closeBtn.type = 'button';
-        closeBtn.className = 'parcelith-top-close';
-        closeBtn.setAttribute('aria-label', 'Close chat');
-        closeBtn.innerHTML = '&times;';
-        closeBtn.onclick = () => {
-          if (nativeCloseBtn) {
-            nativeCloseBtn.click();
-          } else {
-            const bottomChevron = Array.from(root.querySelectorAll('button, [role="button"]')).find((b) => {
-              if (b === launcherBtn || b.classList.contains('parcelith-top-close')) return false;
-              const r = b.getBoundingClientRect();
-              return r.width > 0 && r.top > 300 && r.left > window.innerWidth - 140;
-            });
-            if (bottomChevron) bottomChevron.click();
-            else if (launcherBtn) launcherBtn.click();
+      const attach = () => {
+        let found = false;
+        document.querySelectorAll('*').forEach((el) => {
+          if (el.shadowRoot) {
+            updateWidget(el.shadowRoot);
+            if (!el.dataset.parcelithObserved) {
+              el.dataset.parcelithObserved = 'true';
+              new MutationObserver(() => updateWidget(el.shadowRoot)).observe(el.shadowRoot, {
+                childList: true,
+                subtree: true
+              });
+            }
+            found = true;
           }
-        };
-        bar.appendChild(closeBtn);
-        chatBox.insertBefore(bar, chatBox.firstChild);
-      }
-    };
+        });
+        return found;
+      };
 
-    const attach = () => {
-      document.querySelectorAll('*').forEach((el) => {
-        if (el.shadowRoot) {
-          updateWidget(el.shadowRoot);
-          if (!el.dataset.parcelithObserved) {
-            el.dataset.parcelithObserved = 'true';
-            new MutationObserver(() => updateWidget(el.shadowRoot)).observe(el.shadowRoot, {
-              childList: true,
-              subtree: true
-            });
-          }
-        }
-      });
-    };
-
-    setInterval(attach, 300);
-    attach();
-  })();
-</script>
+      const timer = setInterval(() => {
+        if (attach()) clearInterval(timer);
+      }, 250);
+      setTimeout(() => clearInterval(timer), 12000);
+    })();
+  </script>
 
 </body>
 </html>
-
 
 
 
