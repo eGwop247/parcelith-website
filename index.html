@@ -461,8 +461,7 @@
     data-theme-color="#11382f"
     data-component-color="#4fd1b5"
     data-fab-text="Ask Parcelith"
-    data-fab-icon-url="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"
-    data-logo-url="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="    
+    data-fab-icon-url="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"  
     data-show-ai-popup="false"
   ></script>
 
@@ -488,89 +487,21 @@
               border-color: #4fd1b5 !important;
               transform: translateY(-1px) !important;
             }
-            .parcelith-hide-menu {
+            .parcelith-hide {
               display: none !important;
             }
-            [class*="chat-window" i],
-            [class*="container" i][role="dialog"] {
-              border-radius: 16px !important;
-              overflow: hidden !important;
-              border: 1px solid rgba(17, 56, 47, 0.16) !important;
-              box-shadow: 0 18px 44px rgba(17, 56, 47, 0.22) !important;
-            }
-            /* Clean #11382f header with mint accent line & no white logo box */
-            header,
-            [class*="header" i] {
+            .parcelith-header-bar {
               background: #11382f !important;
               border-bottom: 2px solid #4fd1b5 !important;
-              min-height: 48px !important;
+              min-height: 46px !important;
             }
-            header img,
-            [class*="header" i] img,
-            header [class*="avatar" i],
-            header [class*="logo" i],
-            header > div > div:first-child:not(:has(button)),
-            header h1, header h2, header h3, header span, header p,
-            [class*="header" i] [class*="title" i] {
+            .parcelith-header-bar img,
+            .parcelith-header-bar span,
+            .parcelith-header-bar p,
+            .parcelith-header-bar h1,
+            .parcelith-header-bar h2,
+            .parcelith-header-bar h3 {
               display: none !important;
-            }
-            header button,
-            [class*="header" i] button {
-              color: #ffffff !important;
-              margin-left: auto !important;
-            }
-            header button svg,
-            [class*="header" i] button svg {
-              stroke: #4fd1b5 !important;
-              color: #4fd1b5 !important;
-            }
-            /* Airy off-white canvas & hide all profile pictures */
-            main,
-            [class*="messages" i],
-            [class*="body" i] {
-              background: #f7faf9 !important;
-            }
-            [class*="avatar" i],
-            [class*="messages" i] img {
-              display: none !important;
-            }
-            /* Crisp assistant & visitor message bubbles */
-            [class*="bot" i] [class*="bubble" i],
-            [class*="assistant" i] [class*="bubble" i],
-            [class*="agent" i] [class*="bubble" i] {
-              background: #ffffff !important;
-              color: #11382f !important;
-              border: 1px solid rgba(17, 56, 47, 0.12) !important;
-              border-radius: 14px 14px 14px 4px !important;
-              box-shadow: 0 2px 6px rgba(17, 56, 47, 0.05) !important;
-            }
-            [class*="user" i] [class*="bubble" i] {
-              background: #11382f !important;
-              color: #ffffff !important;
-              border-radius: 14px 14px 4px 14px !important;
-            }
-            /* Rounded pill message input & hide Powered by Retell */
-            footer,
-            [class*="footer" i],
-            [class*="input-container" i] {
-              background: #f7faf9 !important;
-              border-top: none !important;
-              padding: 10px 12px 14px !important;
-            }
-            footer textarea,
-            footer input,
-            [class*="footer" i] textarea,
-            [class*="footer" i] input {
-              background: #ffffff !important;
-              color: #11382f !important;
-              border: 1.5px solid rgba(17, 56, 47, 0.22) !important;
-              border-radius: 999px !important;
-              padding: 10px 16px !important;
-            }
-            footer textarea:focus,
-            footer input:focus {
-              border-color: #4fd1b5 !important;
-              outline: none !important;
             }
             a[href*="retell" i],
             [class*="powered" i],
@@ -588,21 +519,41 @@
           }
         });
 
-        // Hide only the left-side menu button if there are 2+ header buttons, never the close button
-        const header = root.querySelector('header, [class*="header" i]');
-        if (header) {
-          const headerBtns = Array.from(header.querySelectorAll('button, [role="button"]'));
-          if (headerBtns.length >= 2) {
-            headerBtns.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-            headerBtns[0].classList.add('parcelith-hide-menu');
+        const allDivs = Array.from(root.querySelectorAll('div'));
+        allDivs.forEach((div) => {
+          const rect = div.getBoundingClientRect();
+          const bg = getComputedStyle(div).backgroundColor;
+          if (rect.width >= 300 && rect.height >= 40 && rect.height <= 76 && rect.top >= 0 && rect.top < 160 && bg === 'rgb(17, 56, 47)') {
+            div.classList.add('parcelith-header-bar');
           }
-          // Hide any empty white avatar wrapper div in the header
-          header.querySelectorAll('div').forEach((d) => {
-            if (!d.querySelector('button') && d.offsetWidth > 0 && d.offsetWidth <= 48 && d.offsetHeight <= 48) {
-              d.style.setProperty('display', 'none', 'important');
-            }
-          });
-        }
+          if (
+            rect.width >= 20 &&
+            rect.width <= 54 &&
+            rect.height >= 20 &&
+            rect.height <= 54 &&
+            rect.top >= 0 &&
+            rect.top < 160 &&
+            (bg === 'rgb(255, 255, 255)' || bg === 'rgba(255, 255, 255, 1)')
+          ) {
+            div.classList.add('parcelith-hide');
+          }
+        });
+
+        const topButtons = buttons.filter((btn) => {
+          if (btn.classList.contains('parcelith-fab')) return false;
+          const rect = btn.getBoundingClientRect();
+          return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 0 && rect.top < 160;
+        });
+
+        topButtons.forEach((btn) => {
+          const rect = btn.getBoundingClientRect();
+          if (rect.left < window.innerWidth - 140) {
+            btn.classList.add('parcelith-hide');
+          } else {
+            btn.style.setProperty('display', 'inline-flex', 'important');
+            btn.style.setProperty('color', '#4fd1b5', 'important');
+          }
+        });
       };
 
       const attach = () => {
