@@ -468,7 +468,14 @@
 
 <script>
   (function () {
+    const HISTORY_RETENTION_DAYS = 3; // Wipe saved chat history after 3 days
+    const HISTORY_TTL_MS = HISTORY_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+    const IDLE_TIMEOUT_MS = 18 * 60 * 1000; // 18-minute inactivity reset
+    const TS_KEY = 'parcelith_retell_history_ts';
+
     let autoResetPending = false;
+    let lastActivityAt = Date.now();
+    let lastMessageCount = 0;
 
     const clearRetellStorage = () => {
       try {
@@ -478,6 +485,33 @@
         Object.keys(sessionStorage).forEach((k) => {
           if (k.toLowerCase().includes('retell')) sessionStorage.removeItem(k);
         });
+        localStorage.removeItem(TS_KEY);
+      } catch (e) {}
+    };
+
+    const enforceHistoryRetention = () => {
+      try {
+        const savedTs = Number(localStorage.getItem(TS_KEY) || 0);
+        if (savedTs && Date.now() - savedTs >= HISTORY_TTL_MS) {
+          clearRetellStorage();
+        } else if (!savedTs) {
+          const hasRetellData = Object.keys(localStorage).some((k) => k.toLowerCase().includes('retell'));
+          if (hasRetellData) {
+            localStorage.setItem(TS_KEY, String(Date.now()));
+          }
+        }
+      } catch (e) {}
+    };
+
+    // Run retention check immediately on page load
+    enforceHistoryRetention();
+
+    const bumpActivity = () => {
+      lastActivityAt = Date.now();
+      try {
+        if (!localStorage.getItem(TS_KEY)) {
+          localStorage.setItem(TS_KEY, String(Date.now()));
+        }
       } catch (e) {}
     };
 
@@ -503,6 +537,8 @@
           }
           .parcelith-hide {
             display: none !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
           }
           .parcelith-align-right {
             margin-left: auto !important;
@@ -510,6 +546,13 @@
           }
         `;
         root.appendChild(style);
+      }
+
+      if (!root.dataset.parcelithActivityBound) {
+        root.dataset.parcelithActivityBound = 'true';
+        ['keydown', 'input', 'click', 'touchstart'].forEach((evt) => {
+          root.addEventListener(evt, bumpActivity, { passive: true });
+        });
       }
 
       const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
@@ -521,24 +564,38 @@
         }
       });
 
-      // 1) Automatically reset to the beginning 2.5 seconds after "Chat ended" appears
-      if (!autoResetPending && root.textContent && root.textContent.includes('Chat ended')) {
-        const newConvBtn = buttons.find(
-          (b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation')
-        );
+      const msgNodes = root.querySelectorAll('p, [class*="message" i], [class*="bubble" i]');
+      if (msgNodes.length !== lastMessageCount) {
+        lastMessageCount = msgNodes.length;
+        bumpActivity();
+      }
+
+      const newConvBtn = buttons.find(
+        (b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation')
+      );
+
+      // 1) Automatically start a fresh conversation 2.5 seconds after "Chat ended" appears
+      // (keeps history stored in browser until the 3-day wipe timer expires)
+      if (!autoResetPending && root.textContent && root.textContent.includes('Chat ended') && newConvBtn) {
+        autoResetPending = true;
+        setTimeout(() => {
+          newConvBtn.click();
+          bumpActivity();
+          autoResetPending = false;
+        }, 2500);
+      }
+
+      // 2) Backup 18-minute inactivity reset
+      if (Date.now() - lastActivityAt >= IDLE_TIMEOUT_MS) {
+        bumpActivity();
         if (newConvBtn) {
-          autoResetPending = true;
-          setTimeout(() => {
-            clearRetellStorage();
-            newConvBtn.click();
-            autoResetPending = false;
-          }, 2500);
+          newConvBtn.click();
         }
       }
 
-      // 2) Align the native × close button on the right straight above the bottom send button
+      // 3) Keep left-side menu button hidden and × close button aligned on the right
       const topButtons = buttons.filter((btn) => {
-        if (btn === launcherBtn) return false;
+        if (btn === launcherBtn || btn.classList.contains('parcelith-hide')) return false;
         const rect = btn.getBoundingClientRect();
         return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 120 && rect.top < 300;
       });
