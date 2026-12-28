@@ -465,7 +465,6 @@
     data-logo-url="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="    
     data-show-ai-popup="false"
   ></script>
-
 <script>
   (function () {
     const HISTORY_RETENTION_DAYS = 3; // Wipe saved chat history after 3 days
@@ -539,10 +538,6 @@
             pointer-events: none !important;
             visibility: hidden !important;
           }
-          .parcelith-align-right {
-            margin-left: auto !important;
-            margin-right: 4px !important;
-          }
           .parcelith-inner-rim {
             border: 1.5px solid #11382f !important;
             border-radius: 9999px !important;
@@ -577,15 +572,18 @@
         bumpActivity();
       }
 
-      // Find the inner rounded pill container that wraps BOTH the text input and the send button
+      // Darken the inner rounded pill directly around "Type your message..."
       const inputEl = root.querySelector('input, textarea');
       if (inputEl) {
-        let pill = inputEl.parentElement;
-        while (pill && pill !== root && !pill.querySelector('button')) {
-          pill = pill.parentElement;
-        }
-        if (pill && pill !== root) {
-          pill.classList.add('parcelith-inner-rim');
+        // Walk up at most 2 levels to find the rounded inner pill (width < 360px, height <= 56px)
+        let el = inputEl.parentElement;
+        for (let i = 0; i < 3 && el && el !== root; i++) {
+          const r = el.getBoundingClientRect();
+          if (r.width > 180 && r.width < 360 && r.height >= 34 && r.height <= 58) {
+            el.classList.add('parcelith-inner-rim');
+            break;
+          }
+          el = el.parentElement;
         }
       }
 
@@ -611,31 +609,31 @@
         }
       }
 
-      // 3) Hide left-side ☰ menu button at ANY scroll position and keep × aligned on the right
-      const topButtons = buttons.filter((btn) => {
-        if (btn === launcherBtn || btn.classList.contains('parcelith-hide')) return false;
-        const rect = btn.getBoundingClientRect();
-        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 0 && rect.top < 320;
+      // 3) Hide the top-left ☰ menu icon (whether rendered as <button>, <div>, or <svg>)
+      const chatBox = Array.from(root.querySelectorAll('div')).find((d) => {
+        const r = d.getBoundingClientRect();
+        return r.width >= 300 && r.height >= 360;
       });
-
-      if (topButtons.length >= 2) {
-        topButtons.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-        topButtons[0].classList.add('parcelith-hide');
-        const closeBtn = topButtons[topButtons.length - 1];
-        closeBtn.classList.add('parcelith-align-right');
-        if (closeBtn.parentElement) {
-          closeBtn.parentElement.style.setProperty('width', '100%', 'important');
-          closeBtn.parentElement.style.setProperty('display', 'flex', 'important');
-          closeBtn.parentElement.style.setProperty('justify-content', 'flex-end', 'important');
-        }
-      } else if (topButtons.length === 1) {
-        const closeBtn = topButtons[0];
-        closeBtn.classList.add('parcelith-align-right');
-        if (closeBtn.parentElement) {
-          closeBtn.parentElement.style.setProperty('width', '100%', 'important');
-          closeBtn.parentElement.style.setProperty('display', 'flex', 'important');
-          closeBtn.parentElement.style.setProperty('justify-content', 'flex-end', 'important');
-        }
+      if (chatBox) {
+        const boxRect = chatBox.getBoundingClientRect();
+        root.querySelectorAll('button, [role="button"], svg').forEach((node) => {
+          if (node === launcherBtn || launcherBtn?.contains(node)) return;
+          const r = node.getBoundingClientRect();
+          // Any small icon/button in the top 70px of the chat box on its left half is the ☰ menu
+          if (
+            r.width > 0 &&
+            r.width <= 48 &&
+            r.height <= 48 &&
+            r.top >= boxRect.top &&
+            r.top <= boxRect.top + 70 &&
+            r.left < boxRect.left + boxRect.width / 2
+          ) {
+            const target = node.tagName.toLowerCase() === 'svg' && node.parentElement ? node.parentElement : node;
+            if (target !== chatBox && target.getBoundingClientRect().width <= 56) {
+              target.classList.add('parcelith-hide');
+            }
+          }
+        });
       }
     };
 
