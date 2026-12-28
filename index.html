@@ -468,6 +468,19 @@
 
 <script>
   (function () {
+    let autoResetPending = false;
+
+    const clearRetellStorage = () => {
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.toLowerCase().includes('retell')) localStorage.removeItem(k);
+        });
+        Object.keys(sessionStorage).forEach((k) => {
+          if (k.toLowerCase().includes('retell')) sessionStorage.removeItem(k);
+        });
+      } catch (e) {}
+    };
+
     const updateWidget = (root) => {
       if (!root.getElementById('parcelith-glass-style')) {
         const style = document.createElement('style');
@@ -493,7 +506,7 @@
           }
           .parcelith-align-right {
             margin-left: auto !important;
-            margin-right: 10px !important;
+            margin-right: 4px !important;
           }
         `;
         root.appendChild(style);
@@ -508,28 +521,26 @@
         }
       });
 
-      // Hide the small white rounded logo square inside the top area
-      Array.from(root.querySelectorAll('div')).forEach((div) => {
-        const rect = div.getBoundingClientRect();
-        const bg = getComputedStyle(div).backgroundColor;
-        if (
-          rect.width >= 20 &&
-          rect.width <= 56 &&
-          rect.height >= 20 &&
-          rect.height <= 56 &&
-          rect.top >= 0 &&
-          rect.top < 180 &&
-          (bg === 'rgb(255, 255, 255)' || bg === 'rgba(255, 255, 255, 1)')
-        ) {
-          div.classList.add('parcelith-hide');
+      // 1) Automatically reset to the beginning 2.5 seconds after "Chat ended" appears
+      if (!autoResetPending && root.textContent && root.textContent.includes('Chat ended')) {
+        const newConvBtn = buttons.find(
+          (b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation')
+        );
+        if (newConvBtn) {
+          autoResetPending = true;
+          setTimeout(() => {
+            clearRetellStorage();
+            newConvBtn.click();
+            autoResetPending = false;
+          }, 2500);
         }
-      });
+      }
 
-      // Hide the left-side menu button and push the native × close button straight above the bottom-right send button
+      // 2) Align the native × close button on the right straight above the bottom send button
       const topButtons = buttons.filter((btn) => {
         if (btn === launcherBtn) return false;
         const rect = btn.getBoundingClientRect();
-        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top < 180;
+        return rect.width > 0 && rect.width <= 56 && rect.height <= 56 && rect.top >= 120 && rect.top < 300;
       });
 
       if (topButtons.length >= 2) {
