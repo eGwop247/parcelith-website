@@ -491,31 +491,33 @@
             display: none !important;
           }
           .parcelith-top-bar {
-            width: 100%;
-            height: 46px;
-            background: #11382f;
-            border-bottom: 2px solid #4fd1b5;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 0 14px;
-            box-sizing: border-box;
-            flex-shrink: 0;
+            width: 100% !important;
+            height: 46px !important;
+            min-height: 46px !important;
+            background: #11382f !important;
+            border-bottom: 2px solid #4fd1b5 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            padding: 0 14px !important;
+            box-sizing: border-box !important;
+            flex-shrink: 0 !important;
+            z-index: 10 !important;
           }
           .parcelith-top-close {
-            background: transparent;
-            border: none;
-            color: #4fd1b5;
-            font-size: 22px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 4px 6px;
-            border-radius: 6px;
-            transition: background 0.2s ease, color 0.2s ease;
+            background: transparent !important;
+            border: none !important;
+            color: #4fd1b5 !important;
+            font-size: 22px !important;
+            line-height: 1 !important;
+            cursor: pointer !important;
+            padding: 4px 8px !important;
+            border-radius: 6px !important;
+            transition: background 0.2s ease, color 0.2s ease !important;
           }
           .parcelith-top-close:hover {
-            background: rgba(79, 209, 181, 0.14);
-            color: #ffffff;
+            background: rgba(79, 209, 181, 0.14) !important;
+            color: #ffffff !important;
           }
           a[href*="retell" i],
           [class*="powered" i],
@@ -539,7 +541,7 @@
       const topInnerButtons = buttons.filter((btn) => {
         if (btn === launcherBtn || btn.classList.contains('parcelith-top-close')) return false;
         const r = btn.getBoundingClientRect();
-        return r.width > 0 && r.width <= 48 && r.height <= 48 && r.top >= 40 && r.top < 180;
+        return r.width > 0 && r.width <= 48 && r.height <= 48 && r.top >= 20 && r.top < 180;
       });
       let nativeCloseBtn = null;
       if (topInnerButtons.length >= 2) {
@@ -553,16 +555,19 @@
         }
       }
 
-      // Inject ONLY ONE clean #11382f top header bar onto the inner chat frame
-      if (!root.querySelector('.parcelith-top-bar')) {
+      // Inject ONE clean #11382f top header bar onto the visible chat window
+      const existingBar = root.querySelector('.parcelith-top-bar');
+      if (!existingBar || existingBar.offsetHeight === 0) {
+        if (existingBar) existingBar.remove();
         const candidates = Array.from(root.querySelectorAll('div')).filter((div) => {
           const r = div.getBoundingClientRect();
           const bg = getComputedStyle(div).backgroundColor;
           return r.width >= 300 && r.height >= 360 && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
         });
-        // Pick the innermost chat box container (last in DOM order)
-        const chatBox = candidates[candidates.length - 1];
+        // Pick the outermost visible chat card (first in DOM order)
+        const chatBox = candidates[0];
         if (chatBox) {
+          chatBox.style.setProperty('overflow', 'hidden', 'important');
           const bar = document.createElement('div');
           bar.className = 'parcelith-top-bar';
           const closeBtn = document.createElement('button');
@@ -590,7 +595,6 @@
     };
 
     const attach = () => {
-      let found = false;
       document.querySelectorAll('*').forEach((el) => {
         if (el.shadowRoot) {
           updateWidget(el.shadowRoot);
@@ -601,16 +605,12 @@
               subtree: true
             });
           }
-          found = true;
         }
       });
-      return found;
     };
 
-    const timer = setInterval(() => {
-      if (attach()) clearInterval(timer);
-    }, 250);
-    setTimeout(() => clearInterval(timer), 12000);
+    setInterval(attach, 300);
+    attach();
   })();
 </script>
 
