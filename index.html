@@ -503,7 +503,6 @@
       } catch (e) {}
     };
 
-    // Run retention check immediately on page load
     enforceHistoryRetention();
 
     const bumpActivity = () => {
@@ -544,6 +543,14 @@
             margin-left: auto !important;
             margin-right: 4px !important;
           }
+          .parcelith-input-rim {
+            border: 1.5px solid #11382f !important;
+            box-shadow: 0 2px 6px rgba(17, 56, 47, 0.1) !important;
+          }
+          .parcelith-input-rim:focus-within {
+            border-color: #11382f !important;
+            box-shadow: 0 0 0 2px rgba(79, 209, 181, 0.45) !important;
+          }
         `;
         root.appendChild(style);
       }
@@ -570,12 +577,17 @@
         bumpActivity();
       }
 
+      // Apply darker forest-green rim around the "Type your message..." container
+      const inputEl = root.querySelector('input, textarea');
+      if (inputEl && inputEl.parentElement) {
+        inputEl.parentElement.classList.add('parcelith-input-rim');
+      }
+
       const newConvBtn = buttons.find(
         (b) => b.textContent && b.textContent.toLowerCase().includes('start a new conversation')
       );
 
       // 1) Automatically start a fresh conversation 2.5 seconds after "Chat ended" appears
-      // (keeps history stored in browser until the 3-day wipe timer expires)
       if (!autoResetPending && root.textContent && root.textContent.includes('Chat ended') && newConvBtn) {
         autoResetPending = true;
         setTimeout(() => {
