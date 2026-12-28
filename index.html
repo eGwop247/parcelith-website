@@ -543,13 +543,16 @@
             margin-left: auto !important;
             margin-right: 4px !important;
           }
-          .parcelith-input-rim {
+          .parcelith-inner-rim {
             border: 1.5px solid #11382f !important;
-            box-shadow: 0 2px 6px rgba(17, 56, 47, 0.1) !important;
+            border-radius: 9999px !important;
+            box-shadow: none !important;
           }
-          .parcelith-input-rim:focus-within {
+          .parcelith-inner-rim:focus-within,
+          .parcelith-inner-rim:focus {
             border-color: #11382f !important;
-            box-shadow: 0 0 0 2px rgba(79, 209, 181, 0.45) !important;
+            box-shadow: 0 0 0 2px rgba(79, 209, 181, 0.4) !important;
+            outline: none !important;
           }
         `;
         root.appendChild(style);
@@ -577,10 +580,17 @@
         bumpActivity();
       }
 
-      // Apply darker forest-green rim around the "Type your message..." container
+      // Target the inner "Type your message..." pill rim (and clear any outer wrapper border)
       const inputEl = root.querySelector('input, textarea');
-      if (inputEl && inputEl.parentElement) {
-        inputEl.parentElement.classList.add('parcelith-input-rim');
+      if (inputEl) {
+        const innerPill = inputEl.parentElement;
+        if (innerPill) {
+          innerPill.classList.add('parcelith-inner-rim');
+          if (innerPill.parentElement) {
+            innerPill.parentElement.style.setProperty('border', 'none', 'important');
+            innerPill.parentElement.style.setProperty('box-shadow', 'none', 'important');
+          }
+        }
       }
 
       const newConvBtn = buttons.find(
