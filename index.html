@@ -527,43 +527,50 @@
             border-bottom: 2px solid #4fd1b5 !important;
             display: flex !important;
             align-items: center !important;
-            justify-content: flex-end !important;
-            padding: 0 14px !important;
-            box-sizing: border-box !important;
-            z-index: 20 !important;
-          }
-          .parcelith-top-bar + div,
-          .parcelith-top-bar ~ div {
-            border-top-left-radius: 0 !important;
-            border-top-right-radius: 0 !important;
-            margin-top: 0 !important;
-            height: 100% !important;
-            max-height: 100% !important;
-            box-sizing: border-box !important;
-          }
-          .parcelith-top-close {
+           .parcelith-top-close {
             background: transparent !important;
             border: none !important;
-            color: #4fd1b5 !important;
+            color: #ffffff !important;
             font-size: 22px !important;
             line-height: 1 !important;
             cursor: pointer !important;
             padding: 4px 8px !important;
             border-radius: 6px !important;
-            transition: background 0.2s ease, color 0.2s ease !important;
+            transition: background 0.2s ease, opacity 0.2s ease !important;
           }
           .parcelith-top-close:hover {
-            background: rgba(79, 209, 181, 0.14) !important;
+            background: rgba(255, 255, 255, 0.14) !important;
             color: #ffffff !important;
           }
-          a[href*="retell" i],
-          [class*="powered" i],
-          [class*="brand" i] {
-            display: none !important;
+          /* Warm off-white chat canvas matching your site background so the white input bar pops */
+          .parcelith-chat-frame > div:not(.parcelith-top-bar),
+          .parcelith-chat-frame [class*="body" i],
+          .parcelith-chat-frame [class*="messages" i],
+          .parcelith-chat-frame [class*="scroll" i],
+          .parcelith-chat-frame [class*="footer" i],
+          .parcelith-chat-frame [class*="input" i]:not(input):not(textarea) {
+            background-color: #f6f5f0 !important;
           }
-        `;
-        root.appendChild(style);
-      }
+          /* Crisp white typing bar with subtle forest-green border */
+          .parcelith-chat-frame input,
+          .parcelith-chat-frame textarea {
+            background-color: #ffffff !important;
+            color: #11382f !important;
+            border: 1.5px solid rgba(17, 56, 47, 0.22) !important;
+            border-radius: 9999px !important;
+            box-shadow: 0 2px 6px rgba(17, 56, 47, 0.06) !important;
+          }
+          .parcelith-chat-frame input:focus,
+          .parcelith-chat-frame textarea:focus {
+            border-color: #4fd1b5 !important;
+            outline: none !important;
+          }
+          /* Visitor message bubble in dark forest green (#11382f) matching the header */
+          .parcelith-user-bubble {
+            background-color: #11382f !important;
+            background: #11382f !important;
+            color: #ffffff !important;
+          }
 
       const buttons = Array.from(root.querySelectorAll('button, [role="button"]'));
       let launcherBtn = null;
@@ -573,6 +580,12 @@
           launcherBtn = btn;
         }
       });
+        root.querySelectorAll('div, p, span').forEach((el) => {
+          const bg = getComputedStyle(el).backgroundColor;
+          if (bg === 'rgb(55, 65, 81)' || bg === 'rgb(63, 63, 70)' || bg === 'rgb(51, 65, 85)' || bg === 'rgb(75, 85, 99)') {
+            el.classList.add('parcelith-user-bubble');
+          }
+        });
 
       // Hide Retell's inner top row (the white strip with ☰ and × icons)
       const topInnerButtons = buttons.filter((btn) => {
