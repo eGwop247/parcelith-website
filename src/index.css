@@ -1526,3 +1526,12 @@ header img,
   animation: parcelith-dot-strobe 1.6s ease-in-out infinite;
 }
 
+.builders-early-review-note {
+  max-width: 560px;
+  margin: 28px 0 48px 0;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
