@@ -1560,3 +1560,10 @@ header img,
     margin-bottom: 6px !important;
   }
 }
+
+  section:has(.diligence-grid) > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
