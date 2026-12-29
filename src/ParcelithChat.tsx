@@ -109,11 +109,6 @@ export function ParcelithChat() {
       });
       const msgData = await msgRes.json();
 
-      if (msgData.chatStatus === 'ended') {
-        await resetConversation(currentChatId);
-        return;
-      }
-
       const replies: ChatMsg[] = (msgData.messages || [])
         .filter((m: any) => m.role === 'agent' && m.content)
         .map((m: any) => ({ role: 'assistant', text: m.content }));
@@ -121,6 +116,19 @@ export function ParcelithChat() {
       if (replies.length > 0) {
         setMessages((prev) => [...prev, ...replies]);
       }
+
+      const lastReplyText = replies.map((r) => r.text).join(' ').toLowerCase();
+      const isClosingMessage =
+        msgData.chatStatus === 'ended' ||
+        lastReplyText.includes('will review everything and follow up') ||
+        lastReplyText.includes('thanks for reaching out');
+
+      if (isClosingMessage) {
+        setTimeout(() => {
+          resetConversation(currentChatId);
+        }, 10000);
+      }
+
     } catch {
       setMessages((prev) => [
         ...prev,
