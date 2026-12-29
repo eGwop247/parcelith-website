@@ -1131,7 +1131,6 @@ className="button button-ghost"
   esEm="con mejores preguntas."
 />            
             </div>
-            <p>Our early review helps identify material issues before a site moves deeper into diligence. Final feasibility remains subject to buyer verification and municipal approval.</p>
           </div>
           <div className="diligence-grid">
             {[
@@ -1145,7 +1144,12 @@ className="button button-ghost"
               <article key={n}><span>{n}</span><h3>{title}</h3><p>{body}</p></article>
             ))}
           </div>
-        </section>
+  
+        <p className="builders-early-review-note">
+          Our early review helps identify material issues before a site moves deeper into diligence. Final feasibility remains subject to buyer verification and municipal approval.
+        </p>
+      </section>
+            
                   <section className="focus section-pad">
           <div className="focus-visual">
             <div className="process-collage">
