@@ -1527,11 +1527,39 @@ header img,
 }
 
 .builders-early-review-note {
-  max-width: 560px;
-  margin: 28px 0 48px 0;
+  max-width: 680px;
+  margin: 14px 0 0 0;
   text-align: left;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.45;
   opacity: 0.78;
 }
+
+@media (min-width: 901px) {
+  section:has(.diligence-grid) {
+    min-height: calc(100vh - 88px);
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  section:has(.diligence-grid) h1,
+  section:has(.diligence-grid) h2 {
+    margin-bottom: 16px !important;
+  }
+
+  .diligence-grid article {
+    padding: 18px 22px !important;
+    min-height: auto !important;
+  }
+
+  .diligence-grid h3 {
+    margin-top: 14px !important;
+    margin-bottom: 6px !important;
+  }
+}
+
+
 
