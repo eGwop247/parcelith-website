@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   }
 
   const { action, chatId, content } = req.body || {};
-  const BASE = 'https://retellai.com';
+  const BASE = 'https://api.retellai.com';
 
   try {
     if (action === 'start') {
