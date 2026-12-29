@@ -1537,12 +1537,12 @@ header img,
 
 @media (min-width: 901px) {
   section:has(.diligence-grid) {
-    min-height: calc(100vh - 88px);
+    min-height: calc(100dvh - 88px);
     padding-top: 24px !important;
     padding-bottom: 24px !important;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
   }
 
   section:has(.diligence-grid) h1,
@@ -1560,6 +1560,3 @@ header img,
     margin-bottom: 6px !important;
   }
 }
-
-
-
