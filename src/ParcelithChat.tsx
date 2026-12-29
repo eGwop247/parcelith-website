@@ -166,14 +166,16 @@ export function ParcelithChat() {
         }}
       >
         <span
+          className="parcelith-status-dot"
           style={{
             width: '8px',
             height: '8px',
             borderRadius: '50%',
             backgroundColor: '#34d399',
-            boxShadow: '0 0 8px rgba(52, 211, 153, 0.9)',
+            display: 'inline-block',
           }}
         />
+
         <span>Chat with Parcelith</span>
       </button>
     );
