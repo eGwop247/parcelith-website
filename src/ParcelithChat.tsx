@@ -5,7 +5,7 @@ interface ChatMsg {
   text: string;
 }
 
-const STORAGE_KEY = 'parcelith_custom_chat_v1';
+const STORAGE_KEY = 'parcelith_custom_chat_v2';
 const TTL_MS = 24 * 60 * 60 * 1000;
 const IDLE_MS = 18 * 60 * 1000;
 
@@ -280,7 +280,7 @@ export function ParcelithChat() {
 
         {messages.length === 1 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
-            {['Get a Cash Offer', 'Enter Parcel ID', 'Speak with an Agent'].map((chip) => (
+           {['Get a Cash Offer', 'Enter Parcel ID', 'Request a Callback'].map((chip) => (
               <button
                 key={chip}
                 onClick={() => sendMessage(chip)}
