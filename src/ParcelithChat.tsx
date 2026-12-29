@@ -11,7 +11,7 @@ const IDLE_MS = 18 * 60 * 1000;
 
 const DEFAULT_GREETING: ChatMsg = {
   role: 'assistant',
-  text: 'Thanks for reaching out to Parcelith Capital Group LLC. Looking to sell land, partner as a builder, or get a cash offer? Let me know how I can help.',
+  text: 'Thanks for reaching out to Parcelith Capital Group. Looking to sell land, partner as a builder, or get a cash offer? Let me know how I can help.',
 };
 
 export function ParcelithChat() {
