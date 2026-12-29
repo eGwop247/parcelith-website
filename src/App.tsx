@@ -1,4 +1,5 @@
 import EmailPopup from "./EmailPopup";
+import { ParcelithChat } from './ParcelithChat';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import parcelithMark from './assets/parcelith-mark.webp'
 import processLand from './assets/process-01-land.webp'
@@ -2096,7 +2097,8 @@ and{' '}
         isOpen={isPopupOpen} 
         onClose={() => setIsPopupOpen(false)} 
       />
-
+<ParcelithChat />
+      
     </div>
   );
   }
