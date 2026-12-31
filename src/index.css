@@ -312,8 +312,8 @@ footer .logo img { height: 50px; width: 55px; }
   .button { width: auto; }
   .survey-shape { bottom: 58px; height: 145px; right: -20%; top: auto; width: 68%; }
   .hero-index { display: none; }
-  .trust-bar { margin-top: -210px; padding: 0 18px; position: relative; z-index: 2; }
-  .trust-bar div { align-items: flex-start; flex-direction: column; gap: 5px; min-height: 105px; padding: 18px; }
+  .trust-bar { box-shadow: none !important; margin-bottom: -1px; margin-top: -211px; padding: 0 18px; position: relative; z-index: 2; }
+  .trust-bar + * { border-top: none !important; box-shadow: none !important; }
   .section-heading h2, .process h2, .focus h2, .about h2, .offer h2, .faq h2 { font-size: 47px; }
   .path-grid { grid-template-columns: 1fr; }
   .path-card { min-height: auto; padding: 36px 26px; }
