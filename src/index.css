@@ -1593,16 +1593,32 @@ header img,
     margin-top: clamp(10px, 1.4vh, 18px);
   }
 
-  /* Slim down the white trust bar to minimal top/bottom padding */
+  /* Ultra-thin trust bar with zero extra wrapper padding */
   .home-fold .trust-bar {
     flex-shrink: 0;
-    padding: 8px 0 !important;
+    padding: 4px 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .home-fold .trust-bar > *,
+  .home-fold .trust-bar div {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     min-height: 0 !important;
   }
 
-  .home-fold .trust-bar > div {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
+  .home-fold .trust-bar strong {
+    font-size: 1.35rem !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+  }
+
+  .home-fold .trust-bar span {
+    line-height: 1.1 !important;
+    margin: 0 !important;
   }
 }
 
