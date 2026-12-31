@@ -1560,3 +1560,37 @@ header img,
     margin-bottom: 6px !important;
   }
 }
+
+/* Fit Header + Hero + Trust Bar cleanly into one screen on Laptops & Desktops */
+@media (min-width: 769px) {
+  .home-fold {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 82px);
+    min-height: calc(100dvh - 82px);
+  }
+
+  .home-fold .hero {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    padding: clamp(20px, 3.2vh, 56px) 0;
+  }
+
+  .home-fold .hero h1 {
+    font-size: clamp(2.35rem, 4.1vw, 3.75rem);
+    line-height: 1.06;
+    margin-bottom: clamp(12px, 1.8vh, 22px);
+  }
+
+  .home-fold .hero-copy {
+    margin-bottom: clamp(18px, 2.5vh, 30px);
+  }
+
+  .home-fold .trust-bar {
+    flex-shrink: 0;
+    padding: clamp(14px, 2vh, 24px) 0;
+  }
+}
+
