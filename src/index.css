@@ -1677,19 +1677,32 @@ header img,
 
 /* Fit Active Acquisition Corridors cleanly into one screen on Laptops & Desktops */
 @media (min-width: 769px) {
+  .focus.section-pad {
+    padding-top: clamp(20px, 3vh, 44px) !important;
+    padding-bottom: clamp(20px, 3vh, 44px) !important;
+  }
+
   .corridors-wrapper {
-    margin-top: clamp(1rem, 2vh, 2rem) !important;
-    padding-top: clamp(16px, 2.5vh, 32px) !important;
-    padding-bottom: clamp(16px, 2.5vh, 32px) !important;
+    margin-top: clamp(0.5rem, 1.2vh, 1.25rem) !important;
+    padding-top: clamp(12px, 2vh, 24px) !important;
+    padding-bottom: clamp(12px, 2vh, 24px) !important;
   }
 
   .corridors-header {
     margin-bottom: clamp(0.85rem, 1.5vh, 1.25rem) !important;
   }
 
-  .corridors-header h3 {
+  .corridors-header h2 {
     margin-top: 0.25rem !important;
-    font-size: clamp(1.5rem, 2.2vw, 2rem) !important;
+    font-family: 'Instrument Serif', serif !important;
+    font-size: clamp(2.1rem, 3.2vw, 2.85rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
+  }
+
+  .corridors-header h2 em {
+    color: var(--emerald, #1d6b52) !important;
+    font-style: italic !important;
   }
 
   .corridors-header p {
