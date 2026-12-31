@@ -1973,7 +1973,6 @@ and{' '}
               </p>
             </div>
           </div>
-      </div>
     </details>
 
         <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
