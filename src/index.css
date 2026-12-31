@@ -1697,12 +1697,17 @@ header img,
     margin-bottom: clamp(0.85rem, 1.5vh, 1.25rem) !important;
   }
 
+  .corridors-header .eyebrow {
+    font-size: 10px !important;
+    letter-spacing: 0.16em !important;
+  }
+
   .corridors-header h2 {
-    margin-top: 0.25rem !important;
+    margin-top: 0.35rem !important;
     font-family: 'Instrument Serif', serif !important;
-    font-size: clamp(2.1rem, 3.2vw, 2.85rem) !important;
+    font-size: clamp(2.4rem, 3.6vw, 3.25rem) !important;
     font-weight: 400 !important;
-    line-height: 1.08 !important;
+    line-height: 1.05 !important;
   }
 
   .corridors-header h2 em {
