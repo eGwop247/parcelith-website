@@ -1790,7 +1790,14 @@ and{' '}
 </button>
                 </div>
       <div className="footer-grid">
-        <div><span>Office</span><p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p></div>
+          <div>
+            <span>Office</span>
+            <p translate="no" className="notranslate">300 SE 2nd Street<br />Suite 600<br />Fort Lauderdale, FL 33301</p>
+            <p className="footer-entity-note">
+              Parcelith Capital Group LLC acts strictly as a principal buyer or seller for its own account and is not a real estate brokerage.
+            </p>
+          </div>
+
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <span>Contact</span>
           <button
@@ -1955,7 +1962,7 @@ and{' '}
                 <details id="legal" className="footer-legal-toggle">
           <summary>
             <span>
-              <strong>Principal Buyer &amp; Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC acts strictly as a principal buyer or seller for its own account and is not a real estate brokerage. Reply STOP to opt out of SMS.
+              <strong>SMS &amp; Legal Notice:</strong> Message frequency varies. Msg &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help.
             </span>
             <span className="toggle-pill">Full Legal &amp; SMS Disclosures ▾</span>
           </summary>
