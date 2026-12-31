@@ -1567,8 +1567,8 @@ header img,
     position: relative;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 82px);
-    height: calc(100dvh - 82px);
+    height: calc(100vh - 74px);
+    height: calc(100dvh - 74px);
     max-height: 980px;
   }
 
