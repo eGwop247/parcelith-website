@@ -280,7 +280,7 @@ footer .logo img { height: 50px; width: 55px; }
   .nav-cta { margin-top: 8px; }
   .language-switch { margin-top: 0; }
   .survey-shape { opacity: .45; right: -14%; width: 52%; }
-  .trust-bar { grid-template-columns: repeat(2, 1fr); background: rgba(11, 28, 22, 0.85); backdrop-filter: blur(10px); }
+  .trust-bar { grid-template-columns: repeat(2, 1fr); background: rgba(11, 28, 22, 0.55); backdrop-filter: blur(10px); }
   .trust-bar div { border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-left: 1px solid rgba(255, 255, 255, 0.12); }
   .trust-bar div:nth-child(odd) { border-left: none; }
   .trust-bar div:nth-child(n+3) { border-bottom: none; }
@@ -301,18 +301,17 @@ footer .logo img { height: 50px; width: 55px; }
   .site-header .logo-text strong { font-size: 11px; }
   .site-header .logo-text small { font-size: 5px; letter-spacing: .04em; }
   .nav { inset: 72px 0 auto; }
-  .hero { min-height: 680px; }
-  .hero-image { background-position: 59% center; }
-  .hero-content { padding: 88px 20px 45px; }
+  .hero { min-height: 890px; padding-bottom: 210px; }
+  .hero-image { background-position: 50% center; }
+  .hero-content { padding: 89px 20px 45px; }
   .hero h1 { font-size: 53px; line-height: .95; }
   .hero-copy { font-size: 18px; max-width: 340px; }
   .hero-actions { align-items: center; flex-direction: row; flex-wrap: wrap; }
   .button { width: auto; }
-  .survey-shape { bottom: 50px; height: 145px; right: -20%; top: auto; width: 68%; }
+  .survey-shape { bottom: 58px; height: 145px; right: -20%; top: auto; width: 68%; }
   .hero-index { display: none; }
-  .trust-bar { padding: 0 18px; }
+  .trust-bar { margin-top: -210px; padding: 0 18px; position: relative; z-index: 2; }
   .trust-bar div { align-items: flex-start; flex-direction: column; gap: 5px; min-height: 105px; padding: 18px; }
-  .section-pad { padding: 78px 20px; }
   .section-heading h2, .process h2, .focus h2, .about h2, .offer h2, .faq h2 { font-size: 47px; }
   .path-grid { grid-template-columns: 1fr; }
   .path-card { min-height: auto; padding: 36px 26px; }
