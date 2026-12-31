@@ -893,7 +893,7 @@ className="button button-ghost"
         <section className="trust-bar" aria-label="Service highlights">
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions / fees</span></div>
-          <div><strong>Direct</strong><span>No brokerage fees</span></div>
+          <div><strong>As-Is</strong><span>Any parcel condition</span></div>
           <div><strong>Direct-Source</strong><span>Pre-vetted deal flow</span></div>
         </section>
       </div>
