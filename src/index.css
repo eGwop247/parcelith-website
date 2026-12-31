@@ -137,7 +137,7 @@ html { scroll-behavior: smooth; }
 .process-steps { border-top: 1px solid rgba(255,255,255,.16); }
 .process-step { border-bottom: 1px solid rgba(255,255,255,.16); display: grid; gap: 22px; grid-template-columns: 32px 44px 180px 1fr; padding: 33px 0; }
 .step-number { color: var(--mint); font-family: monospace; font-size: 10px; }
-.process-step h3 { font-family: 'Instrument Serif', serif; font-size: 26px; font-weight: 400; margin: 0; }
+.process-step h3 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; margin: 0; }
 .process-step p { color: rgba(255,255,255,.57); font-size: 16px; line-height: 1.7; margin: 0; }
 
 .focus { background: var(--white); display: grid; gap: 8%; grid-template-columns: 1fr 1fr; }
@@ -1654,5 +1654,24 @@ header img,
   .footer-grid { grid-template-columns: 1fr !important; }
   .footer-legal-toggle summary { align-items: flex-start; flex-direction: column; padding-right: 0; }
   .footer-bottom { padding-right: 0; }
+}
+
+/* Fit Process section ("From parcel to possibility.") into one screen on Laptops & Desktops */
+@media (min-width: 769px) {
+  .process {
+    min-height: calc(100vh - 64px) !important;
+    min-height: calc(100dvh - 64px) !important;
+    padding-top: clamp(20px, 3vh, 48px) !important;
+    padding-bottom: clamp(20px, 3vh, 48px) !important;
+    align-items: center !important;
+  }
+
+  .process-steps {
+    margin-top: 0 !important;
+  }
+
+  .process-step {
+    padding: clamp(12px, 1.8vh, 22px) 0 !important;
+  }
 }
 
