@@ -284,6 +284,8 @@ footer .logo img { height: 50px; width: 55px; }
 .trust-bar div { border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-left: 1px solid rgba(255, 255, 255, 0.12); }
 .trust-bar div:nth-child(odd) { border-left: none; }
 .trust-bar div:nth-child(n+3) { border-bottom: none; }
+    .trust-bar strong, .trust-bar h3, .trust-bar span:first-child { color: #ffffff; }
+  .trust-bar div:nth-child(2) strong, .trust-bar div:nth-child(2) h3, .trust-bar div:nth-child(2) span:first-child { color: var(--mint, #5eead4); }
   .section-heading { align-items: start; flex-direction: column; gap: 30px; }
   .process { grid-template-columns: 1fr; }
   .process-steps { margin-top: 30px; }
