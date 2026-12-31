@@ -1073,26 +1073,31 @@ className="button button-ghost"
             ))}
           </div>
         </section>
- <section className="focus section-pad">
-            <div className="corridors-wrapper">
-        <div className="corridors-header">
-          <p className="eyebrow"><span /> Active Acquisition Corridors</p>
-          <h2>Priority growth markets <em>across 46 U.S. states.</em></h2>
-          <p>
-            Parcelith Capital Group LLC actively evaluates residential infill lots, redevelopment sites, and small-scale acreage across high-demand U.S. housing corridors (excluding Illinois, Oklahoma, South Carolina, and Philadelphia).
-          </p>
-        </div>
+      <section className="focus section-pad">
+        <div className="corridors-wrapper">
+          <div className="corridors-header">
+            <p className="eyebrow"><span /> Active Acquisition Corridors</p>
+            <AnimatedTitle
+              enMain="Priority growth markets"
+              enEm="across 46 U.S. states."
+              esMain="Mercados prioritarios"
+              esEm="en 46 estados de EE. UU."
+            />
+            <p>
+              Parcelith Capital Group LLC actively evaluates residential infill lots, redevelopment sites, and small-scale acreage across high-demand U.S. housing corridors (excluding Illinois, Oklahoma, South Carolina, and Philadelphia).
+            </p>
+          </div>
 
-              <div className="corridors-grid">
-                <div className="corridor-card">
-                  <p className="corridor-tag">01 · Florida &amp; Southeast</p>
-                  <h4>High-Growth Sunbelt Infill</h4>
-                  <ul className="corridor-list">
-              <li><strong>Florida:</strong> Fort Lauderdale, Orlando, Poinciana, Winter Park, Polk County, Indian Lake Estates, Tampa, Pasco County, Pinellas County, Inverness, Pine Ridge, Spring Hill, Citrus Springs, Royal Highlands, Sugar Mill Woods, Ocala, Palm Coast, Marion Oaks, Jacksonville, Daytona Park, Palm Bay, Sebastian, Vero Beach, Port St. John, Port St. Lucie, LaBelle, Cape Coral, Fort Myers, North Port, Deep Creek, Lehigh Acres, Port Charlotte</li>
-              <li><strong>Georgia:</strong> Atlanta Metro, Savannah, Augusta</li>
-              <li><strong>Carolinas &amp; TN:</strong> Charlotte, Raleigh-Durham, Nashville, Knoxville</li>
-                  </ul>
-                </div>
+          <div className="corridors-grid">
+            <div className="corridor-card">
+              <p className="corridor-tag">01 · Florida &amp; Southeast</p>
+              <h4>High-Growth Sunbelt Infill</h4>
+              <ul className="corridor-list">
+                <li><strong>Florida:</strong> Fort Lauderdale, Orlando, Poinciana, Winter Park, Polk County, Indian Lake Estates, Tampa, Pasco County, Pinellas County, Inverness, Pine Ridge, Spring Hill, Citrus Springs, Royal Highlands, Sugar Mill Woods, Ocala, Palm Coast, Marion Oaks, Jacksonville, Daytona Park, Palm Bay, Sebastian, Vero Beach, Port St. John, Port St. Lucie, LaBelle, Cape Coral, Fort Myers, North Port, Deep Creek, Lehigh Acres, Port Charlotte</li>
+                <li><strong>Georgia:</strong> Atlanta Metro, Savannah, Augusta</li>
+                <li><strong>Carolinas &amp; TN:</strong> Charlotte, Raleigh-Durham, Nashville, Knoxville</li>
+              </ul>
+            </div>
 
                 <div className="corridor-card">
                   <p className="corridor-tag">02 · Texas &amp; Southwest</p>
