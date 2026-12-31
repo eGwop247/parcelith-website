@@ -286,6 +286,8 @@ footer .logo img { height: 50px; width: 55px; }
   .trust-bar div:nth-child(n+3) { border-bottom: none; }
   .trust-bar strong, .trust-bar h3, .trust-bar span:first-child { color: var(--mint, #5eead4); }
   .trust-bar p, .trust-bar small, .trust-bar span:last-child { color: #ffffff; opacity: 1; }
+    .hero, .trust-bar { border-bottom: none !important; }
+  .trust-bar + section { border-top: none !important; }
   .section-heading { align-items: start; flex-direction: column; gap: 30px; }
   .process { grid-template-columns: 1fr; }
   .process-steps { margin-top: 30px; }
