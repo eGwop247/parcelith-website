@@ -1737,3 +1737,11 @@ header img,
   }
 }
 
+.footer-entity-note {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 10px !important;
+  max-width: 240px;
+}
+
