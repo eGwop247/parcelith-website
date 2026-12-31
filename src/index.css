@@ -1561,9 +1561,10 @@ header img,
   }
 }
 
-/* Maximize Hero photo height and keep Trust Bar ultra-slim on Laptops & Desktops */
+/* Full-bleed Hero with Dark Translucent Glass Trust Bar on Laptops & Desktops */
 @media (min-width: 769px) {
   .home-fold {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: calc(100vh - 82px);
@@ -1576,7 +1577,7 @@ header img,
     min-height: 0;
     display: flex;
     align-items: center;
-    padding: clamp(16px, 2.5vh, 48px) 0;
+    padding: clamp(16px, 2.5vh, 48px) 0 76px 0;
   }
 
   .home-fold .hero h1 {
@@ -1593,32 +1594,44 @@ header img,
     margin-top: clamp(10px, 1.4vh, 18px);
   }
 
-  /* Ultra-thin trust bar with zero extra wrapper padding */
+  /* Dark translucent glass overlay anchored to bottom of hero photo */
   .home-fold .trust-bar {
-    flex-shrink: 0;
-    padding: 4px 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(12, 26, 22, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 12px 0;
+    min-height: 0;
+    height: auto;
   }
 
-  .home-fold .trust-bar > *,
-  .home-fold .trust-bar div {
-    padding-top: 2px !important;
-    padding-bottom: 2px !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    min-height: 0 !important;
+  .home-fold .trust-bar > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-color: rgba(255, 255, 255, 0.14);
   }
 
   .home-fold .trust-bar strong {
-    font-size: 1.35rem !important;
-    line-height: 1.1 !important;
-    margin: 0 !important;
+    color: #52c496;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    margin: 0;
   }
 
   .home-fold .trust-bar span {
-    line-height: 1.1 !important;
-    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    margin: 0;
   }
 }
 
