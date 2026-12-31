@@ -1947,9 +1947,16 @@ and{' '}
 </div>
 
       </div>
+                <details id="legal" className="footer-legal-toggle">
+          <summary>
+            <span>
+              <strong>Principal Buyer &amp; Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC acts strictly as a principal buyer or seller for its own account and is not a real estate brokerage. Reply STOP to opt out of SMS.
+            </span>
+            <span className="toggle-pill">Full Legal &amp; SMS Disclosures ▾</span>
+          </summary>
+
         <div
             className="footer-disclosures"
-            id="legal"
             style={{ gap: '0.55rem 1.5rem', marginTop: '0.65rem', paddingTop: '0.65rem', fontSize: '0.7rem', lineHeight: 1.35 }}
           >
             <p style={{ margin: 0 }}><strong>Principal Buyer &amp; Non-Brokerage Disclosure:</strong> Parcelith Capital Group LLC is a land acquisitions and real estate consulting firm acting strictly as a principal buyer or seller for its own account. Parcelith is not a real estate brokerage and does not represent third-party buyers or sellers in an agency capacity.</p>
@@ -1966,6 +1973,8 @@ and{' '}
               </p>
             </div>
           </div>
+      </div>
+    </details>
 
         <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
   <span className="notranslate">Parcelith Capital Group LLC • All rights reserved.</span>
