@@ -845,15 +845,16 @@ disclosure_text_snapshot:
  
       <main>
               {route === '/' && (
-        <>
-        <section className="hero">
-          <div className="hero-image" />
-          <div className="hero-grid" aria-hidden="true" />
-          <div className="survey-shape" aria-hidden="true"><i /><i /><i /><i /></div>
-          <div className="hero-content">
-            <p className="eyebrow light"><span /> Nationwide land acquisition</p>
-          <h1>Direct land acquisitions,<br /><em>built for what comes next.</em></h1>
-        <p className="hero-copy">We acquire direct-to-owner land parcels and prepare build-ready infill sites for residential builders.</p>
+      <>
+        <div className="home-fold">
+          <section className="hero">
+            <div className="hero-image" />
+            <div className="hero-grid" aria-hidden="true" />
+            <div className="survey-shape" aria-hidden="true"><i /><i /><i /><i /></div>
+            <div className="hero-content">
+              <p className="eyebrow light"><span /> Nationwide land acquisition</p>
+              <h1>Direct land acquisitions,<br /><em>built for what comes next.</em></h1>
+              <p className="hero-copy">We acquire direct-to-owner land parcels and prepare build-ready infill sites for residential builders.</p>
 
             <div className="hero-actions">
 
@@ -893,12 +894,14 @@ className="button button-ghost"
           <div><strong>48 hr</strong><span>Initial desktop review</span></div>
           <div><strong>$0</strong><span>Seller commissions / fees</span></div>
           <div><strong>Direct</strong><span>No brokerage fees</span></div>
-        <div><strong>Direct-Source</strong><span>Pre-vetted deal flow</span></div>
+          <div><strong>Direct-Source</strong><span>Pre-vetted deal flow</span></div>
         </section>
+      </div>
 
-        <section className="pathways section-pad" id="landowners">
-          <div className="section-heading">
-            <div>
+      <section className="pathways section-pad" id="landowners">
+        <div className="section-heading">
+          <div>
+
               <p className="eyebrow"><span /> One firm, two clear paths</p>
  <FitInHeading animateW={animateW} />
 
