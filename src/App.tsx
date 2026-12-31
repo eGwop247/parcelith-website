@@ -1850,7 +1850,7 @@ and{' '}
   className="footer-link-btn"
   aria-label="Instagram"
   style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-  onClick={() => window.open('https://instagram.com/parcelithcapialgroup/', '_blank', 'noopener,noreferrer')}
+  onClick={() => window.open('https://instagram.com/parcelithcapitalgroup/', '_blank', 'noopener,noreferrer')}
 >
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
