@@ -1850,7 +1850,7 @@ and{' '}
   className="footer-link-btn"
   aria-label="Instagram"
   style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-  onClick={() => window.open('https://instagram.com', '_blank', 'noopener,noreferrer')}
+  onClick={() => window.open('https://instagram.com/parcelithcapialgroup/', '_blank', 'noopener,noreferrer')}
 >
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -1864,7 +1864,7 @@ and{' '}
   className="footer-link-btn"
   aria-label="Facebook"
   style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-  onClick={() => window.open('https://facebook.com', '_blank', 'noopener,noreferrer')}
+  onClick={() => window.open('https://facebook.com/ParcelithCapitalGroup', '_blank', 'noopener,noreferrer')}
 >
 
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -1890,7 +1890,7 @@ and{' '}
   className="footer-link-btn"
   aria-label="X"
   style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-  onClick={() => window.open('https://x.com', '_blank', 'noopener,noreferrer')}
+  onClick={() => window.open('https://x.com/ParcelithGroup', '_blank', 'noopener,noreferrer')}
 >
  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
