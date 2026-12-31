@@ -23,6 +23,22 @@ export function ParcelithChat() {
   const [lastActive, setLastActive] = useState<number>(Date.now());
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
+    const [showLauncher, setShowLauncher] = useState(false);
+
+  useEffect(() => {
+    const checkScroll = () => {
+      const isHome = window.location.pathname === '/' && !window.location.hash;
+      setShowLauncher(!isHome || window.scrollY > 120 || isOpen);
+    };
+    checkScroll();
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('popstate', checkScroll);
+    return () => {
+      window.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('popstate', checkScroll);
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -140,6 +156,7 @@ export function ParcelithChat() {
   };
 
   if (!isOpen) {
+    if (!showLauncher) return null;
     return (
       <button
         onClick={() => setIsOpen(true)}
