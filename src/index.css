@@ -1675,3 +1675,42 @@ header img,
   }
 }
 
+/* Fit Active Acquisition Corridors cleanly into one screen on Laptops & Desktops */
+@media (min-width: 769px) {
+  .corridors-wrapper {
+    margin-top: clamp(1rem, 2vh, 2rem) !important;
+    padding-top: clamp(16px, 2.5vh, 32px) !important;
+    padding-bottom: clamp(16px, 2.5vh, 32px) !important;
+  }
+
+  .corridors-header {
+    margin-bottom: clamp(0.85rem, 1.5vh, 1.25rem) !important;
+  }
+
+  .corridors-header h3 {
+    margin-top: 0.25rem !important;
+    font-size: clamp(1.5rem, 2.2vw, 2rem) !important;
+  }
+
+  .corridors-header p {
+    margin-top: 0.35rem !important;
+    font-size: 0.92rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .corridors-grid {
+    gap: clamp(14px, 1.8vw, 24px) !important;
+  }
+
+  .corridors-grid > div {
+    padding: clamp(16px, 2vh, 24px) !important;
+  }
+
+  .corridors-grid p,
+  .corridors-grid li {
+    font-size: 0.85rem !important;
+    line-height: 1.42 !important;
+    margin-bottom: 0.45rem !important;
+  }
+}
+
