@@ -1876,7 +1876,7 @@ and{' '}
   className="footer-link-btn"
   aria-label="LinkedIn"
   style={{ color: '#ffffff', opacity: 0.9, display: 'inline-flex' }}
-  onClick={() => window.open('https://linkedin.com', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://linkedin.com/company/147082388', '_blank', 'noopener,noreferrer')}
 >
       
   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
