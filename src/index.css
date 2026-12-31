@@ -280,7 +280,7 @@ footer .logo img { height: 50px; width: 55px; }
   .nav-cta { margin-top: 8px; }
   .language-switch { margin-top: 0; }
   .survey-shape { opacity: .45; right: -14%; width: 52%; }
-  .trust-bar { grid-template-columns: repeat(2, 1fr); background: rgba(11, 28, 22, 0.55); backdrop-filter: blur(10px); }
+  .trust-bar { grid-template-columns: repeat(2, 1fr); background: rgba(11, 28, 22, 0.40); backdrop-filter: blur(10px); }
   .trust-bar div { border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-left: 1px solid rgba(255, 255, 255, 0.12); }
   .trust-bar div:nth-child(odd) { border-left: none; }
   .trust-bar div:nth-child(n+3) { border-bottom: none; }
