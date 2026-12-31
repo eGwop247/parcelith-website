@@ -1075,13 +1075,13 @@ className="button button-ghost"
         </section>
  <section className="focus section-pad">
             <div className="corridors-wrapper">
-              <div className="corridors-header">
-                <p className="eyebrow"><span /> Active Acquisition Corridors</p>
-                <h3>Priority growth markets across 46 U.S. states.</h3>
-                <p>
-                  Parcelith Capital Group LLC actively evaluates residential infill lots, redevelopment sites, and small-scale acreage across high-demand U.S. housing corridors (excluding Illinois, Oklahoma, South Carolina, and Philadelphia).
-                </p>
-              </div>
+        <div className="corridors-header">
+          <p className="eyebrow"><span /> Active Acquisition Corridors</p>
+          <h2>Priority growth markets <em>across 46 U.S. states.</em></h2>
+          <p>
+            Parcelith Capital Group LLC actively evaluates residential infill lots, redevelopment sites, and small-scale acreage across high-demand U.S. housing corridors (excluding Illinois, Oklahoma, South Carolina, and Philadelphia).
+          </p>
+        </div>
 
               <div className="corridors-grid">
                 <div className="corridor-card">
