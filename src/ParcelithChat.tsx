@@ -185,7 +185,7 @@ export function ParcelithChat() {
     <div
       style={{
         position: 'fixed',
-        bottom: '24px',
+        bottom: '74px',
         right: '24px',
         zIndex: 9999,
         width: '365px',
