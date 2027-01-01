@@ -1695,9 +1695,7 @@ header img,
   grid-template-columns: 1fr 1fr !important;
   align-items: center !important;
 }
-
-  }
-
+  
   .corridors-wrapper {
     margin-top: clamp(0.5rem, 1.2vh, 1.25rem) !important;
     padding-top: clamp(12px, 2vh, 24px) !important;
