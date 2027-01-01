@@ -286,8 +286,8 @@ footer .logo img { height: 50px; width: 55px; }
   .trust-bar div:nth-child(n+3) { border-bottom: none; }
   .trust-bar strong, .trust-bar h3, .trust-bar span:first-child { color: var(--mint, #5eead4); }
   .trust-bar p, .trust-bar small, .trust-bar span:last-child { color: #ffffff; opacity: 1; }
-    .hero, .trust-bar { border-bottom: none !important; }
-  .trust-bar + section { border-top: none !important; }
+  .home-fold, .hero, .trust-bar { border-bottom: none !important; }
+  .home-fold + section, .trust-bar + section { border-top: none !important; }
   .section-heading { align-items: start; flex-direction: column; gap: 30px; }
   .process { grid-template-columns: 1fr; }
   .process-steps { margin-top: 30px; }
@@ -312,8 +312,8 @@ footer .logo img { height: 50px; width: 55px; }
   .button { width: auto; }
   .survey-shape { bottom: 58px; height: 145px; right: -20%; top: auto; width: 68%; }
   .hero-index { display: none; }
-  .trust-bar { box-shadow: none !important; margin-bottom: -1px; margin-top: -211px; padding: 0 18px; position: relative; z-index: 2; }
-  .trust-bar + * { border-top: none !important; box-shadow: none !important; }
+  .trust-bar { box-shadow: none !important; margin-bottom: 0; margin-top: -210px; padding: 0 18px; position: relative; z-index: 2; }
+  .trust-bar div { align-items: flex-start; flex-direction: column; gap: 5px; min-height: 105px; padding: 18px; }
   .section-heading h2, .process h2, .focus h2, .about h2, .offer h2, .faq h2 { font-size: 47px; }
   .path-grid { grid-template-columns: 1fr; }
   .path-card { min-height: auto; padding: 36px 26px; }
