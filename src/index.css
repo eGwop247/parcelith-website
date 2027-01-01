@@ -1686,14 +1686,16 @@ header img,
 
 /* Fit Active Acquisition Corridors cleanly into one screen on Laptops & Desktops */
 @media (min-width: 769px) {
-  .focus.section-pad {
-    min-height: calc(100vh - 64px) !important;
-    min-height: calc(100dvh - 64px) !important;
-    padding-top: clamp(20px, 3vh, 44px) !important;
-    padding-bottom: clamp(20px, 3vh, 44px) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
+.focus.section-pad {
+  min-height: calc(100vh - 64px) !important;
+  min-height: calc(100dvh - 64px) !important;
+  padding-top: clamp(20px, 3vh, 44px) !important;
+  padding-bottom: clamp(20px, 3vh, 44px) !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+}
+
   }
 
   .corridors-wrapper {
