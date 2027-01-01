@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/sell-land", "destination": "/sell-land/index.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/terms-of-service", "destination": "/terms-of-service/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
