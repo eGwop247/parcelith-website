@@ -1288,35 +1288,36 @@ className="button button-ghost"
                       />
                     </div>
 
-              <div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" required placeholder="First name" /></div>
-              <div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" required placeholder="Last name" /></div>
-              <div className="field"><label htmlFor="email">Email address *</label><input id="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label htmlFor="phone">Phone number {(landownerSmsConsent || landownerPromoSmsConsent) ? '*' : '(OPTIONAL)'}</label><input id="phone" type="tel" required={landownerSmsConsent || landownerPromoSmsConsent} placeholder="(555) 555-5555" /></div>
-              <div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" required placeholder="Street address or county folio number" /></div>
-              <div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" required placeholder="Example: Austin, Travis County, Texas" /></div>
-              <div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" rows={3} placeholder="Tell us anything helpful about the parcel, ownership, or preferred timeline" /></div>
-              <div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minimax(0, 1fr)', alignItems: 'flex-start', gap: '0.75rem', marginTop: '1.25rem' }}>
-              {/* Checkbox 1A: Non-Marketing / Evaluation Updates */}
-              <label
-                style={{
-                  gridColumn: '1 / -1',
-                  width: '100%',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  fontSize: '0.82rem',
-                  lineHeight: '1.45',
-                  cursor: 'pointer',
-                  marginBottom: '10px',
-                }}
-              >
-                <input
-                  type="checkbox"
-                  name="sms_consent"
-                  checked={landownerSmsConsent}
-                  onChange={(e) => setLandownerSmsConsent(e.target.checked)}
-                  style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
-                />
+<div className="field"><label htmlFor="first-name">First name *</label><input id="first-name" name="first_name" required placeholder="First name" /></div>
+<div className="field"><label htmlFor="last-name">Last name *</label><input id="last-name" name="last_name" required placeholder="Last name" /></div>
+<div className="field"><label htmlFor="email">Email address *</label><input id="email" name="email" type="email" required placeholder="you@email.com" /></div>
+<div className="field"><label htmlFor="phone">Phone number {(landownerSmsConsent || landownerPromoSmsConsent) ? '*' : '(OPTIONAL)'}</label><input id="phone" name="phone" type="tel" required={landownerSmsConsent || landownerPromoSmsConsent} placeholder="(555) 555-5555" /></div>
+<div className="field full"><label htmlFor="property">Property address or parcel folio ID *</label><input id="property" name="parcel_id" required placeholder="Street address, APN, or parcel ID" /></div>
+<div className="field full"><label htmlFor="market">City, county, and state *</label><input id="market" name="county_state" required placeholder="Example: Austin, Travis County, TX" /></div>
+<div className="field full"><label htmlFor="details">Additional parcel details</label><textarea id="details" name="parcel_details" rows={3} placeholder="Tell us anything helpful about acreage, access, back taxes, or timeline." /></div>
+<div className="form-footer-stacked" style={{ gridColumn: '1 / -1', width: '100%', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'start', justifyItems: 'start', gap: '10px', textAlign: 'left', marginTop: '4px' }}>
+  {/* Checkbox 1A: Non-Marketing / Evaluation Updates */}
+  <label
+    style={{
+      gridColumn: '1 / -1',
+      width: '100%',
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: '10px',
+      fontSize: '0.82rem',
+      lineHeight: '1.45',
+      cursor: 'pointer',
+      marginBottom: '10px',
+    }}
+  >
+    <input
+      type="checkbox"
+      name="sms_consent"
+      checked={landownerSmsConsent}
+      onChange={(e) => setLandownerSmsConsent(e.target.checked)}
+      style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+    />
+
                 <span>
                   I agree to receive non-marketing SMS/text messages from Parcelith Capital Group LLC regarding my parcel submission, desktop site review, and acquisition offer updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. View our{' '}
 
@@ -1481,13 +1482,13 @@ and{' '}
                       />
                     </div>
 
-              <div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" required placeholder="First and last name" /></div>
-              <div className="field"><label htmlFor="firm">Builder / acquisition firm *</label><input id="firm" required placeholder="Company name" /></div>
-              <div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" type="email" required placeholder="you@company.com" /></div>
-              <div className="field"><label htmlFor="builder-phone">Direct phone {builderSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="builder-phone" type="tel" required={builderSmsConsent} placeholder="(000) 000-0000" /></div>
+<div className="field"><label htmlFor="builder-name">Principal / acquisition contact *</label><input id="builder-name" name="full_name" required placeholder="First and last name" /></div>
+<div className="field"><label htmlFor="firm">Builder / acquisition firm *</label><input id="firm" name="company_name" required placeholder="Company name" /></div>
+<div className="field"><label htmlFor="builder-email">Work email *</label><input id="builder-email" name="email" type="email" required placeholder="you@company.com" /></div>
+<div className="field"><label htmlFor="builder-phone">Direct phone {builderSmsConsent ? '*' : '(OPTIONAL)'}</label><input id="builder-phone" name="phone" type="tel" required={builderSmsConsent} placeholder="(555) 555-5555" /></div>
 <div className="field full">
   <label htmlFor="markets">Target acquisition markets *</label>
-  <input id="markets" required placeholder="Counties, cities, or tap quick options below" />
+  <input id="markets" name="target_markets" required placeholder="Counties, cities, or tap quick options below" />
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
     {['Florida', 'Southeast', 'Texas', 'Midwest', 'Nationwide (ex. IL, OK, SC)'].map((market) => (
       <button
