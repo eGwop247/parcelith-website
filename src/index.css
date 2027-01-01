@@ -291,7 +291,11 @@ footer .logo img { height: 50px; width: 55px; }
   .section-heading { align-items: start; flex-direction: column; gap: 30px; }
   .process { grid-template-columns: 1fr; }
   .process-steps { margin-top: 30px; }
-  .focus { gap: 50px; grid-template-columns: 1fr; }
+/* On line 294, replace:
+   .focus { gap: 50px; grid-template-columns: 1fr; }
+   with: */
+.focus { gap: 36px; grid-template-columns: 1fr 1fr; }
+
   .focus-visual { min-height: 450px; }
   .about, .offer, .faq { gap: 60px; grid-template-columns: 1fr; }
   .builder-form-section { gap: 60px; grid-template-columns: 1fr; }
@@ -319,6 +323,7 @@ footer .logo img { height: 50px; width: 55px; }
   .path-card { min-height: auto; padding: 36px 26px; }
   .process-step { gap: 12px; grid-template-columns: 25px 40px 1fr; }
   .process-step p { grid-column: 3; }
+  .focus { gap: 36px; grid-template-columns: 1fr; }
   .focus-visual { min-height: 390px; }
   .diligence-grid { grid-template-columns: 1fr; }
   .diligence-grid article { min-height: 175px; }
